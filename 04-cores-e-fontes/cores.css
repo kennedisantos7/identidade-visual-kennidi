@@ -1,0 +1,17 @@
+/* Identidade das redes — Kennidi Anderson (retrô zine em azul claro). Valores de src/app/ia.css. */
+:root {
+  --tinta: #141210;         /* fundo das peças escuras; texto no claro */
+  --tinta-2: #1e1a16;       /* fundo escuro alternativo */
+  --creme: #f2ebdd;         /* fundo das peças claras; texto no escuro */
+  --kraft: #ecd8bd;         /* fundo do post de dado */
+  --papel-claro: #fbf6ec;   /* cartões sobre o creme */
+  --azul: #5ec2ff;          /* cor principal: botão, marca-texto, fita, ilustração */
+  --azul-escuro: #1f7fc4;   /* o azul sobre fundo claro */
+  --azul-texto: #8fd5ff;    /* destaque em texto sobre fundo escuro */
+  --laranja: #ff4a1c;       /* só acento: carimbo/etiqueta, "+", faixa do topo, seta */
+  --apoio-escuro: #b9ae9b;
+  --apoio-claro: #4a4338;
+  --status-ok: #3ccb7f;     /* só dentro de tela de sistema */
+  --status-alerta: #f08a24;
+  --status-erro: #ff5a5a;
+}

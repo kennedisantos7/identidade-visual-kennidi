@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Peças das redes · Kennidi Anderson</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Special+Elite&family=Rubik+Glitch&family=Rubik+80s+Fade&family=Rubik+Broken+Fax&display=swap">
+<!-- Gerado a partir do manual das redes. Para editar: mude o texto direto
+     aqui, ligue/desligue as margens com o botão e exporte cada .peca com
+     "Capture node screenshot" no DevTools do Chrome. Precisa de internet
+     para carregar as fontes do Google. -->
+<style>
+/* Layout: o manual usa a mesma linguagem da home (faixas escuras e claras,
+   etiqueta Special Elite em caixa alta, título Plus Jakarta Sans). As peças de exemplo
+   são desenhadas em 1080 px e escalam por cqw: 1 px da peça = 0,0926cqw. */
+:root {
+  --bg: #141210;
+  --bg2: #1a1714;
+  --marinho: #1e1a16;
+  --azul: #5ec2ff;
+  --ceu: #8fd5ff;
+  --fg: #f2ebdd;
+  --dim: #b9ae9b;
+  --dim2: #8f8574;
+  --linha: rgba(242, 235, 221, 0.14);
+  --linha2: rgba(242, 235, 221, 0.26);
+  --papel: #fbf6ec;
+  --gelo: #f2ebdd;
+  --papel2: #efe6d4;
+  --tinta: #141210;
+  --tinta2: #4a4338;
+  --tinta3: #6b6253;
+  --borda: #d6c9b1;
+  --cta: #5ec2ff;
+  --cta-tx: #141210;
+  --ok: #3ccb7f;
+  --alerta: #f08a24;
+  --erro: #ff5a5a;
+  --guia: rgba(255, 90, 90, 0.85);
+
+  --ui: "Plus Jakarta Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --mono: "Special Elite", "Courier New", ui-monospace, monospace;
+  --display: "Rubik Glitch", "Arial Black", Impact, sans-serif;
+  --retro: "Rubik 80s Fade", "Arial Black", Impact, sans-serif;
+  --fax: "Rubik Broken Fax", "Arial Black", Impact, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--ui);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.in {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+section.faixa { padding-block: clamp(64px, 9vw, 112px); position: relative; }
+.faixa.clara { background: var(--papel); color: var(--tinta); }
+.faixa.gelo { background: var(--papel2); color: var(--tinta); }
+.faixa.marinho { background: linear-gradient(180deg, var(--marinho), #1c1815); }
+
+.kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ceu);
+  margin: 0 0 16px;
+}
+.clara .kicker, .gelo .kicker { color: var(--azul); }
+h1, h2, h3 { margin: 0; letter-spacing: -0.035em; font-weight: 600; text-wrap: balance; }
+h2 { font-size: clamp(30px, 4vw, 48px); line-height: 1.06; }
+h2 em, h1 em { font-style: normal; color: var(--ceu); }
+.clara h2 em, .gelo h2 em { color: var(--azul); }
+h3 { font-size: 20px; line-height: 1.2; letter-spacing: -0.02em; }
+.lead { color: var(--dim); max-width: 640px; margin: 18px 0 0; font-size: 17px; }
+.clara .lead, .gelo .lead { color: var(--tinta2); }
+p { margin: 0; }
+.cab { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px 64px; align-items: end; margin-bottom: 44px; }
+.cab .lead { margin: 0; }
+@media (max-width: 820px) { .cab { grid-template-columns: 1fr; } }
+
+/* --- abertura ---------------------------------------------------------- */
+.topo { position: relative; overflow: hidden; padding-block: clamp(72px, 10vw, 128px) clamp(56px, 7vw, 88px); }
+.grade-pg {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(var(--linha) 1px, transparent 1px), linear-gradient(90deg, var(--linha) 1px, transparent 1px);
+  background-size: 44px 44px; opacity: 0.6;
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 70% 0%, #141210 25%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 70% at 70% 0%, #141210 25%, transparent 75%);
+}
+.brilho-pg { position: absolute; width: 720px; height: 720px; right: -200px; top: -320px; background: radial-gradient(circle, rgba(94, 194, 255,.35), transparent 65%); pointer-events: none; }
+.topo .in { position: relative; display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; }
+.marca { display: flex; align-items: center; gap: 14px; margin-bottom: 44px; }
+.marca svg { width: 30px; height: 38px; color: var(--fg); }
+.marca b { display: block; font-size: 17px; letter-spacing: -0.02em; }
+.marca span { font-family: var(--mono); font-size: 10.5px; letter-spacing: .2em; color: var(--ceu); text-transform: uppercase; }
+h1 { font-size: clamp(38px, 6vw, 72px); line-height: 1.02; letter-spacing: -0.04em; }
+.topo .iso-g { width: 100%; max-width: 440px; justify-self: end; }
+.resumo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--linha); border: 1px solid var(--linha); border-radius: 6px; overflow: hidden; margin-top: 56px; }
+.resumo div { background: var(--bg2); padding: 22px 24px; }
+.resumo dt { font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim2); margin-bottom: 8px; }
+.resumo dd { margin: 0; font-size: 15px; color: var(--fg); line-height: 1.5; }
+@media (max-width: 820px) {
+  .topo .in { grid-template-columns: 1fr; }
+  .topo .iso-g { justify-self: start; max-width: 300px; }
+  .resumo { grid-template-columns: 1fr; }
+}
+
+/* --- isométrico -------------------------------------------------------- */
+.iso-chapa { fill: #26211b; stroke: var(--ceu); stroke-opacity: .55; stroke-width: 1; }
+.iso-l { fill: #161411; stroke: var(--ceu); stroke-opacity: .45; stroke-width: 1; }
+.iso-r { fill: #1e1a16; stroke: var(--ceu); stroke-opacity: .45; stroke-width: 1; }
+.iso-t { fill: #26211b; stroke: var(--ceu); stroke-opacity: .7; stroke-width: 1; }
+.iso-cubo.on .iso-t { fill: #2181c5; }
+.iso-cubo.on .iso-l { fill: #1a81cb; }
+.iso-cubo.on .iso-r { fill: #1d81c8; }
+.iso-anel { fill: none; stroke: var(--ceu); stroke-width: 2; }
+.claro .iso-chapa, .gelo-p .iso-chapa { fill: #f2ebdd; stroke: var(--azul); }
+.claro .iso-l, .claro .iso-r, .claro .iso-t { fill: #fbf6ec; stroke: var(--azul); }
+.claro .iso-cubo.on .iso-t { fill: var(--azul); }
+
+/* --- paleta ------------------------------------------------------------ */
+.paleta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.cor { border-radius: 6px; overflow: hidden; border: 1px solid var(--linha2); background: var(--bg2); display: flex; flex-direction: column; }
+.cor-am { height: 104px; position: relative; }
+.cor-tx { padding: 14px 16px 16px; display: grid; gap: 4px; }
+.cor-tx b { font-size: 15px; letter-spacing: -0.01em; }
+.cor-tx code { font-family: var(--mono); font-size: 12px; color: var(--ceu); }
+.cor-tx p { font-size: 13px; color: var(--dim); line-height: 1.45; }
+.cor.dupla .cor-am { display: grid; grid-template-columns: 1fr 1fr; }
+@media (max-width: 920px) { .paleta { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 460px) { .paleta { grid-template-columns: 1fr; } }
+
+.proporcao { margin-top: 32px; display: flex; height: 44px; border-radius: 6px; overflow: hidden; border: 1px solid var(--linha2); }
+.proporcao span { display: grid; place-items: center; font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+.legenda-prop { margin-top: 10px; font-size: 13px; color: var(--dim); }
+
+/* --- tipografia -------------------------------------------------------- */
+.tipos { display: grid; gap: 1px; background: var(--borda); border: 1px solid var(--borda); border-radius: 6px; overflow: hidden; }
+.tipo { background: var(--papel); display: grid; grid-template-columns: 240px 1fr; gap: 28px; padding: 28px; align-items: center; }
+.tipo-meta { display: grid; gap: 6px; font-size: 13px; color: var(--tinta3); }
+.tipo-meta b { color: var(--tinta); font-size: 15px; }
+.tipo-meta code { font-family: var(--mono); font-size: 11.5px; color: var(--azul); line-height: 1.55; }
+.ex-titulo { font-size: clamp(28px, 4vw, 46px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; min-width: 0; }
+.ex-titulo em { font-style: normal; color: var(--azul); }
+.ex-corpo { font-size: 18px; color: var(--tinta2); max-width: 56ch; min-width: 0; }
+.ex-kicker { font-family: var(--mono); font-size: 14px; letter-spacing: .18em; text-transform: uppercase; color: var(--azul); min-width: 0; }
+.ex-num { font-family: var(--display); font-size: clamp(80px, 12vw, 140px); line-height: .85; letter-spacing: -0.01em; color: var(--tinta); min-width: 0; }
+@media (max-width: 720px) { .tipo { grid-template-columns: 1fr; gap: 14px; } }
+
+.escala { margin-top: 28px; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--borda); vertical-align: top; }
+th { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--tinta3); font-weight: 500; }
+td code { font-family: var(--mono); font-size: 12.5px; color: var(--azul); white-space: nowrap; }
+.escuro-t th { color: var(--dim2); }
+.escuro-t th, .escuro-t td { border-color: var(--linha2); }
+.escuro-t td code { color: var(--ceu); }
+
+/* --- elementos --------------------------------------------------------- */
+.elementos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.el { border: 1px solid var(--linha2); border-radius: 6px; background: var(--bg2); overflow: hidden; display: flex; flex-direction: column; }
+.el-vis { height: 150px; position: relative; display: grid; place-items: center; border-bottom: 1px solid var(--linha); overflow: hidden; }
+.el-tx { padding: 16px 18px 18px; display: grid; gap: 6px; }
+.el-tx p { font-size: 13.5px; color: var(--dim); line-height: 1.5; }
+@media (max-width: 920px) { .elementos { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .elementos { grid-template-columns: 1fr; } }
+.chip { display: inline-flex; align-items: center; font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--ceu); border: 1px solid var(--linha2); background: rgba(94, 194, 255,.1); padding: 8px 16px; border-radius: 999px; }
+.botao { display: inline-flex; align-items: center; gap: 12px; background: var(--cta); color: var(--cta-tx); border-radius: 999px; font-weight: 600; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; padding: 8px 8px 8px 20px; box-shadow: 0 0 0 1px rgba(94, 194, 255,.4), 0 14px 40px -10px rgba(94, 194, 255,.55); }
+.botao i { width: 26px; height: 26px; border-radius: 50%; background: rgba(20, 18, 16,.12); display: grid; place-items: center; font-style: normal; }
+.areas { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); display: flex; flex-wrap: wrap; gap: 6px 10px; justify-content: center; padding: 0 16px; }
+.areas i { color: var(--azul); font-style: normal; }
+
+/* --- peças (1080 px de base, tudo em cqw) ------------------------------ */
+.pecas { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 28px 20px; }
+.pecas.tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 860px) { .pecas.tres { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 540px) { .pecas.tres { grid-template-columns: minmax(0, 1fr); } }
+figure { margin: 0; min-width: 0; }
+figcaption { margin-top: 12px; font-size: 13.5px; color: var(--dim); line-height: 1.5; }
+figcaption b { display: block; color: var(--fg); font-size: 14.5px; margin-bottom: 2px; }
+.clara figcaption, .gelo figcaption { color: var(--tinta2); }
+.clara figcaption b, .gelo figcaption b { color: var(--tinta); }
+
+.peca {
+  container-type: inline-size;
+  aspect-ratio: 4 / 5;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--ui);
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--linha2);
+  max-width: 100%;
+}
+.peca.vert { aspect-ratio: 9 / 16; }
+.peca.claro { background: var(--papel); color: var(--tinta); box-shadow: 0 0 0 1px var(--borda); }
+.peca.gelo-p { background: var(--gelo); color: var(--tinta); box-shadow: 0 0 0 1px var(--borda); }
+.peca.marinho-p { background: linear-gradient(180deg, var(--marinho), #1c1815); }
+
+.p-grade {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(var(--linha) 1px, transparent 1px), linear-gradient(90deg, var(--linha) 1px, transparent 1px);
+  background-size: 4.07cqw 4.07cqw; opacity: .7;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 80% 0%, #141210 25%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 60% at 80% 0%, #141210 25%, transparent 75%);
+}
+.claro .p-grade, .gelo-p .p-grade {
+  background-image: linear-gradient(rgba(94, 194, 255,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(94, 194, 255,.09) 1px, transparent 1px);
+}
+.p-brilho { position: absolute; width: 90cqw; height: 90cqw; right: -30cqw; top: -40cqw; background: radial-gradient(circle, rgba(94, 194, 255,.42), transparent 65%); pointer-events: none; }
+.p-brilho.baixo { top: auto; bottom: -50cqw; left: -30cqw; right: auto; background: radial-gradient(circle, rgba(94, 194, 255,.3), transparent 65%); }
+
+.pi { position: absolute; inset: 0; padding: 11.11cqw 8.89cqw; display: flex; flex-direction: column; }
+.vert .pi { padding: 23.15cqw 8.89cqw 29.63cqw; }
+
+.k { font-family: var(--mono); font-size: 2.22cqw; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--ceu); }
+.claro .k, .gelo-p .k { color: var(--azul); }
+.t { font-size: 7.6cqw; font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; margin-top: 3cqw; text-wrap: balance; }
+.t em { font-style: normal; color: var(--ceu); }
+.claro .t em, .gelo-p .t em { color: var(--azul); }
+.t.g { font-size: 9cqw; }
+.c { font-size: 3.5cqw; line-height: 1.42; color: var(--dim); margin-top: 3.3cqw; }
+.claro .c, .gelo-p .c { color: var(--tinta2); }
+.c b { color: var(--fg); font-weight: 600; }
+.claro .c b, .gelo-p .c b { color: var(--tinta); }
+
+.assin { display: flex; align-items: center; gap: 2.2cqw; }
+.assin svg { width: 4.6cqw; height: 5.8cqw; color: currentColor; flex: none; }
+.assin b { display: block; font-size: 2.9cqw; letter-spacing: -0.02em; line-height: 1.1; }
+.assin span { font-family: var(--mono); font-size: 1.75cqw; letter-spacing: .2em; text-transform: uppercase; color: var(--ceu); }
+.claro .assin span, .gelo-p .assin span { color: var(--azul); }
+.rod { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 3cqw; }
+.mono-p { font-family: var(--mono); font-size: 2.04cqw; letter-spacing: .14em; text-transform: uppercase; color: var(--dim2); }
+.claro .mono-p, .gelo-p .mono-p { color: var(--tinta3); }
+.pager { position: absolute; top: 11.11cqw; right: 8.89cqw; font-family: var(--mono); font-size: 2.04cqw; letter-spacing: .14em; color: var(--dim2); }
+.claro .pager, .gelo-p .pager { color: var(--tinta3); }
+.pager b { color: var(--azul); font-weight: 500; }
+.p-chip { align-self: flex-start; font-family: var(--mono); font-size: 2.04cqw; letter-spacing: .16em; text-transform: uppercase; color: var(--ceu); border: 1px solid var(--linha2); background: rgba(94, 194, 255,.12); padding: 1.5cqw 3cqw; border-radius: 999px; }
+.p-cta { align-self: flex-start; display: inline-flex; align-items: center; gap: 2.4cqw; background: var(--cta); color: var(--cta-tx); border-radius: 999px; font-weight: 600; font-size: 2.6cqw; letter-spacing: .04em; text-transform: uppercase; padding: 1.6cqw 1.6cqw 1.6cqw 4.4cqw; box-shadow: 0 0 0 1px rgba(94, 194, 255,.4), 0 2.6cqw 7cqw -2cqw rgba(94, 194, 255,.55); }
+.p-cta i { font-style: normal; width: 5.6cqw; height: 5.6cqw; border-radius: 50%; background: rgba(20, 18, 16,.12); display: grid; place-items: center; }
+.verde-ponto { display: inline-block; width: 1.3cqw; height: 1.3cqw; border-radius: 50%; background: var(--cta); box-shadow: 0 0 1.6cqw var(--cta); margin-right: 1.6cqw; vertical-align: middle; position: relative; top: -.15cqw; }
+.traco { display: block; width: 7cqw; height: .5cqw; border-radius: 1cqw; background: var(--cta); box-shadow: 0 0 1.8cqw rgba(94, 194, 255,.6); }
+.seta-v { color: var(--cta); }
+.ao-vivo { margin-left: auto; font-style: normal; font-family: var(--mono); font-size: 1.6cqw; letter-spacing: .1em; color: var(--cta); text-transform: uppercase; }
+.p-masc { position: absolute; width: 38cqw; right: 6cqw; top: 17cqw; }
+.p-masc svg, .masc-card svg { display: block; width: 100%; height: auto; }
+.p-masc-flow { width: 58cqw; margin-top: 4cqw; align-self: flex-start; margin-left: -6cqw; }
+.p-masc-flow svg { display: block; width: 100%; height: auto; }
+.p-iso { position: absolute; width: 54cqw; right: -6cqw; top: 6cqw; opacity: .95; }
+.p-iso.peq { width: 38cqw; right: 6cqw; top: auto; bottom: 22cqw; }
+.linha-h { height: 1px; background: var(--linha2); margin: 4cqw 0; }
+.claro .linha-h, .gelo-p .linha-h { background: var(--borda); }
+
+/* dado */
+.num { font-family: var(--display); font-size: 40cqw; line-height: .8; letter-spacing: -0.01em; color: var(--tinta); }
+.num small { font-family: var(--ui); font-size: 4.2cqw; font-weight: 600; letter-spacing: -0.02em; color: var(--azul); margin-left: 2cqw; vertical-align: top; position: relative; top: 3cqw; }
+.waffle { display: grid; grid-template-columns: repeat(10, 1fr); gap: .75cqw; width: 28cqw; }
+.waffle i { aspect-ratio: 1; border-radius: .4cqw; background: #eddfc6; }
+.waffle i.on { background: var(--azul); }
+.dado-linha { display: flex; align-items: flex-end; justify-content: space-between; gap: 4cqw; margin-top: 4cqw; }
+.fonte { font-family: var(--mono); font-size: 1.85cqw; letter-spacing: .06em; color: var(--tinta3); line-height: 1.5; margin-top: 4cqw; }
+
+/* solução */
+.dor { font-size: 4.1cqw; line-height: 1.3; letter-spacing: -0.02em; font-weight: 500; color: var(--fg); margin-top: 4cqw; padding-left: 3cqw; border-left: .55cqw solid var(--azul); }
+.rot { font-family: var(--mono); font-size: 1.85cqw; letter-spacing: .16em; text-transform: uppercase; color: var(--dim2); margin-top: 5cqw; }
+
+/* bastidor: janela de sistema */
+.janela { margin-top: 5cqw; border: 1px solid var(--linha2); border-radius: 1.6cqw; background: #13110f; overflow: hidden; }
+.jan-barra { display: flex; gap: 1cqw; padding: 1.8cqw 2.4cqw; border-bottom: 1px solid var(--linha); align-items: center; }
+.jan-barra i { width: 1.4cqw; height: 1.4cqw; border-radius: 50%; background: #3b342d; }
+.jan-barra span { margin-left: 2cqw; font-family: var(--mono); font-size: 1.6cqw; letter-spacing: .1em; color: var(--dim2); text-transform: uppercase; }
+.evento { display: flex; align-items: center; gap: 2.2cqw; padding: 2.4cqw 2.8cqw; border-bottom: 1px solid var(--linha); font-size: 2.7cqw; color: var(--dim); }
+.evento:last-child { border-bottom: 0; }
+.evento b { color: var(--fg); font-weight: 600; margin-left: auto; white-space: nowrap; }
+.evento .pt { width: 1.5cqw; height: 1.5cqw; border-radius: 50%; flex: none; }
+.pt.ok { background: var(--ok); box-shadow: 0 0 1.6cqw var(--ok); }
+.pt.al { background: var(--alerta); box-shadow: 0 0 1.6cqw var(--alerta); }
+
+/* story */
+.enquete { margin-top: 6cqw; background: #fbf6ec; color: var(--tinta); border-radius: 4cqw; padding: 5cqw; box-shadow: 0 3cqw 8cqw -3cqw rgba(0, 0, 0,.6); }
+.enquete p { font-size: 4.2cqw; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; text-align: center; }
+.enquete div { display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw; margin-top: 4cqw; }
+.enquete span { border: 1px solid var(--borda); border-radius: 2.4cqw; padding: 3cqw; text-align: center; font-weight: 600; font-size: 3.6cqw; color: var(--azul); }
+.link-sticker { align-self: center; margin-top: 6cqw; background: #fbf6ec; color: var(--azul); border-radius: 2cqw; padding: 2.4cqw 4cqw; font-weight: 600; font-size: 3.4cqw; letter-spacing: -0.01em; }
+
+/* margens de segurança */
+.zona { position: absolute; pointer-events: none; display: none; z-index: 5; }
+.mostrar-guias .zona { display: block; }
+.zona.seg { inset: 11.11cqw 8.89cqw; border: 1.5px dashed var(--guia); }
+.vert .zona.seg { inset: 23.15cqw 8.89cqw 29.63cqw; }
+.zona.ui-top, .zona.ui-base { left: 0; right: 0; background: repeating-linear-gradient(135deg, rgba(255, 90, 90,.18) 0 1.2cqw, transparent 1.2cqw 2.4cqw); }
+.zona.ui-top { top: 0; height: 23.15cqw; }
+.zona.ui-base { bottom: 0; height: 29.63cqw; }
+.zona.corte34 { top: 0; bottom: 0; border-left: 1.5px dashed var(--ceu); border-right: 1.5px dashed var(--ceu); left: 3.15cqw; right: 3.15cqw; }
+.vert .zona.corte34 { left: 0; right: 0; top: 22.2cqw; bottom: 22.2cqw; border: 0; border-top: 1.5px dashed var(--ceu); border-bottom: 1.5px dashed var(--ceu); }
+
+.alternar { display: inline-flex; align-items: center; gap: 10px; background: transparent; color: var(--fg); border: 1px solid var(--linha2); border-radius: 999px; padding: 10px 18px; font: 500 13px var(--ui); cursor: pointer; }
+.alternar:hover { border-color: var(--ceu); }
+.gelo .alternar, .clara .alternar { color: var(--tinta); border-color: #d1cbc4; }
+.topo .in.resumo-in { display: block; }
+.alternar:focus-visible, .copiar:focus-visible { outline: 2px solid var(--ceu); outline-offset: 3px; }
+.alternar[aria-pressed="true"] { background: rgba(255, 90, 90,.12); border-color: var(--guia); }
+.alternar i { width: 14px; height: 14px; border: 1.5px dashed var(--guia); border-radius: 3px; }
+.legenda-guias { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 14px; font-size: 13px; color: var(--dim); }
+.legenda-guias span { display: inline-flex; align-items: center; gap: 8px; }
+.legenda-guias i { width: 18px; height: 10px; }
+.barra-guias { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 32px; }
+
+/* carrossel em sequência */
+.trilho { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 860px) { .trilho { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* feed */
+.feed-wrap { display: grid; grid-template-columns: minmax(0, 420px) 1fr; gap: 48px; align-items: start; }
+@media (max-width: 860px) { .feed-wrap { grid-template-columns: 1fr; } }
+.perfil { border: 1px solid var(--linha2); border-radius: 6px; background: var(--bg2); padding: 22px 18px 18px; max-width: 420px; }
+.perfil-top { display: flex; align-items: center; gap: 18px; }
+.avatar { width: 84px; height: 84px; border-radius: 50%; flex: none; background: center/cover no-repeat; box-shadow: 0 0 0 2px var(--bg2), 0 0 0 4px var(--azul); }
+.stats { display: flex; gap: 18px; font-size: 12.5px; color: var(--dim); }
+.stats b { display: block; color: var(--fg); font-size: 15px; }
+.perfil-nome { margin-top: 14px; font-weight: 600; font-size: 14px; }
+.perfil-bio { font-size: 13.5px; line-height: 1.45; white-space: pre-line; color: var(--fg); }
+.perfil-bio .cat { color: var(--dim); }
+.perfil-link { font-size: 13.5px; color: var(--ceu); font-weight: 500; }
+.destaques { display: flex; gap: 12px; margin: 18px 0 16px; overflow-x: auto; padding-bottom: 4px; }
+.dest { display: grid; justify-items: center; gap: 6px; font-size: 11px; color: var(--fg); flex: none; width: 62px; text-align: center; }
+.dest-c { width: 58px; height: 58px; border-radius: 50%; background: radial-gradient(circle at 50% 30%, #26211b, var(--bg)); box-shadow: 0 0 0 1px var(--linha2), 0 0 0 3px var(--bg2), 0 0 0 4px #483f36; display: grid; place-items: center; color: var(--ceu); }
+.dest-c svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.feed { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.feed .cel { aspect-ratio: 3 / 4; overflow: hidden; position: relative; background: var(--bg); }
+.feed .cel > .peca { position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); aspect-ratio: 4 / 5; height: 100%; width: auto; border-radius: 0; box-shadow: none; }
+.feed .cel > .peca.vert { aspect-ratio: 9 / 16; width: 100%; height: auto; top: 50%; bottom: auto; transform: translate(-50%, -50%); }
+.feed .cel .zona { display: none !important; }
+.regras-feed { display: grid; gap: 18px; }
+.regra { display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--linha); }
+.regra:last-child { border-bottom: 0; }
+.regra-n { font-family: var(--display); font-size: 34px; line-height: 1; color: var(--azul); }
+.regra p { color: var(--dim); font-size: 15px; margin-top: 4px; }
+
+/* conteúdo: pilares */
+.pilares { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.pilar { background: var(--papel); border: 1px solid var(--borda); border-radius: 6px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+.pilar-top { display: flex; justify-content: space-between; align-items: center; }
+.selo { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; background: var(--tinta); color: #fbf6ec; }
+.pct { font-family: var(--display); font-size: 30px; color: var(--azul); line-height: 1; }
+.pilar p { font-size: 14px; color: var(--tinta2); line-height: 1.5; }
+.pilar ul { margin: 4px 0 0; padding-left: 18px; font-size: 13.5px; color: var(--tinta); line-height: 1.55; }
+.pilar .fmt { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--borda); font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--tinta3); text-transform: uppercase; }
+@media (max-width: 960px) { .pilares { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .pilares { grid-template-columns: 1fr; } }
+.semana { margin-top: 28px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 1px solid var(--borda); border-radius: 6px; overflow: hidden; background: var(--borda); gap: 1px; }
+.dia { background: var(--papel); padding: 14px 12px; min-height: 120px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.dia > b { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--tinta3); font-weight: 500; }
+.tag { font-size: 12.5px; line-height: 1.35; padding: 7px 9px; border-radius: 6px; background: var(--papel2); color: var(--tinta); border-left: 3px solid var(--azul); }
+.tag.st { border-left-color: var(--tinta3); background: transparent; color: var(--tinta2); padding-left: 8px; }
+@media (max-width: 860px) { .semana { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* voz */
+.voz { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.voz-col { border: 1px solid var(--linha2); border-radius: 6px; padding: 22px; background: var(--bg2); }
+.voz-col h3 { margin-bottom: 14px; display: flex; gap: 10px; align-items: center; }
+.voz-col h3 i { width: 10px; height: 10px; border-radius: 50%; }
+.voz-col ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.voz-col li { font-size: 14.5px; color: var(--dim); line-height: 1.5; padding-left: 14px; border-left: 2px solid var(--linha2); }
+.voz-col li b { color: var(--fg); font-weight: 500; }
+@media (max-width: 720px) { .voz { grid-template-columns: 1fr; } }
+.legenda-mod { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 860px) { .legenda-mod { grid-template-columns: 1fr; } }
+.caixa { border: 1px solid var(--linha2); border-radius: 6px; background: var(--bg2); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.caixa-cab { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--linha); }
+.caixa-cab span { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim2); }
+.caixa pre { margin: 0; padding: 16px 18px 18px; font-family: var(--ui); font-size: 14px; line-height: 1.6; white-space: pre-wrap; color: var(--fg); overflow-wrap: anywhere; }
+.caixa pre .n { color: var(--dim2); font-family: var(--mono); font-size: 11.5px; }
+.copiar { background: transparent; border: 1px solid var(--linha2); color: var(--ceu); border-radius: 999px; padding: 5px 12px; font: 500 12px var(--ui); cursor: pointer; }
+.copiar:hover { border-color: var(--ceu); }
+
+/* redes */
+.redes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 860px) { .redes { grid-template-columns: 1fr; } }
+.rede { border: 1px solid var(--borda); border-radius: 6px; background: var(--papel); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.rede-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 18px 20px 14px; border-bottom: 1px solid var(--borda); }
+.rede-cab h3 { color: var(--tinta); }
+.rede-cab span { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: var(--azul); }
+.rede dl { margin: 0; padding: 6px 20px 16px; display: grid; grid-template-columns: 112px 1fr; gap: 0 16px; }
+.rede dt, .rede dd { padding: 10px 0; border-bottom: 1px solid var(--papel2); font-size: 13.5px; line-height: 1.5; }
+.rede dt { font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--tinta3); padding-top: 12px; }
+.rede dd { margin: 0; color: var(--tinta); min-width: 0; white-space: pre-line; }
+.rede dd code { font-family: var(--mono); font-size: 12px; color: var(--azul); }
+.rede dl > :nth-last-child(-n+2) { border-bottom: 0; }
+@media (max-width: 460px) { .rede dl { grid-template-columns: 1fr; } .rede dt { border-bottom: 0; padding-bottom: 0; } }
+.fixos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 36px; }
+.fixo { border-top: 2px solid var(--azul); padding-top: 14px; }
+.fixo b { display: block; font-size: 15px; color: var(--tinta); margin-bottom: 6px; }
+.fixo p { font-size: 13.5px; color: var(--tinta2); line-height: 1.5; }
+@media (max-width: 860px) { .fixos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 460px) { .fixos { grid-template-columns: 1fr; } }
+
+.banner { container-type: inline-size; aspect-ratio: 1584 / 396; position: relative; overflow: hidden; background: var(--bg); border-radius: 6px; box-shadow: 0 0 0 1px var(--linha2); margin-top: 36px; max-width: 100%; }
+.banner .p-grade { background-size: 2.8cqw 2.8cqw; }
+.banner .p-brilho { width: 50cqw; height: 50cqw; right: -6cqw; top: -26cqw; }
+.ban-in { position: absolute; inset: 0; padding: 4cqw 4cqw 4cqw 34cqw; display: flex; flex-direction: column; justify-content: center; }
+.ban-in .bt { font-size: 3.3cqw; font-weight: 600; letter-spacing: -0.035em; line-height: 1.06; max-width: 32ch; }
+.ban-in .bt em { font-style: normal; color: var(--ceu); }
+.ban-in .ba { margin-top: 1.6cqw; font-family: var(--mono); font-size: .95cqw; letter-spacing: .16em; color: var(--dim); text-transform: uppercase; }
+.ban-in .ba i { color: var(--azul); font-style: normal; }
+.ban-iso { position: absolute; right: 2cqw; top: 50%; transform: translateY(-50%); width: 20cqw; }
+.ban-av { position: absolute; left: 3cqw; bottom: -6cqw; width: 22cqw; height: 22cqw; border-radius: 50%; border: 1.5px dashed var(--guia); display: none; }
+.mostrar-guias .ban-av { display: block; }
+.banner-cap { margin-top: 12px; font-size: 13.5px; color: var(--tinta2); }
+
+/* mascote */
+.masc-topo { display: grid; grid-template-columns: minmax(0, 340px) 1fr; gap: 48px; align-items: center; margin-bottom: 44px; }
+.masc-heroi { background: radial-gradient(circle at 50% 40%, rgba(94, 194, 255,.28), transparent 70%); border: 1px solid var(--linha2); border-radius: 6px; padding: 24px; }
+.masc-heroi svg { display: block; width: 100%; height: auto; }
+.ficha { display: grid; grid-template-columns: 130px 1fr; gap: 0 20px; margin: 0; }
+.ficha dt, .ficha dd { padding: 12px 0; border-bottom: 1px solid var(--linha); font-size: 15px; }
+.ficha dt { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim2); padding-top: 15px; }
+.ficha dd { margin: 0; color: var(--fg); min-width: 0; }
+.ficha dd span { color: var(--dim); }
+@media (max-width: 820px) { .masc-topo { grid-template-columns: 1fr; } .masc-heroi { max-width: 340px; } }
+@media (max-width: 460px) { .ficha { grid-template-columns: 1fr; } .ficha dt { border-bottom: 0; padding-bottom: 0; } }
+.poses { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1000px) { .poses { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .poses { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.masc-card { border: 1px solid var(--linha2); border-radius: 6px; background: var(--bg2); padding: 14px 14px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.masc-card b { font-size: 14.5px; }
+.masc-card p { font-size: 12.5px; color: var(--dim); line-height: 1.45; }
+.masc-card code { font-family: var(--mono); font-size: 10.5px; color: var(--ceu); overflow-wrap: anywhere; }
+.masc-claro { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.masc-claro > div { border-radius: 6px; padding: 18px; display: grid; grid-template-columns: 90px 1fr; gap: 16px; align-items: center; }
+.masc-claro svg { width: 90px; height: auto; display: block; }
+.masc-claro p { font-size: 13.5px; line-height: 1.5; }
+@media (max-width: 720px) { .masc-claro { grid-template-columns: 1fr; } }
+
+/* checklist */
+.check { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+@media (max-width: 720px) { .check { grid-template-columns: 1fr; } }
+.check label { display: grid; grid-template-columns: 22px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--linha); font-size: 15px; color: var(--dim); cursor: pointer; }
+.check label b { color: var(--fg); font-weight: 500; }
+.check input { appearance: none; width: 20px; height: 20px; border: 1.5px solid var(--linha2); border-radius: 6px; margin: 2px 0 0; display: grid; place-items: center; cursor: pointer; }
+.check input:checked { background: var(--azul); border-color: var(--azul); }
+.check input:checked::after { content: ""; width: 9px; height: 5px; border: 2px solid #fbf6ec; border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); }
+.check input:focus-visible { outline: 2px solid var(--ceu); outline-offset: 2px; }
+.contador { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; color: var(--dim2); text-transform: uppercase; margin-top: 18px; }
+
+.rodape { border-top: 1px solid var(--linha); padding-block: 36px; font-size: 13.5px; color: var(--dim2); }
+.rodape .in { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; }
+.rodape code { font-family: var(--mono); font-size: 12px; color: var(--ceu); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .topo .iso-cubo.on { animation: sobe 3.2s ease-in-out infinite; }
+  @keyframes sobe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+}
+
+/* ===== Identidade retrô zine (12/2026): papel creme, tinta e azul claro ===== */
+:root { --gelo: #ecd8bd; }
+h1, h2, .t { font-family: var(--fax); font-weight: 400; letter-spacing: 0; word-spacing: .06em; }
+h3 { font-family: var(--mono); font-weight: 400; letter-spacing: 0; }
+.t em, h1 em { background: var(--azul); color: var(--tinta); padding: 0 .12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.claro .t em, .gelo-p .t em { color: var(--tinta); }
+.grade-pg { background-image: radial-gradient(var(--linha2) 1.2px, transparent 1.6px); background-size: 12px 12px; }
+.p-grade { background-image: radial-gradient(var(--linha2) .12cqw, transparent .16cqw) !important; background-size: 1.2cqw 1.2cqw !important; }
+.brilho-pg, .p-brilho { display: none !important; }
+.p-chip { border-radius: 2px; border: 1.5px solid var(--azul); background: transparent; transform: rotate(-1.5deg); color: var(--azul); }
+.p-cta { border-radius: 4px; border: 2px solid var(--tinta); font-family: var(--mono); font-weight: 400; color: var(--tinta); box-shadow: .9cqw .9cqw 0 var(--fg); }
+.claro .p-cta, .gelo-p .p-cta { box-shadow: .9cqw .9cqw 0 var(--tinta); }
+.p-cta i { border-radius: 2px; background: var(--tinta); color: var(--azul); }
+.verde-ponto, .traco { box-shadow: none; }
+.p-masc, .p-masc-flow { display: none !important; }
+.capa-dest svg { stroke: var(--azul); }
+
+/* ===== azul claro como cor principal; laranja só de acento ===== */
+.kicker, .k, .p-chip, .marca span { color: #ff4a1c; }
+.clara .kicker, .gelo .kicker, .claro .k, .gelo-p .k { color: #d9370c; }
+.p-chip { border-color: #ff4a1c; }
+.p-cta i { color: #ff4a1c; }
+.claro, .gelo-p, .clara, .gelo { --azul: #1f7fc4; }
+</style>
+<style>
+  body { background: #39322b; padding: 40px; }
+  .barra { position: sticky; top: 0; z-index: 9; display: flex; gap: 16px; align-items: center; padding: 12px 0 20px; background: #39322b; font-size: 14px; color: #e6d9c2; }
+  .bloco { margin: 0 auto 72px; width: max-content; }
+  .rotulo { color: #e6d9c2; font-size: 15px; margin: 0 0 12px; max-width: 1080px; }
+  .rotulo b { font-family: var(--mono); color: #fbf6ec; font-weight: 500; }
+  .bloco > .peca { width: 1080px; border-radius: 0; box-shadow: none; }
+  .bloco > .banner { width: 1584px; border-radius: 0; margin: 0; }
+  .capa-dest { display: grid; place-items: center; }
+  .capa-dest svg { width: 34cqw; height: 34cqw; fill: none; stroke: var(--ceu); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; position: relative; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mono" viewBox="0 0 223.54 279.66"><path fill-rule="evenodd" fill="currentColor" d="M0.513,279.498C0.361,279.457 0.197,279.323 0.149,279.199C0.000,278.810 1.258,275.504 2.243,273.698C2.342,273.518 2.594,272.843 2.803,272.198C3.443,270.226 3.966,268.878 4.273,268.411C4.433,268.166 4.705,267.529 4.878,266.996C5.699,264.453 6.226,263.100 7.136,261.193C7.510,260.409 7.664,260.002 8.618,257.259C8.829,256.653 9.115,255.978 9.254,255.759C9.392,255.539 9.558,255.172 9.622,254.943C9.686,254.714 9.950,254.039 10.208,253.443C10.466,252.847 10.790,252.022 10.928,251.610C11.478,249.960 12.030,248.568 12.291,248.169C12.443,247.937 12.706,247.360 12.874,246.887C13.043,246.414 13.453,245.276 13.785,244.360C14.117,243.443 14.495,242.371 14.626,241.976C14.756,241.582 15.018,241.042 15.208,240.776C15.544,240.303 15.829,239.577 16.614,237.193C16.825,236.551 17.116,235.801 17.261,235.526C17.867,234.373 18.603,232.569 19.233,230.694C19.602,229.593 20.048,228.431 20.223,228.110C20.398,227.789 20.702,227.076 20.897,226.526C21.093,225.976 21.390,225.151 21.558,224.693C21.852,223.890 21.863,221.075 21.869,146.580C21.873,76.552 21.899,69.276 22.136,69.038C22.368,68.806 23.482,68.776 31.882,68.776L41.366,68.776L41.662,69.227C41.942,69.654 41.958,71.124 41.967,96.769C41.972,111.669 41.934,134.022 41.883,146.443C41.832,158.864 41.845,169.195 41.912,169.401C41.992,169.651 42.165,169.776 42.427,169.776C42.890,169.776 43.231,169.420 43.545,168.610C43.669,168.289 44.174,167.249 44.666,166.298C45.159,165.347 45.703,164.147 45.874,163.631C46.587,161.483 46.878,160.738 47.171,160.311C47.467,159.879 47.860,158.934 48.571,156.943C48.962,155.850 49.544,154.541 50.216,153.246C50.486,152.726 50.707,152.213 50.707,152.108C50.707,151.922 51.187,150.743 52.214,148.401C53.415,145.664 53.698,144.981 53.926,144.276C54.531,142.399 54.937,141.340 55.138,141.106C55.403,140.798 56.291,138.707 56.694,137.441C57.126,136.083 57.865,134.266 58.228,133.669C58.530,133.171 58.722,132.683 59.531,130.360C59.722,129.810 60.058,128.985 60.277,128.526C60.939,127.137 61.670,125.403 61.926,124.610C62.536,122.719 62.947,121.659 63.226,121.259C63.532,120.821 64.149,119.289 64.696,117.610C65.066,116.471 65.638,115.177 66.425,113.693C66.570,113.418 66.806,112.837 66.949,112.401C67.091,111.966 67.323,111.253 67.464,110.818C67.606,110.383 67.943,109.600 68.214,109.080C68.485,108.559 68.707,108.027 68.707,107.896C68.707,107.766 68.891,107.314 69.115,106.892C69.340,106.470 69.633,105.756 69.767,105.305C69.901,104.855 70.118,104.270 70.251,104.006C70.384,103.742 70.582,103.157 70.693,102.705C70.803,102.253 71.034,101.686 71.206,101.445C71.377,101.204 71.680,100.599 71.879,100.100C73.017,97.239 73.263,96.600 73.577,95.693C73.768,95.143 74.052,94.506 74.209,94.276C74.365,94.047 74.627,93.447 74.789,92.943C74.952,92.439 75.143,91.951 75.214,91.860C75.285,91.768 75.473,91.243 75.632,90.693C75.791,90.143 76.278,88.943 76.715,88.026C77.483,86.415 77.895,85.371 78.522,83.443C78.686,82.939 78.952,82.271 79.114,81.960C79.536,81.146 80.351,79.178 80.708,78.110C81.285,76.380 82.020,74.576 82.259,74.301C82.391,74.150 82.593,73.726 82.709,73.360C82.824,72.993 83.031,72.472 83.167,72.202C83.304,71.932 83.547,71.257 83.706,70.702C83.866,70.147 84.350,68.953 84.782,68.049C85.215,67.144 85.671,66.094 85.796,65.715C86.492,63.607 87.202,61.838 88.224,59.665C88.404,59.283 88.669,58.570 88.813,58.081C88.957,57.593 89.132,57.118 89.202,57.026C89.272,56.935 89.463,56.447 89.625,55.943C89.788,55.439 90.067,54.818 90.246,54.563C90.424,54.309 90.645,53.821 90.737,53.480C90.902,52.863 91.305,51.857 92.225,49.763C92.490,49.160 92.707,48.559 92.707,48.427C92.707,48.295 92.892,47.916 93.117,47.585C93.342,47.253 93.615,46.617 93.725,46.171C93.834,45.725 94.062,45.081 94.232,44.741C94.402,44.401 94.541,44.015 94.541,43.883C94.541,43.751 94.757,43.233 95.021,42.730C95.285,42.228 95.593,41.527 95.706,41.172C95.819,40.817 96.054,40.276 96.228,39.970C96.562,39.387 96.993,38.255 97.568,36.448C97.757,35.855 98.091,35.106 98.310,34.784C98.528,34.462 98.707,34.106 98.707,33.991C98.707,33.877 98.889,33.388 99.111,32.905C99.333,32.422 99.663,31.576 99.843,31.026C100.345,29.494 100.928,28.072 101.247,27.601C101.406,27.367 101.678,26.767 101.852,26.267C102.616,24.068 103.036,22.982 103.360,22.366C103.551,22.003 103.707,21.611 103.707,21.494C103.707,21.378 103.924,20.812 104.189,20.238C104.875,18.749 105.371,17.482 105.623,16.572C105.743,16.139 105.993,15.539 106.177,15.239C106.547,14.638 106.965,13.632 107.791,11.360C108.750,8.722 108.893,8.370 109.237,7.813C109.423,7.512 109.713,6.837 109.883,6.313C110.515,4.358 110.901,3.330 111.401,2.276C111.684,1.681 111.999,1.015 112.101,0.796C112.203,0.578 112.465,0.319 112.682,0.220C113.164,0.000 113.447,0.307 113.622,1.238C113.685,1.574 113.909,2.152 114.120,2.521C114.331,2.891 114.598,3.493 114.714,3.860C114.830,4.226 115.023,4.678 115.144,4.864C115.265,5.050 115.547,5.800 115.771,6.531C116.395,8.565 116.851,9.800 117.146,10.250C117.396,10.632 117.650,11.310 118.623,14.193C119.150,15.754 119.853,17.432 120.195,17.943C120.461,18.339 121.270,20.427 121.714,21.860C121.827,22.226 122.046,22.714 122.200,22.943C122.463,23.334 122.620,23.714 123.647,26.443C123.871,27.039 124.158,27.751 124.285,28.026C124.411,28.301 124.567,28.751 124.631,29.026C124.695,29.301 124.929,29.847 125.153,30.238C125.376,30.629 125.663,31.267 125.789,31.655C126.277,33.144 127.069,35.207 127.275,35.526C127.393,35.710 127.586,36.160 127.702,36.526C127.819,36.893 128.057,37.429 128.230,37.717C128.404,38.005 128.652,38.568 128.781,38.967C129.410,40.912 130.055,42.676 130.200,42.851C130.460,43.164 131.795,46.422 132.561,48.610C132.737,49.114 133.004,49.745 133.153,50.012C133.303,50.280 133.608,50.992 133.832,51.596C134.055,52.199 134.463,53.293 134.738,54.026C135.013,54.760 135.376,55.737 135.545,56.198C135.715,56.659 136.083,57.473 136.364,58.007C136.644,58.540 136.874,59.078 136.874,59.201C136.874,59.324 137.062,59.778 137.291,60.209C137.520,60.640 137.707,61.120 137.707,61.276C137.707,61.432 137.883,61.890 138.098,62.294C138.312,62.698 138.583,63.315 138.698,63.666C138.814,64.017 139.088,64.616 139.306,64.998C139.525,65.380 139.704,65.788 139.705,65.905C139.708,66.189 140.803,69.064 141.148,69.693C141.407,70.165 141.563,70.557 142.706,73.610C143.708,76.284 143.965,76.903 144.180,77.160C144.501,77.546 145.395,80.075 145.488,80.863C145.562,81.485 145.506,81.599 144.712,82.446C144.242,82.949 142.904,84.407 141.740,85.687C140.576,86.967 139.437,88.213 139.207,88.456C138.121,89.608 136.657,91.184 135.291,92.673C134.466,93.572 133.022,95.106 132.082,96.082C130.190,98.047 129.954,98.121 129.621,96.844C129.528,96.486 129.329,95.856 129.178,95.443C129.028,95.031 128.758,94.243 128.579,93.693C128.400,93.143 127.975,92.056 127.635,91.276C127.009,89.841 126.404,88.209 125.938,86.693C125.797,86.235 125.503,85.509 125.284,85.080C124.895,84.315 124.211,82.595 123.573,80.776C123.396,80.272 122.971,79.222 122.630,78.443C122.289,77.664 121.870,76.614 121.700,76.110C120.944,73.870 120.387,72.410 120.208,72.194C119.980,71.919 119.286,70.086 117.888,66.061C117.704,65.530 117.397,64.877 117.207,64.610C116.881,64.151 116.722,63.763 115.882,61.360C115.462,60.158 115.016,59.089 114.284,57.526C113.983,56.885 113.612,56.003 113.458,55.568C113.251,54.979 113.073,54.749 112.765,54.672C112.536,54.614 112.270,54.647 112.172,54.745C111.947,54.970 111.236,56.633 110.277,59.180C109.865,60.272 109.345,61.510 109.122,61.930C108.684,62.752 107.707,65.008 107.707,65.198C107.707,65.483 106.465,68.595 106.106,69.208C105.887,69.582 105.707,69.978 105.707,70.086C105.707,70.402 104.579,73.287 104.123,74.134C103.895,74.560 103.707,75.010 103.707,75.134C103.706,75.258 103.482,75.810 103.207,76.360C102.933,76.910 102.708,77.457 102.708,77.576C102.707,77.892 101.763,80.364 101.199,81.526C100.456,83.057 99.756,84.795 99.621,85.443C99.555,85.764 99.369,86.289 99.210,86.610C99.050,86.931 98.824,87.493 98.707,87.860C98.590,88.226 98.366,88.714 98.209,88.943C98.052,89.172 97.768,89.810 97.577,90.360C97.387,90.910 96.991,91.960 96.698,92.693C96.405,93.426 95.992,94.528 95.780,95.141C95.568,95.755 95.272,96.444 95.122,96.673C94.972,96.902 94.749,97.450 94.627,97.891C94.364,98.841 93.852,100.145 93.203,101.526C92.944,102.076 92.606,102.864 92.452,103.276C92.298,103.689 91.947,104.589 91.672,105.276C91.397,105.964 91.031,106.928 90.859,107.419C90.687,107.910 90.394,108.558 90.207,108.860C90.021,109.161 89.713,109.847 89.524,110.384C89.335,110.921 89.008,111.847 88.799,112.443C88.407,113.558 87.974,114.572 87.269,116.026C87.047,116.485 86.747,117.272 86.603,117.776C86.458,118.281 86.280,118.768 86.207,118.860C86.134,118.951 85.955,119.433 85.808,119.930C85.662,120.427 85.428,121.006 85.290,121.218C85.151,121.429 84.859,122.073 84.640,122.648C84.421,123.223 84.001,124.293 83.706,125.026C83.411,125.760 83.018,126.810 82.831,127.360C82.645,127.910 82.365,128.547 82.208,128.776C82.051,129.006 81.753,129.681 81.546,130.276C80.672,132.781 80.373,133.588 79.904,134.710C79.631,135.361 79.296,136.111 79.159,136.376C79.021,136.642 78.604,137.760 78.232,138.860C77.860,139.960 77.170,141.722 76.700,142.776C76.229,143.831 75.769,144.951 75.676,145.267C75.439,146.072 74.473,148.444 74.068,149.215C73.735,149.846 73.273,151.169 72.783,152.887C72.648,153.360 72.352,154.073 72.125,154.470C71.897,154.868 71.710,155.307 71.709,155.446C71.708,155.585 71.532,155.960 71.317,156.279C71.103,156.599 70.805,157.197 70.657,157.610C69.412,161.062 69.124,161.770 68.115,163.876C67.891,164.344 67.707,164.816 67.707,164.926C67.707,165.193 66.786,167.647 66.293,168.693C65.797,169.745 65.131,171.378 64.627,172.776C63.808,175.048 63.422,176.043 63.171,176.526C63.027,176.801 62.791,177.401 62.646,177.860C62.125,179.501 61.239,181.884 60.632,183.276C60.293,184.056 59.868,185.208 59.689,185.837C59.509,186.466 59.199,187.264 59.000,187.611C58.693,188.144 58.671,188.282 58.859,188.509C58.981,188.656 59.139,188.776 59.210,188.776C59.441,188.776 74.558,173.490 80.059,167.693C81.016,166.685 83.371,164.247 85.294,162.276C87.216,160.306 89.539,157.920 90.456,156.975C91.373,156.030 93.024,154.330 94.124,153.198C97.939,149.271 102.496,144.520 103.557,143.365C104.144,142.726 105.230,141.563 105.971,140.781C106.712,139.999 107.948,138.685 108.718,137.860C109.488,137.035 111.208,135.235 112.539,133.860C113.871,132.485 116.009,130.238 117.292,128.868C119.779,126.211 121.444,124.457 125.041,120.707C126.278,119.417 127.966,117.652 128.791,116.785C129.616,115.918 130.666,114.824 131.124,114.353C132.631,112.804 134.742,110.587 138.795,106.298C140.993,103.972 143.581,101.267 144.546,100.286C145.512,99.306 147.086,97.612 148.045,96.522C149.004,95.432 150.501,93.814 151.373,92.927C152.244,92.039 153.632,90.574 154.457,89.670C155.282,88.766 156.595,87.356 157.374,86.536C161.258,82.450 163.057,80.518 164.365,79.026C164.767,78.568 165.664,77.588 166.360,76.849C171.044,71.867 172.715,70.114 173.374,69.490L174.124,68.779L187.374,68.819L200.624,68.860L200.675,69.302C200.708,69.583 200.615,69.826 200.420,69.969C200.252,70.092 198.545,71.843 196.627,73.860C194.709,75.876 192.377,78.314 191.446,79.276C190.515,80.239 189.311,81.506 188.772,82.093C188.232,82.679 187.303,83.654 186.706,84.259C186.110,84.865 184.530,86.522 183.195,87.943C179.466,91.912 174.385,97.254 173.452,98.188C172.656,98.984 168.038,103.846 165.707,106.341C165.112,106.979 163.975,108.182 163.182,109.014C162.389,109.846 160.492,111.858 158.966,113.485C157.440,115.112 155.802,116.840 155.325,117.324C154.848,117.808 153.445,119.286 152.207,120.610C150.970,121.933 149.165,123.845 148.196,124.858C147.228,125.871 146.253,126.891 146.030,127.124C145.807,127.358 144.724,128.549 143.624,129.773C142.524,130.996 140.751,132.904 139.684,134.012C138.616,135.120 137.481,136.342 137.161,136.728C136.840,137.114 136.057,137.976 135.420,138.645C134.782,139.313 133.110,141.097 131.704,142.610C130.297,144.122 127.979,146.594 126.552,148.103C125.125,149.612 123.365,151.487 122.642,152.270C121.918,153.052 120.981,154.037 120.559,154.457C120.136,154.877 118.441,156.639 116.791,158.373C115.141,160.106 112.403,162.950 110.707,164.694C109.012,166.437 106.312,169.249 104.707,170.942C103.103,172.636 101.569,174.247 101.298,174.524C101.027,174.800 100.360,175.551 99.817,176.193C99.273,176.835 98.538,177.638 98.184,177.978C97.791,178.356 97.541,178.750 97.541,178.992C97.541,179.412 98.205,180.300 100.852,183.418C101.735,184.458 102.532,185.444 102.624,185.609C102.716,185.773 103.223,186.422 103.752,187.051C105.202,188.773 106.294,190.149 107.693,192.013C108.388,192.940 109.107,193.856 109.291,194.047C109.474,194.239 109.887,194.749 110.207,195.181C110.528,195.614 111.207,196.468 111.715,197.080C112.223,197.692 112.958,198.606 113.347,199.110C113.737,199.614 114.692,200.851 115.471,201.860C116.250,202.868 117.293,204.218 117.789,204.860C118.285,205.501 118.939,206.357 119.241,206.762C119.543,207.167 119.942,207.654 120.127,207.845C120.312,208.037 120.725,208.554 121.044,208.996C121.363,209.438 122.112,210.390 122.707,211.112C123.303,211.835 124.146,212.898 124.581,213.476C125.612,214.846 126.755,216.300 127.791,217.559C128.249,218.117 128.887,218.926 129.207,219.359C129.528,219.791 129.941,220.312 130.124,220.515C130.540,220.976 132.360,223.210 132.798,223.796C132.977,224.036 134.287,225.711 135.707,227.518C137.128,229.325 138.451,231.027 138.647,231.300C138.843,231.572 139.113,231.885 139.248,231.994C139.383,232.104 139.854,232.718 140.295,233.360C140.736,234.001 141.181,234.601 141.284,234.693C141.387,234.785 141.988,235.535 142.620,236.360C143.981,238.138 144.387,238.648 146.049,240.665C146.741,241.506 147.656,242.685 148.083,243.286C148.509,243.887 149.127,244.664 149.456,245.013C149.785,245.362 150.342,246.070 150.695,246.587C151.047,247.104 151.663,247.895 152.063,248.346C152.790,249.164 154.048,250.752 155.839,253.110C156.361,253.797 157.201,254.855 157.706,255.461C158.211,256.067 158.887,256.921 159.207,257.359C159.528,257.796 159.979,258.351 160.210,258.591C160.440,258.830 161.190,259.762 161.876,260.662C163.567,262.877 164.623,264.217 165.669,265.472C166.555,266.535 167.003,267.112 169.657,270.610C170.457,271.664 171.415,272.873 171.785,273.296C172.951,274.631 174.451,276.462 174.613,276.750C174.699,276.902 175.138,277.496 175.588,278.070C176.074,278.689 176.369,279.215 176.313,279.362C176.230,279.578 174.567,279.610 163.213,279.610L150.208,279.610L149.565,279.028C149.211,278.709 148.615,277.977 148.240,277.403C147.865,276.829 147.135,275.835 146.618,275.193C146.100,274.551 145.308,273.539 144.858,272.943C143.679,271.383 141.356,268.383 140.276,267.026C138.846,265.230 137.983,264.110 137.691,263.671C137.545,263.451 136.832,262.563 136.108,261.698C135.383,260.834 134.266,259.436 133.624,258.592C132.982,257.748 131.932,256.413 131.291,255.625C130.649,254.838 129.788,253.743 129.377,253.193C128.967,252.643 128.252,251.743 127.788,251.193C127.324,250.643 126.740,249.887 126.489,249.512C126.238,249.138 125.716,248.452 125.329,247.990C124.941,247.527 123.762,246.044 122.707,244.694C121.653,243.345 120.370,241.743 119.856,241.134C119.342,240.525 118.803,239.801 118.657,239.526C118.512,239.251 117.931,238.501 117.367,237.860C116.803,237.218 116.109,236.357 115.824,235.947C115.259,235.133 115.049,234.862 114.283,233.959C114.004,233.629 113.655,233.172 113.508,232.943C113.360,232.714 112.689,231.876 112.015,231.082C111.342,230.288 110.529,229.275 110.209,228.832C109.889,228.389 109.214,227.528 108.709,226.918C106.920,224.758 105.951,223.546 105.478,222.874C105.214,222.499 104.497,221.593 103.885,220.860C103.272,220.126 102.482,219.114 102.128,218.610C101.774,218.106 101.211,217.393 100.875,217.026C100.540,216.660 99.864,215.835 99.372,215.193C98.881,214.551 98.298,213.839 98.078,213.610C97.707,213.225 95.383,210.316 94.634,209.299C94.456,209.057 93.593,207.972 92.717,206.888C91.841,205.803 90.957,204.664 90.753,204.357C90.550,204.049 90.287,203.737 90.170,203.662C90.052,203.587 89.619,203.078 89.207,202.529C88.795,201.981 87.895,200.847 87.207,200.009C86.520,199.171 85.573,198.007 85.103,197.422C82.872,194.649 82.523,194.276 82.164,194.276C81.912,194.276 81.020,195.075 79.295,196.847C77.917,198.261 74.649,201.618 72.031,204.306C69.414,206.994 66.564,209.943 65.698,210.859C64.832,211.775 63.599,213.050 62.957,213.692C62.315,214.334 59.990,216.728 57.790,219.012C53.132,223.849 49.596,227.490 46.195,230.952C39.688,237.575 38.992,238.361 38.487,239.655C38.228,240.318 37.903,241.272 37.764,241.776C37.625,242.281 37.368,242.927 37.193,243.213C37.018,243.499 36.874,243.842 36.874,243.976C36.874,244.110 36.682,244.589 36.447,245.040C36.029,245.843 35.583,247.022 34.813,249.360C34.601,250.001 34.266,250.825 34.068,251.191C33.870,251.556 33.707,251.953 33.707,252.072C33.707,252.192 33.549,252.600 33.355,252.980C33.161,253.360 32.869,254.126 32.705,254.682C32.377,255.798 31.453,258.064 31.203,258.365C31.115,258.471 30.863,259.075 30.642,259.708C30.421,260.342 30.003,261.497 29.713,262.276C29.424,263.056 29.041,264.132 28.863,264.668C28.685,265.204 28.393,265.850 28.213,266.102C28.033,266.354 27.807,266.915 27.710,267.349C27.612,267.783 27.394,268.413 27.224,268.749C27.054,269.085 26.829,269.767 26.723,270.264C26.618,270.761 26.393,271.399 26.223,271.681C26.053,271.962 25.818,272.493 25.701,272.859C25.584,273.225 25.312,273.855 25.098,274.259C24.883,274.662 24.707,275.096 24.707,275.221C24.707,275.792 23.469,278.572 22.994,279.068L22.475,279.610L11.633,279.590C5.670,279.580 0.666,279.538 0.513,279.498ZM200.496,279.494C200.334,279.452 200.062,279.142 199.892,278.805C199.538,278.103 198.707,275.738 198.707,275.432C198.707,275.319 198.491,274.769 198.225,274.210C197.533,272.749 197.045,271.507 196.706,270.344C196.543,269.786 196.289,269.096 196.142,268.811C195.995,268.526 195.874,268.183 195.874,268.048C195.874,267.914 195.621,267.328 195.312,266.745C195.003,266.163 194.696,265.426 194.630,265.107C194.563,264.787 194.369,264.285 194.200,263.989C194.030,263.694 193.841,263.169 193.779,262.823C193.718,262.476 193.452,261.693 193.188,261.082C192.923,260.471 192.707,259.869 192.707,259.746C192.707,259.622 192.545,259.223 192.347,258.857C191.998,258.214 191.517,257.007 190.854,255.110C190.678,254.606 190.357,253.781 190.141,253.276C189.338,251.402 188.994,250.500 188.706,249.511C188.543,248.952 188.300,248.277 188.166,248.011C188.032,247.744 187.832,247.157 187.722,246.705C187.611,246.253 187.384,245.690 187.216,245.455C187.048,245.219 186.797,244.642 186.658,244.173C186.519,243.703 186.292,243.101 186.154,242.835C186.016,242.568 185.792,241.940 185.654,241.438C185.367,240.386 184.877,239.118 184.207,237.693C183.760,236.741 183.289,235.421 182.811,233.776C182.691,233.363 182.393,232.651 182.150,232.194C181.906,231.736 181.707,231.256 181.707,231.127C181.707,230.998 181.511,230.478 181.272,229.972C181.033,229.466 180.699,228.596 180.531,228.039C179.980,226.212 179.464,224.863 179.082,224.254C178.876,223.924 178.707,223.550 178.706,223.423C178.705,223.297 178.518,222.794 178.291,222.306C178.064,221.818 177.769,221.030 177.635,220.556C177.296,219.348 176.397,216.926 176.141,216.526C176.024,216.343 175.612,215.256 175.227,214.110C174.841,212.964 174.420,211.833 174.291,211.597C173.971,211.011 172.514,207.160 171.798,205.007C171.672,204.629 171.417,204.020 171.229,203.652C170.840,202.889 170.391,201.774 169.704,199.860C168.695,197.053 168.422,196.342 168.145,195.812C167.819,195.188 167.128,193.262 166.786,192.026C166.552,191.182 166.010,189.874 165.267,188.360C165.042,187.901 164.750,187.151 164.619,186.693C164.222,185.301 163.375,182.895 163.214,182.701C163.004,182.448 161.503,178.502 160.877,176.557C160.705,176.024 160.440,175.398 160.288,175.165C160.136,174.933 159.857,174.320 159.669,173.802C159.480,173.284 159.081,172.185 158.782,171.360C157.755,168.524 157.430,167.692 157.126,167.110C156.959,166.789 156.725,166.189 156.605,165.776C156.295,164.702 155.470,162.427 155.226,161.976C154.844,161.267 154.009,159.202 153.697,158.193C153.188,156.550 152.476,154.699 152.181,154.252C152.028,154.022 151.786,153.465 151.643,153.013C151.383,152.200 150.610,150.030 149.836,147.941C149.615,147.345 149.303,146.656 149.142,146.410C148.812,145.907 148.379,144.412 148.376,143.767C148.373,143.203 148.724,142.753 151.308,140.011C152.509,138.736 154.038,137.093 154.704,136.360C155.371,135.626 156.564,134.351 157.354,133.526C158.144,132.701 159.715,130.958 160.845,129.651C162.188,128.099 163.013,127.276 163.227,127.276C163.468,127.276 163.679,127.555 164.028,128.332C164.289,128.913 164.557,129.644 164.624,129.957C164.691,130.270 164.920,130.901 165.134,131.360C165.751,132.682 166.381,134.277 166.715,135.360C167.158,136.797 167.847,138.596 168.214,139.274C168.515,139.832 168.669,140.243 169.642,143.091C169.874,143.768 170.162,144.481 170.283,144.674C170.404,144.868 170.597,145.320 170.711,145.679C170.825,146.039 171.053,146.564 171.218,146.846C171.530,147.380 172.181,149.032 172.703,150.610C173.024,151.581 173.453,152.673 174.211,154.443C174.466,155.039 174.879,156.089 175.128,156.776C175.378,157.464 175.807,158.490 176.081,159.057C176.561,160.049 176.928,161.015 177.782,163.526C178.246,164.893 178.862,166.364 179.453,167.513C179.684,167.964 179.874,168.436 179.874,168.563C179.874,168.689 179.995,169.026 180.142,169.311C180.289,169.596 180.543,170.286 180.706,170.844C180.869,171.403 181.283,172.497 181.625,173.276C181.968,174.056 182.642,175.837 183.124,177.235C183.606,178.634 184.080,179.873 184.176,179.989C184.374,180.227 185.207,182.357 186.537,186.026C186.736,186.576 187.008,187.196 187.141,187.403C187.392,187.793 188.162,189.808 188.705,191.494C188.876,192.027 189.086,192.552 189.172,192.661C189.257,192.770 189.466,193.235 189.635,193.693C189.805,194.151 190.070,194.751 190.224,195.026C190.378,195.301 190.594,195.826 190.705,196.193C191.047,197.332 191.890,199.508 192.139,199.898C192.420,200.337 192.938,201.677 194.055,204.860C194.505,206.143 195.011,207.381 195.179,207.610C195.347,207.839 195.620,208.401 195.786,208.860C196.943,212.057 197.223,212.822 197.618,213.856C197.863,214.495 198.139,215.111 198.232,215.223C198.417,215.446 199.251,217.712 199.617,218.989C199.743,219.427 199.992,220.033 200.171,220.336C200.350,220.639 200.590,221.181 200.704,221.540C200.818,221.899 201.021,222.368 201.156,222.582C201.392,222.958 201.612,223.529 202.479,226.021C202.702,226.660 203.013,227.373 203.170,227.605C203.444,228.007 203.653,228.541 204.587,231.211C204.815,231.862 205.115,232.574 205.254,232.794C205.392,233.013 205.558,233.381 205.622,233.610C205.686,233.839 205.950,234.514 206.208,235.110C206.645,236.118 206.848,236.677 207.480,238.610C207.615,239.022 207.938,239.810 208.199,240.360C209.077,242.215 209.419,243.023 209.717,243.943C210.177,245.367 210.994,247.436 211.188,247.669C211.408,247.935 212.345,250.167 212.562,250.943C212.801,251.799 213.677,254.067 214.139,255.026C214.597,255.979 215.294,257.838 215.611,258.951C215.729,259.367 215.917,259.878 216.027,260.085C216.507,260.980 218.230,265.297 218.566,266.443C218.660,266.764 218.911,267.328 219.123,267.697C219.336,268.065 219.785,269.115 220.120,270.030C220.456,270.945 220.884,272.068 221.071,272.526C221.259,272.985 221.516,273.660 221.643,274.026C221.770,274.393 222.022,274.993 222.203,275.360C222.727,276.423 223.541,278.606 223.541,278.950C223.541,279.123 223.396,279.342 223.218,279.437C222.899,279.608 201.142,279.662 200.496,279.494Z"/></symbol><symbol id="iso" viewBox="-4 -40 348 260"><polygon class="iso-l" points="0,125 170,210 170,217 0,132"/><polygon class="iso-r" points="340,125 170,210 170,217 340,132"/><polygon class="iso-chapa" points="170,40 340,125 170,210 0,125"/><g class="iso-cubo"><polygon class="iso-l" points="106,88 170,120 170,54 106,22"/><polygon class="iso-r" points="234,88 170,120 170,54 234,22"/><polygon class="iso-t" points="170,-10 234,22 170,54 106,22"/><ellipse class="iso-anel" cx="170" cy="22" rx="11" ry="5.5"/></g><g class="iso-cubo"><polygon class="iso-l" points="180,125 244,157 244,105 180,73"/><polygon class="iso-r" points="308,125 244,157 244,105 308,73"/><polygon class="iso-t" points="244,41 308,73 244,105 180,73"/></g><g class="iso-cubo"><polygon class="iso-l" points="32,125 96,157 96,105 32,73"/><polygon class="iso-r" points="160,125 96,157 96,105 160,73"/><polygon class="iso-t" points="96,41 160,73 96,105 32,73"/></g><g class="iso-cubo on"><polygon class="iso-l" points="106,162 170,194 170,142 106,110"/><polygon class="iso-r" points="234,162 170,194 170,142 234,110"/><polygon class="iso-t" points="170,78 234,110 170,142 106,110"/></g></symbol></svg>
+<div class="barra"><button type="button" class="alternar" id="alt-guias" aria-pressed="false"><i></i>Mostrar margens de segurança</button><span>Esconda as margens antes de exportar.</span></div>
+<div class="bloco" id="carrossel-1-capa"><p class="rotulo"><b>carrossel-1-capa</b> · Capa: Promessa em até 4 linhas, etiqueta do pilar, assinatura.</p>
+        <div class="peca">
+          <div class="p-grade"></div><div class="p-brilho"></div>
+          <svg class="p-iso" aria-hidden="true"><use href="#iso"/></svg>
+          <div class="zona seg"></div><div class="zona corte34"></div>
+          <div class="pi">
+            <div style="margin-top:auto"></div>
+            <span class="k">Pilar 1 · Entender</span>
+            <p class="t">Antes de contratar qualquer sistema, descubra <em>onde a sua empresa perde tempo.</em></p>
+            <div class="rod" style="margin-top:7cqw">
+              <div class="assin"><svg aria-hidden="true"><use href="#mono"/></svg><div><b>Kennidi Anderson</b><span>Soluções digitais para empresas</span></div></div>
+              <span class="mono-p">Arraste <span class="seta-v">→</span></span>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+<div class="bloco" id="carrossel-2-miolo"><p class="rotulo"><b>carrossel-2-miolo</b> · Miolo: Uma ideia, título curto, até 45 palavras. Contador de slide no canto.</p>
+        <div class="peca claro">
+          <div class="zona seg"></div><div class="zona corte34"></div>
+          <span class="pager"><b>02</b> / 07</span>
+          <div class="pi">
+            <span class="k">Atendimento</span>
+            <p class="t" style="font-size:6.6cqw">O lead que escreve às 22h.</p>
+            <p class="c">Ninguém responde. De manhã ele já falou com o concorrente. <b>Esse é o primeiro lugar onde eu olho</b> numa empresa: quanto tempo o cliente espera pela primeira resposta.</p>
+            <div class="rod"><span class="mono-p">@kennidianderson</span></div>
+          </div>
+        </div>
+        
+      </div>
+<div class="bloco" id="carrossel-3-miolo-ilustracao"><p class="rotulo"><b>carrossel-3-miolo-ilustracao</b> · Miolo com ilustração: Quando o slide mostra uma solução, o isométrico entra pequeno.</p>
+        <div class="peca claro">
+          <div class="zona seg"></div><div class="zona corte34"></div>
+          <span class="pager"><b>05</b> / 07</span>
+          <div class="pi">
+            <span class="k">O que eu faço</span>
+            <p class="t" style="font-size:6.6cqw">Um atendimento automático <em>no WhatsApp.</em></p>
+            <p class="c">Atende na hora, qualifica, move o card no funil e passa a conversa para a equipe já com o resumo.</p>
+            <svg class="p-iso peq" aria-hidden="true"><use href="#iso"/></svg>
+            <div class="rod"><span class="mono-p">@kennidianderson</span></div>
+          </div>
+        </div>
+        
+      </div>
+<div class="bloco" id="carrossel-4-fechamento"><p class="rotulo"><b>carrossel-4-fechamento</b> · Fechamento: A pergunta do site, o botão verde e onde clicar.</p>
+        <div class="peca">
+          <div class="p-grade"></div><div class="p-brilho baixo"></div>
+          <div class="p-masc"><svg xmlns="http://www.w3.org/2000/svg" viewBox="10 -55 420 400" role="img" aria-label="Iso, mascote, acenando"><defs>
+<radialGradient id="iso-luz"><stop offset="0" stop-color="#5ec2ff" stop-opacity=".55"/><stop offset="1" stop-color="#5ec2ff" stop-opacity="0"/></radialGradient>
+<filter id="iso-brilho" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><ellipse cx="200" cy="312" rx="118" ry="24" fill="url(#iso-luz)"/><path d="M162.6,235.3 v28" stroke="#8fd5ff" stroke-width="10" stroke-linecap="round"/><ellipse cx="162.6" cy="267.3" rx="13" ry="6.5" fill="#8fd5ff"/><path d="M237.4,235.3 v28" stroke="#8fd5ff" stroke-width="10" stroke-linecap="round"/><ellipse cx="237.4" cy="267.3" rx="13" ry="6.5" fill="#8fd5ff"/><polygon points="90,205 200,260 200,150 90,95" fill="#3e362f" stroke="#8fd5ff" stroke-width="2.2" stroke-linejoin="round"/><polygon points="310,205 200,260 200,150 310,95" fill="#1d81c8" stroke="#8fd5ff" stroke-width="2.2" stroke-linejoin="round"/><polygon points="200,40 310,95 200,150 90,95" fill="#2a90d8" stroke="#8fd5ff" stroke-width="2.2" stroke-linejoin="round"/><g transform="matrix(1,0.5,0,-1,90,205)"><path d="M22,26 h34" stroke="#8fd5ff" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M22,38 h34" stroke="#8fd5ff" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M22,50 h34" stroke="#8fd5ff" stroke-width="3" stroke-linecap="round" opacity=".45"/></g><g transform="matrix(1,-0.5,0,-1,200,260)"><rect x="12" y="18" width="86" height="76" rx="12" fill="#161411" stroke="#8fd5ff" stroke-width="2" stroke-opacity=".7"/><g filter="url(#iso-brilho)"><path d="M29,58 Q38,74 47,58" fill="none" stroke="#5ec2ff" stroke-width="5" stroke-linecap="round"/><path d="M63,58 Q72,74 81,58" fill="none" stroke="#5ec2ff" stroke-width="5" stroke-linecap="round"/></g><path d="M45,40 Q55,24 65,40 Z" fill="#8fd5ff"/></g><ellipse cx="200" cy="33" rx="24" ry="12" fill="none" stroke="#8fd5ff" stroke-width="5" filter="url(#iso-brilho)"/><circle cx="200" cy="33" r="4" fill="#5ec2ff"/><path d="M100,152 Q70,174 74,206" fill="none" stroke="#8fd5ff" stroke-width="9" stroke-linecap="round"/><circle cx="74" cy="206" r="9.5" fill="#8fd5ff"/><path d="M300,152 Q356,144 344,78" fill="none" stroke="#8fd5ff" stroke-width="9" stroke-linecap="round"/><circle cx="344" cy="78" r="9.5" fill="#8fd5ff"/><path d="M364,56 q12,10 6,26 M378,48 q18,16 8,40" fill="none" stroke="#5ec2ff" stroke-width="4" stroke-linecap="round"/></svg></div>
+          <div class="zona seg"></div><div class="zona corte34"></div>
+          <span class="pager"><b>07</b> / 07</span>
+          <div class="pi">
+            <div style="margin-top:auto"></div>
+            <p class="t">Quer ver por onde começar <em>na sua empresa?</em></p>
+            <p class="c">Uma conversa para entender a sua operação. Sem compromisso e sem apresentação de produto.</p>
+            <div style="display:flex;align-items:center;gap:3cqw;margin-top:5cqw">
+              <span class="p-cta">Agendar uma conversa <i>→</i></span>
+              <span class="mono-p">Link na bio</span>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+<div class="bloco" id="post-dado"><p class="rotulo"><b>post-dado</b> · 2 · Dado: Fundo gelo, número em Rubik Glitch, gráfico simples e a fonte escrita. Número inventado ou sem fonte não vira post.</p>
+        <div class="peca gelo-p">
+          <div class="p-grade"></div>
+          <div class="zona seg"></div><div class="zona corte34"></div>
+          <div class="pi">
+            <span class="k">O gargalo das empresas hoje</span>
+            <div class="dado-linha">
+              <p class="num">53</p>
+              <div class="waffle" aria-hidden="true" id="waffle"></div>
+            </div>
+            <p class="c" style="margin-top:4cqw"><b>De cada 100 lideranças de empresas brasileiras,</b> 53 tiveram projetos de tecnologia adiados ou parados por falta de gente qualificada.</p>
+            <p class="fonte">Fonte: pesquisa Opinion Box para a Deel, publicada pelo Valor Econômico em 07/10/2026.</p>
+            <div class="rod"><div class="assin"><svg aria-hidden="true"><use href="#mono"/></svg><div><b>Kennidi Anderson</b><span>Soluções digitais para empresas</span></div></div></div>
+          </div>
+        </div>
+        
+      </div>
+<div class="bloco" id="post-solucao"><p class="rotulo"><b>post-solucao</b> · 3 · Solução: Uma solução do catálogo do site por post: área, nome, a dor nas palavras do cliente e o que resolve. São 25 soluções, rendem meses de conteúdo.</p>
+        <div class="peca marinho-p">
+          <div class="p-grade"></div><div class="p-brilho"></div>
+          <svg class="p-iso" style="width:40cqw;top:9cqw;right:4cqw" aria-hidden="true"><use href="#iso"/></svg>
+          <div class="zona seg"></div><div class="zona corte34"></div>
+          <div class="pi">
+            <span class="p-chip">Vendas</span>
+            <p class="t" style="margin-top:14cqw">Agente SDR</p>
+            <p class="dor">“O lead escreve à noite, ninguém responde e de manhã ele já falou com o concorrente.”</p>
+            <p class="rot"><span class="verde-ponto"></span>O que resolve</p>
+            <p class="c" style="margin-top:1.6cqw">atendimento automático que atende no WhatsApp, qualifica, move o Kanban e passa a conversa para a equipe.</p>
+            <div class="rod"><div class="assin"><svg aria-hidden="true"><use href="#mono"/></svg><div><b>Kennidi Anderson</b><span>Soluções digitais para empresas</span></div></div></div>
+          </div>
+        </div>
+        
+      </div>
+<div class="bloco" id="post-frase"><p class="rotulo"><b>post-frase</b> · 4 · Frase: Opinião ou princípio de trabalho em letra grande. Uma frase, sem aspas, assinada.</p>
+        <div class="peca">
+          <div class="p-grade"></div><div class="p-brilho"></div>
+          <div class="zona seg"></div><div class="zona corte34"></div>
+          <div class="pi">
+            <span class="k">Como eu trabalho</span>
+            <span class="traco" style="margin-top:auto"></span>
+            <p class="t g" style="margin-top:4cqw">Nada de ferramenta solta <em>que ninguém usa.</em></p>
+            <p class="c">Eu entro na operação, escolho o que faz sentido, construo e deixo funcionando.</p>
+            <div class="rod" style="margin-top:8cqw"><div class="assin"><svg aria-hidden="true"><use href="#mono"/></svg><div><b>Kennidi Anderson</b><span>Soluções digitais para empresas</span></div></div></div>
+          </div>
+        </div>
+        
+      </div>
+<div class="bloco" id="post-bastidor"><p class="rotulo"><b>post-bastidor</b> · 5 · Bastidor: Print real de sistema dentro da moldura de janela, dado de cliente borrado. Sem print real, marque como exemplo.</p>
+        <div class="peca">
+          <div class="p-grade"></div><div class="p-brilho"></div>
+          <div class="zona seg"></div><div class="zona corte34"></div>
+          <div class="pi">
+            <span class="k">Bastidor · sistema no ar</span>
+            <p class="t" style="font-size:6.2cqw">O que o dono vê <em>de manhã.</em></p>
+            <div class="janela">
+              <div class="jan-barra"><i></i><i></i><i></i><span>Painel · ontem</span><em class="ao-vivo"><span class="verde-ponto"></span>ao vivo</em></div>
+              <div class="evento"><i class="pt ok"></i>Novo lead no WhatsApp, atendido em<b>4 s</b></div>
+              <div class="evento"><i class="pt ok"></i>Leads qualificados e enviados ao time<b>12</b></div>
+              <div class="evento"><i class="pt al"></i>Proposta parada há 3 dias<b>1 alerta</b></div>
+            </div>
+            <div class="rod"><span class="mono-p">Exemplo ilustrativo</span><span class="mono-p">@kennidianderson</span></div>
+          </div>
+        </div>
+        
+      </div>
+<div class="bloco" id="story-enquete"><p class="rotulo"><b>story-enquete</b> · 6 · Story: Topo de 250 px e base de 320 px ficam livres: a interface cobre. Enquete e link são os adesivos nativos do Instagram.</p>
+        <div class="peca vert">
+          <div class="p-grade"></div><div class="p-brilho"></div>
+          <div class="zona ui-top"></div><div class="zona ui-base"></div><div class="zona seg"></div>
+          <div class="pi">
+            <span class="k">Pergunta rápida</span>
+            <p class="t" style="font-size:8.4cqw">Quem responde o seu cliente <em>depois das 18h?</em></p>
+            <div class="enquete"><p>Alguém da equipe responde fora do horário?</p><div><span>Sim</span><span>Não</span></div></div>
+            <span class="link-sticker">Agendar uma conversa</span>
+            <div class="p-masc-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="10 -55 420 400" role="img" aria-label="Iso, mascote, pensando"><defs>
+<radialGradient id="iso-luz"><stop offset="0" stop-color="#5ec2ff" stop-opacity=".55"/><stop offset="1" stop-color="#5ec2ff" stop-opacity="0"/></radialGradient>
+<filter id="iso-brilho" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><ellipse cx="200" cy="312" rx="118" ry="24" fill="url(#iso-luz)"/><path d="M162.6,235.3 v28" stroke="#8fd5ff" stroke-width="10" stroke-linecap="round"/><ellipse cx="162.6" cy="267.3" rx="13" ry="6.5" fill="#8fd5ff"/><path d="M237.4,235.3 v28" stroke="#8fd5ff" stroke-width="10" stroke-linecap="round"/><ellipse cx="237.4" cy="267.3" rx="13" ry="6.5" fill="#8fd5ff"/><polygon points="90,205 200,260 200,150 90,95" fill="#3e362f" stroke="#8fd5ff" stroke-width="2.2" stroke-linejoin="round"/><polygon points="310,205 200,260 200,150 310,95" fill="#1d81c8" stroke="#8fd5ff" stroke-width="2.2" stroke-linejoin="round"/><polygon points="200,40 310,95 200,150 90,95" fill="#2a90d8" stroke="#8fd5ff" stroke-width="2.2" stroke-linejoin="round"/><g transform="matrix(1,0.5,0,-1,90,205)"><path d="M22,26 h34" stroke="#8fd5ff" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M22,38 h34" stroke="#8fd5ff" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M22,50 h34" stroke="#8fd5ff" stroke-width="3" stroke-linecap="round" opacity=".45"/></g><g transform="matrix(1,-0.5,0,-1,200,260)"><rect x="12" y="18" width="86" height="76" rx="12" fill="#161411" stroke="#8fd5ff" stroke-width="2" stroke-opacity=".7"/><g filter="url(#iso-brilho)"><rect x="34" y="60" width="12" height="18" rx="6" fill="#5ec2ff"/><rect x="68" y="60" width="12" height="18" rx="6" fill="#5ec2ff"/></g><path d="M48,36 h14" stroke="#8fd5ff" stroke-width="4" stroke-linecap="round"/></g><ellipse cx="200" cy="33" rx="24" ry="12" fill="none" stroke="#8fd5ff" stroke-width="5" filter="url(#iso-brilho)"/><circle cx="200" cy="33" r="4" fill="#5ec2ff"/><path d="M100,152 Q70,174 74,206" fill="none" stroke="#8fd5ff" stroke-width="9" stroke-linecap="round"/><circle cx="74" cy="206" r="9.5" fill="#8fd5ff"/><path d="M300,152 Q344,186 294,172" fill="none" stroke="#8fd5ff" stroke-width="9" stroke-linecap="round"/><circle cx="294" cy="172" r="9.5" fill="#8fd5ff"/><circle cx="260" cy="0" r="5" fill="none" stroke="#8fd5ff" stroke-width="3"/><circle cx="278" cy="-18" r="7" fill="none" stroke="#8fd5ff" stroke-width="3"/><circle cx="302" cy="-40" r="10" fill="none" stroke="#8fd5ff" stroke-width="3"/></svg></div>
+          </div>
+        </div>
+        
+      </div>
+<div class="bloco" id="capa-reels"><p class="rotulo"><b>capa-reels</b> · Capa de reels: Título dentro da faixa central de 1080 × 1440: é o que aparece na grade do perfil.</p>
+        <div class="peca vert">
+          <div class="p-grade"></div><div class="p-brilho baixo"></div>
+          <div class="zona corte34"></div><div class="zona ui-base"></div>
+          <div class="pi" style="justify-content:center;padding-top:22.2cqw;padding-bottom:22.2cqw">
+            <span class="k">Reels · Na prática</span>
+            <p class="t g">O que acontece quando o lead <em>escreve às 22h.</em></p>
+            <div class="rod" style="margin-top:7cqw"><div class="assin"><svg aria-hidden="true"><use href="#mono"/></svg><div><b>Kennidi Anderson</b><span>Soluções digitais para empresas</span></div></div></div>
+          </div>
+        </div>
+        
+      </div>
+<div class="bloco" id="capa-linkedin"><p class="rotulo"><b>capa-linkedin</b> · 1584 × 396. O círculo tracejado é onde a foto cobre a capa. Para o YouTube, centralize este conteúdo num banner de 2560 × 1440.</p><div class="banner" aria-label="Modelo de capa do LinkedIn">
+      <div class="p-grade"></div><div class="p-brilho"></div>
+      <div class="ban-av"></div>
+      <div class="ban-in">
+        <p class="bt">Soluções digitais que <em>trabalham dentro da sua empresa.</em></p>
+        <p class="ba">Atendimento <i>◆</i> Vendas <i>◆</i> Marketing <i>◆</i> Financeiro <i>◆</i> RH <i>◆</i> Gestão</p>
+      </div>
+      <svg class="ban-iso" aria-hidden="true"><use href="#iso"/></svg>
+    </div></div>
+<div class="bloco" id="destaque-solucoes"><p class="rotulo"><b>destaque · Soluções</b> · 1080 × 1920, o Instagram recorta o círculo central</p><div class="peca vert capa-dest"><div class="p-grade"></div><div class="p-brilho"></div><svg viewBox="0 0 24 24"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg></div></div>
+<div class="bloco" id="destaque-resultados"><p class="rotulo"><b>destaque · Resultados</b> · 1080 × 1920, o Instagram recorta o círculo central</p><div class="peca vert capa-dest"><div class="p-grade"></div><div class="p-brilho"></div><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div></div>
+<div class="bloco" id="destaque-bastidores"><p class="rotulo"><b>destaque · Bastidores</b> · 1080 × 1920, o Instagram recorta o círculo central</p><div class="peca vert capa-dest"><div class="p-grade"></div><div class="p-brilho"></div><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div></div>
+<div class="bloco" id="destaque-sobre"><p class="rotulo"><b>destaque · Sobre</b> · 1080 × 1920, o Instagram recorta o círculo central</p><div class="peca vert capa-dest"><div class="p-grade"></div><div class="p-brilho"></div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div></div>
+<div class="bloco" id="destaque-agenda"><p class="rotulo"><b>destaque · Agenda</b> · 1080 × 1920, o Instagram recorta o círculo central</p><div class="peca vert capa-dest"><div class="p-grade"></div><div class="p-brilho"></div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div></div>
+<script>
+var w = document.getElementById("waffle");
+if (w) for (var i = 0; i < 100; i++) { var c = document.createElement("i"); if (i < 53) c.className = "on"; w.appendChild(c); }
+var alt = document.getElementById("alt-guias");
+alt.addEventListener("click", function () {
+  var on = document.body.classList.toggle("mostrar-guias");
+  alt.setAttribute("aria-pressed", on ? "true" : "false");
+  alt.lastChild.textContent = on ? "Esconder margens de segurança" : "Mostrar margens de segurança";
+});
+</script>
+</body>
+</html>

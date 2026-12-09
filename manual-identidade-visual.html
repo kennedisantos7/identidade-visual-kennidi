@@ -1,0 +1,1359 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0">
+<title>Manual das Redes KA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Special+Elite&family=Rubik+Glitch&family=Rubik+80s+Fade&family=Rubik+Broken+Fax&display=swap">
+<style>
+/* Layout: o manual usa a mesma linguagem da home (faixas escuras e claras,
+   etiqueta Special Elite em caixa alta, título Plus Jakarta Sans). As peças de exemplo
+   são desenhadas em 1080 px e escalam por cqw: 1 px da peça = 0,0926cqw. */
+:root {
+  --bg: #141210;
+  --bg2: #1a1714;
+  --marinho: #1e1a16;
+  --azul: #5ec2ff;
+  --ceu: #8fd5ff;
+  --fg: #f2ebdd;
+  --dim: #b9ae9b;
+  --dim2: #8f8574;
+  --linha: rgba(242, 235, 221, 0.14);
+  --linha2: rgba(242, 235, 221, 0.26);
+  --papel: #fbf6ec;
+  --gelo: #f2ebdd;
+  --papel2: #efe6d4;
+  --tinta: #141210;
+  --tinta2: #4a4338;
+  --tinta3: #6b6253;
+  --borda: #d6c9b1;
+  --cta: #5ec2ff;
+  --cta-tx: #141210;
+  --ok: #3ccb7f;
+  --alerta: #f08a24;
+  --erro: #ff5a5a;
+  --guia: rgba(255, 90, 90, 0.85);
+
+  --ui: "Plus Jakarta Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --mono: "Special Elite", "Courier New", ui-monospace, monospace;
+  --display: "Rubik Glitch", "Arial Black", Impact, sans-serif;
+  --retro: "Rubik 80s Fade", "Arial Black", Impact, sans-serif;
+  --fax: "Rubik Broken Fax", "Arial Black", Impact, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--ui);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.in {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+section.faixa { padding-block: clamp(64px, 9vw, 112px); position: relative; }
+.faixa.clara { background: var(--papel); color: var(--tinta); }
+.faixa.gelo { background: var(--papel2); color: var(--tinta); }
+.faixa.marinho { background: linear-gradient(180deg, var(--marinho), #1c1815); }
+
+.kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ceu);
+  margin: 0 0 16px;
+}
+.clara .kicker, .gelo .kicker { color: var(--azul); }
+h1, h2, h3 { margin: 0; letter-spacing: -0.035em; font-weight: 600; text-wrap: balance; }
+h2 { font-size: clamp(30px, 4vw, 48px); line-height: 1.06; }
+h2 em, h1 em { font-style: normal; color: var(--ceu); }
+.clara h2 em, .gelo h2 em { color: var(--azul); }
+h3 { font-size: 20px; line-height: 1.2; letter-spacing: -0.02em; }
+.lead { color: var(--dim); max-width: 640px; margin: 18px 0 0; font-size: 17px; }
+.clara .lead, .gelo .lead { color: var(--tinta2); }
+p { margin: 0; }
+.cab { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px 64px; align-items: end; margin-bottom: 44px; }
+.cab .lead { margin: 0; }
+@media (max-width: 820px) { .cab { grid-template-columns: 1fr; } }
+
+/* --- abertura ---------------------------------------------------------- */
+.topo { position: relative; overflow: hidden; padding-block: clamp(72px, 10vw, 128px) clamp(56px, 7vw, 88px); }
+.grade-pg {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(var(--linha) 1px, transparent 1px), linear-gradient(90deg, var(--linha) 1px, transparent 1px);
+  background-size: 44px 44px; opacity: 0.6;
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 70% 0%, #141210 25%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 70% at 70% 0%, #141210 25%, transparent 75%);
+}
+.brilho-pg { position: absolute; width: 720px; height: 720px; right: -200px; top: -320px; background: radial-gradient(circle, rgba(94, 194, 255,.35), transparent 65%); pointer-events: none; }
+.topo .in { position: relative; display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; }
+.marca { display: flex; align-items: center; gap: 14px; margin-bottom: 44px; }
+.marca svg { width: 30px; height: 38px; color: var(--fg); }
+.marca b { display: block; font-size: 17px; letter-spacing: -0.02em; }
+.marca span { font-family: var(--mono); font-size: 10.5px; letter-spacing: .2em; color: var(--ceu); text-transform: uppercase; }
+h1 { font-size: clamp(38px, 6vw, 72px); line-height: 1.02; letter-spacing: -0.04em; }
+.topo .iso-g { width: 100%; max-width: 440px; justify-self: end; }
+.resumo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--linha); border: 1px solid var(--linha); border-radius: 6px; overflow: hidden; margin-top: 56px; }
+.resumo div { background: var(--bg2); padding: 22px 24px; }
+.resumo dt { font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim2); margin-bottom: 8px; }
+.resumo dd { margin: 0; font-size: 15px; color: var(--fg); line-height: 1.5; }
+@media (max-width: 820px) {
+  .topo .in { grid-template-columns: 1fr; }
+  .topo .iso-g { justify-self: start; max-width: 300px; }
+  .resumo { grid-template-columns: 1fr; }
+}
+
+/* --- isométrico -------------------------------------------------------- */
+.iso-chapa { fill: #26211b; stroke: var(--ceu); stroke-opacity: .55; stroke-width: 1; }
+.iso-l { fill: #161411; stroke: var(--ceu); stroke-opacity: .45; stroke-width: 1; }
+.iso-r { fill: #1e1a16; stroke: var(--ceu); stroke-opacity: .45; stroke-width: 1; }
+.iso-t { fill: #26211b; stroke: var(--ceu); stroke-opacity: .7; stroke-width: 1; }
+.iso-cubo.on .iso-t { fill: #2181c5; }
+.iso-cubo.on .iso-l { fill: #1a81cb; }
+.iso-cubo.on .iso-r { fill: #1d81c8; }
+.iso-anel { fill: none; stroke: var(--ceu); stroke-width: 2; }
+.claro .iso-chapa, .gelo-p .iso-chapa { fill: #f2ebdd; stroke: var(--azul); }
+.claro .iso-l, .claro .iso-r, .claro .iso-t { fill: #fbf6ec; stroke: var(--azul); }
+.claro .iso-cubo.on .iso-t { fill: var(--azul); }
+
+/* --- paleta ------------------------------------------------------------ */
+.paleta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.cor { border-radius: 6px; overflow: hidden; border: 1px solid var(--linha2); background: var(--bg2); display: flex; flex-direction: column; }
+.cor-am { height: 104px; position: relative; }
+.cor-tx { padding: 14px 16px 16px; display: grid; gap: 4px; }
+.cor-tx b { font-size: 15px; letter-spacing: -0.01em; }
+.cor-tx code { font-family: var(--mono); font-size: 12px; color: var(--ceu); }
+.cor-tx p { font-size: 13px; color: var(--dim); line-height: 1.45; }
+.cor.dupla .cor-am { display: grid; grid-template-columns: 1fr 1fr; }
+@media (max-width: 920px) { .paleta { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 460px) { .paleta { grid-template-columns: 1fr; } }
+
+.proporcao { margin-top: 32px; display: flex; height: 44px; border-radius: 6px; overflow: hidden; border: 1px solid var(--linha2); }
+.proporcao span { display: grid; place-items: center; font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+.legenda-prop { margin-top: 10px; font-size: 13px; color: var(--dim); }
+
+/* --- tipografia -------------------------------------------------------- */
+.tipos { display: grid; gap: 1px; background: var(--borda); border: 1px solid var(--borda); border-radius: 6px; overflow: hidden; }
+.tipo { background: var(--papel); display: grid; grid-template-columns: 240px 1fr; gap: 28px; padding: 28px; align-items: center; }
+.tipo-meta { display: grid; gap: 6px; font-size: 13px; color: var(--tinta3); }
+.tipo-meta b { color: var(--tinta); font-size: 15px; }
+.tipo-meta code { font-family: var(--mono); font-size: 11.5px; color: var(--azul); line-height: 1.55; }
+.ex-titulo { font-size: clamp(28px, 4vw, 46px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; min-width: 0; }
+.ex-titulo em { font-style: normal; color: var(--azul); }
+.ex-corpo { font-size: 18px; color: var(--tinta2); max-width: 56ch; min-width: 0; }
+.ex-kicker { font-family: var(--mono); font-size: 14px; letter-spacing: .18em; text-transform: uppercase; color: var(--azul); min-width: 0; }
+.ex-num { font-family: var(--display); font-size: clamp(80px, 12vw, 140px); line-height: .85; letter-spacing: -0.01em; color: var(--tinta); min-width: 0; }
+@media (max-width: 720px) { .tipo { grid-template-columns: 1fr; gap: 14px; } }
+
+.escala { margin-top: 28px; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--borda); vertical-align: top; }
+th { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--tinta3); font-weight: 500; }
+td code { font-family: var(--mono); font-size: 12.5px; color: var(--azul); white-space: nowrap; }
+.escuro-t th { color: var(--dim2); }
+.escuro-t th, .escuro-t td { border-color: var(--linha2); }
+.escuro-t td code { color: var(--ceu); }
+
+/* --- elementos --------------------------------------------------------- */
+.elementos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.el { border: 1px solid var(--linha2); border-radius: 6px; background: var(--bg2); overflow: hidden; display: flex; flex-direction: column; }
+.el-vis { height: 150px; position: relative; display: grid; place-items: center; border-bottom: 1px solid var(--linha); overflow: hidden; }
+.el-tx { padding: 16px 18px 18px; display: grid; gap: 6px; }
+.el-tx p { font-size: 13.5px; color: var(--dim); line-height: 1.5; }
+@media (max-width: 920px) { .elementos { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .elementos { grid-template-columns: 1fr; } }
+.chip { display: inline-flex; align-items: center; font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--ceu); border: 1px solid var(--linha2); background: rgba(94, 194, 255,.1); padding: 8px 16px; border-radius: 999px; }
+.botao { display: inline-flex; align-items: center; gap: 12px; background: var(--cta); color: var(--cta-tx); border-radius: 999px; font-weight: 600; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; padding: 8px 8px 8px 20px; box-shadow: 0 0 0 1px rgba(94, 194, 255,.4), 0 14px 40px -10px rgba(94, 194, 255,.55); }
+.botao i { width: 26px; height: 26px; border-radius: 50%; background: rgba(20, 18, 16,.12); display: grid; place-items: center; font-style: normal; }
+.areas { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); display: flex; flex-wrap: wrap; gap: 6px 10px; justify-content: center; padding: 0 16px; }
+.areas i { color: var(--azul); font-style: normal; }
+
+/* --- peças (1080 px de base, tudo em cqw) ------------------------------ */
+.pecas { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 28px 20px; }
+.pecas.tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 860px) { .pecas.tres { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 540px) { .pecas.tres { grid-template-columns: minmax(0, 1fr); } }
+figure { margin: 0; min-width: 0; }
+figcaption { margin-top: 12px; font-size: 13.5px; color: var(--dim); line-height: 1.5; }
+figcaption b { display: block; color: var(--fg); font-size: 14.5px; margin-bottom: 2px; }
+.clara figcaption, .gelo figcaption { color: var(--tinta2); }
+.clara figcaption b, .gelo figcaption b { color: var(--tinta); }
+
+.peca {
+  container-type: inline-size;
+  aspect-ratio: 4 / 5;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--ui);
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--linha2);
+  max-width: 100%;
+}
+.peca.vert { aspect-ratio: 9 / 16; }
+.peca.claro { background: var(--papel); color: var(--tinta); box-shadow: 0 0 0 1px var(--borda); }
+.peca.gelo-p { background: var(--gelo); color: var(--tinta); box-shadow: 0 0 0 1px var(--borda); }
+.peca.marinho-p { background: linear-gradient(180deg, var(--marinho), #1c1815); }
+
+.p-grade {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(var(--linha) 1px, transparent 1px), linear-gradient(90deg, var(--linha) 1px, transparent 1px);
+  background-size: 4.07cqw 4.07cqw; opacity: .7;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 80% 0%, #141210 25%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 60% at 80% 0%, #141210 25%, transparent 75%);
+}
+.claro .p-grade, .gelo-p .p-grade {
+  background-image: linear-gradient(rgba(94, 194, 255,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(94, 194, 255,.09) 1px, transparent 1px);
+}
+.p-brilho { position: absolute; width: 90cqw; height: 90cqw; right: -30cqw; top: -40cqw; background: radial-gradient(circle, rgba(94, 194, 255,.42), transparent 65%); pointer-events: none; }
+.p-brilho.baixo { top: auto; bottom: -50cqw; left: -30cqw; right: auto; background: radial-gradient(circle, rgba(94, 194, 255,.3), transparent 65%); }
+
+.pi { position: absolute; inset: 0; padding: 11.11cqw 8.89cqw; display: flex; flex-direction: column; }
+.vert .pi { padding: 23.15cqw 8.89cqw 29.63cqw; }
+
+.k { font-family: var(--mono); font-size: 2.22cqw; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--ceu); }
+.claro .k, .gelo-p .k { color: var(--azul); }
+.t { font-size: 7.6cqw; font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; margin-top: 3cqw; text-wrap: balance; }
+.t em { font-style: normal; color: var(--ceu); }
+.claro .t em, .gelo-p .t em { color: var(--azul); }
+.t.g { font-size: 9cqw; }
+.c { font-size: 3.5cqw; line-height: 1.42; color: var(--dim); margin-top: 3.3cqw; }
+.claro .c, .gelo-p .c { color: var(--tinta2); }
+.c b { color: var(--fg); font-weight: 600; }
+.claro .c b, .gelo-p .c b { color: var(--tinta); }
+
+.assin { display: flex; align-items: center; gap: 2.2cqw; }
+.assin svg { width: 4.6cqw; height: 5.8cqw; color: currentColor; flex: none; }
+.assin b { display: block; font-size: 2.9cqw; letter-spacing: -0.02em; line-height: 1.1; }
+.assin span { font-family: var(--mono); font-size: 1.75cqw; letter-spacing: .2em; text-transform: uppercase; color: var(--ceu); }
+.claro .assin span, .gelo-p .assin span { color: var(--azul); }
+.rod { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 3cqw; }
+.mono-p { font-family: var(--mono); font-size: 2.04cqw; letter-spacing: .14em; text-transform: uppercase; color: var(--dim2); }
+.claro .mono-p, .gelo-p .mono-p { color: var(--tinta3); }
+.pager { position: absolute; top: 11.11cqw; right: 8.89cqw; font-family: var(--mono); font-size: 2.04cqw; letter-spacing: .14em; color: var(--dim2); }
+.claro .pager, .gelo-p .pager { color: var(--tinta3); }
+.pager b { color: var(--azul); font-weight: 500; }
+.p-chip { align-self: flex-start; font-family: var(--mono); font-size: 2.04cqw; letter-spacing: .16em; text-transform: uppercase; color: var(--ceu); border: 1px solid var(--linha2); background: rgba(94, 194, 255,.12); padding: 1.5cqw 3cqw; border-radius: 999px; }
+.p-cta { align-self: flex-start; display: inline-flex; align-items: center; gap: 2.4cqw; background: var(--cta); color: var(--cta-tx); border-radius: 999px; font-weight: 600; font-size: 2.6cqw; letter-spacing: .04em; text-transform: uppercase; padding: 1.6cqw 1.6cqw 1.6cqw 4.4cqw; box-shadow: 0 0 0 1px rgba(94, 194, 255,.4), 0 2.6cqw 7cqw -2cqw rgba(94, 194, 255,.55); }
+.p-cta i { font-style: normal; width: 5.6cqw; height: 5.6cqw; border-radius: 50%; background: rgba(20, 18, 16,.12); display: grid; place-items: center; }
+.verde-ponto { display: inline-block; width: 1.3cqw; height: 1.3cqw; border-radius: 50%; background: var(--cta); box-shadow: 0 0 1.6cqw var(--cta); margin-right: 1.6cqw; vertical-align: middle; position: relative; top: -.15cqw; }
+.traco { display: block; width: 7cqw; height: .5cqw; border-radius: 1cqw; background: var(--cta); box-shadow: 0 0 1.8cqw rgba(94, 194, 255,.6); }
+.seta-v { color: var(--cta); }
+.ao-vivo { margin-left: auto; font-style: normal; font-family: var(--mono); font-size: 1.6cqw; letter-spacing: .1em; color: var(--cta); text-transform: uppercase; }
+.p-masc { position: absolute; width: 38cqw; right: 6cqw; top: 17cqw; }
+.p-masc svg, .masc-card svg { display: block; width: 100%; height: auto; }
+.p-masc-flow { width: 58cqw; margin-top: 4cqw; align-self: flex-start; margin-left: -6cqw; }
+.p-masc-flow svg { display: block; width: 100%; height: auto; }
+.p-iso { position: absolute; width: 54cqw; right: -6cqw; top: 6cqw; opacity: .95; }
+.p-iso.peq { width: 38cqw; right: 6cqw; top: auto; bottom: 22cqw; }
+.linha-h { height: 1px; background: var(--linha2); margin: 4cqw 0; }
+.claro .linha-h, .gelo-p .linha-h { background: var(--borda); }
+
+/* dado */
+.num { font-family: var(--display); font-size: 40cqw; line-height: .8; letter-spacing: -0.01em; color: var(--tinta); }
+.num small { font-family: var(--ui); font-size: 4.2cqw; font-weight: 600; letter-spacing: -0.02em; color: var(--azul); margin-left: 2cqw; vertical-align: top; position: relative; top: 3cqw; }
+.waffle { display: grid; grid-template-columns: repeat(10, 1fr); gap: .75cqw; width: 28cqw; }
+.waffle i { aspect-ratio: 1; border-radius: .4cqw; background: #eddfc6; }
+.waffle i.on { background: var(--azul); }
+.dado-linha { display: flex; align-items: flex-end; justify-content: space-between; gap: 4cqw; margin-top: 4cqw; }
+.fonte { font-family: var(--mono); font-size: 1.85cqw; letter-spacing: .06em; color: var(--tinta3); line-height: 1.5; margin-top: 4cqw; }
+
+/* solução */
+.dor { font-size: 4.1cqw; line-height: 1.3; letter-spacing: -0.02em; font-weight: 500; color: var(--fg); margin-top: 4cqw; padding-left: 3cqw; border-left: .55cqw solid var(--azul); }
+.rot { font-family: var(--mono); font-size: 1.85cqw; letter-spacing: .16em; text-transform: uppercase; color: var(--dim2); margin-top: 5cqw; }
+
+/* bastidor: janela de sistema */
+.janela { margin-top: 5cqw; border: 1px solid var(--linha2); border-radius: 1.6cqw; background: #13110f; overflow: hidden; }
+.jan-barra { display: flex; gap: 1cqw; padding: 1.8cqw 2.4cqw; border-bottom: 1px solid var(--linha); align-items: center; }
+.jan-barra i { width: 1.4cqw; height: 1.4cqw; border-radius: 50%; background: #3b342d; }
+.jan-barra span { margin-left: 2cqw; font-family: var(--mono); font-size: 1.6cqw; letter-spacing: .1em; color: var(--dim2); text-transform: uppercase; }
+.evento { display: flex; align-items: center; gap: 2.2cqw; padding: 2.4cqw 2.8cqw; border-bottom: 1px solid var(--linha); font-size: 2.7cqw; color: var(--dim); }
+.evento:last-child { border-bottom: 0; }
+.evento b { color: var(--fg); font-weight: 600; margin-left: auto; white-space: nowrap; }
+.evento .pt { width: 1.5cqw; height: 1.5cqw; border-radius: 50%; flex: none; }
+.pt.ok { background: var(--ok); box-shadow: 0 0 1.6cqw var(--ok); }
+.pt.al { background: var(--alerta); box-shadow: 0 0 1.6cqw var(--alerta); }
+
+/* story */
+.enquete { margin-top: 6cqw; background: #fbf6ec; color: var(--tinta); border-radius: 4cqw; padding: 5cqw; box-shadow: 0 3cqw 8cqw -3cqw rgba(0, 0, 0,.6); }
+.enquete p { font-size: 4.2cqw; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; text-align: center; }
+.enquete div { display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw; margin-top: 4cqw; }
+.enquete span { border: 1px solid var(--borda); border-radius: 2.4cqw; padding: 3cqw; text-align: center; font-weight: 600; font-size: 3.6cqw; color: var(--azul); }
+.link-sticker { align-self: center; margin-top: 6cqw; background: #fbf6ec; color: var(--azul); border-radius: 2cqw; padding: 2.4cqw 4cqw; font-weight: 600; font-size: 3.4cqw; letter-spacing: -0.01em; }
+
+/* margens de segurança */
+.zona { position: absolute; pointer-events: none; display: none; z-index: 5; }
+.mostrar-guias .zona { display: block; }
+.zona.seg { inset: 11.11cqw 8.89cqw; border: 1.5px dashed var(--guia); }
+.vert .zona.seg { inset: 23.15cqw 8.89cqw 29.63cqw; }
+.zona.ui-top, .zona.ui-base { left: 0; right: 0; background: repeating-linear-gradient(135deg, rgba(255, 90, 90,.18) 0 1.2cqw, transparent 1.2cqw 2.4cqw); }
+.zona.ui-top { top: 0; height: 23.15cqw; }
+.zona.ui-base { bottom: 0; height: 29.63cqw; }
+.zona.corte34 { top: 0; bottom: 0; border-left: 1.5px dashed var(--ceu); border-right: 1.5px dashed var(--ceu); left: 3.15cqw; right: 3.15cqw; }
+.vert .zona.corte34 { left: 0; right: 0; top: 22.2cqw; bottom: 22.2cqw; border: 0; border-top: 1.5px dashed var(--ceu); border-bottom: 1.5px dashed var(--ceu); }
+
+.alternar { display: inline-flex; align-items: center; gap: 10px; background: transparent; color: var(--fg); border: 1px solid var(--linha2); border-radius: 999px; padding: 10px 18px; font: 500 13px var(--ui); cursor: pointer; }
+.alternar:hover { border-color: var(--ceu); }
+.gelo .alternar, .clara .alternar { color: var(--tinta); border-color: #d1cbc4; }
+.topo .in.resumo-in { display: block; }
+.alternar:focus-visible, .copiar:focus-visible { outline: 2px solid var(--ceu); outline-offset: 3px; }
+.alternar[aria-pressed="true"] { background: rgba(255, 90, 90,.12); border-color: var(--guia); }
+.alternar i { width: 14px; height: 14px; border: 1.5px dashed var(--guia); border-radius: 3px; }
+.legenda-guias { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 14px; font-size: 13px; color: var(--dim); }
+.legenda-guias span { display: inline-flex; align-items: center; gap: 8px; }
+.legenda-guias i { width: 18px; height: 10px; }
+.barra-guias { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 32px; }
+
+/* carrossel em sequência */
+.trilho { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 860px) { .trilho { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* feed */
+.feed-wrap { display: grid; grid-template-columns: minmax(0, 420px) 1fr; gap: 48px; align-items: start; }
+@media (max-width: 860px) { .feed-wrap { grid-template-columns: 1fr; } }
+.perfil { border: 1px solid var(--linha2); border-radius: 6px; background: var(--bg2); padding: 22px 18px 18px; max-width: 420px; }
+.perfil-top { display: flex; align-items: center; gap: 18px; }
+.avatar { width: 84px; height: 84px; border-radius: 50%; flex: none; background: center/cover no-repeat; box-shadow: 0 0 0 2px var(--bg2), 0 0 0 4px var(--azul); }
+.stats { display: flex; gap: 18px; font-size: 12.5px; color: var(--dim); }
+.stats b { display: block; color: var(--fg); font-size: 15px; }
+.perfil-nome { margin-top: 14px; font-weight: 600; font-size: 14px; }
+.perfil-bio { font-size: 13.5px; line-height: 1.45; white-space: pre-line; color: var(--fg); }
+.perfil-bio .cat { color: var(--dim); }
+.perfil-link { font-size: 13.5px; color: var(--ceu); font-weight: 500; }
+.destaques { display: flex; gap: 12px; margin: 18px 0 16px; overflow-x: auto; padding-bottom: 4px; }
+.dest { display: grid; justify-items: center; gap: 6px; font-size: 11px; color: var(--fg); flex: none; width: 62px; text-align: center; }
+.dest-c { width: 58px; height: 58px; border-radius: 50%; background: radial-gradient(circle at 50% 30%, #26211b, var(--bg)); box-shadow: 0 0 0 1px var(--linha2), 0 0 0 3px var(--bg2), 0 0 0 4px #483f36; display: grid; place-items: center; color: var(--ceu); }
+.dest-c svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.feed { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.feed .cel { aspect-ratio: 3 / 4; overflow: hidden; position: relative; background: var(--bg); }
+.feed .cel > .peca { position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); aspect-ratio: 4 / 5; height: 100%; width: auto; border-radius: 0; box-shadow: none; }
+.feed .cel > .peca.vert { aspect-ratio: 9 / 16; width: 100%; height: auto; top: 50%; bottom: auto; transform: translate(-50%, -50%); }
+.feed .cel .zona { display: none !important; }
+.regras-feed { display: grid; gap: 18px; }
+.regra { display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--linha); }
+.regra:last-child { border-bottom: 0; }
+.regra-n { font-family: var(--display); font-size: 34px; line-height: 1; color: var(--azul); }
+.regra p { color: var(--dim); font-size: 15px; margin-top: 4px; }
+
+/* conteúdo: pilares */
+.pilares { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.pilar { background: var(--papel); border: 1px solid var(--borda); border-radius: 6px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+.pilar-top { display: flex; justify-content: space-between; align-items: center; }
+.selo { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; background: var(--tinta); color: #fbf6ec; }
+.pct { font-family: var(--display); font-size: 30px; color: var(--azul); line-height: 1; }
+.pilar p { font-size: 14px; color: var(--tinta2); line-height: 1.5; }
+.pilar ul { margin: 4px 0 0; padding-left: 18px; font-size: 13.5px; color: var(--tinta); line-height: 1.55; }
+.pilar .fmt { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--borda); font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--tinta3); text-transform: uppercase; }
+@media (max-width: 960px) { .pilares { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .pilares { grid-template-columns: 1fr; } }
+.semana { margin-top: 28px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 1px solid var(--borda); border-radius: 6px; overflow: hidden; background: var(--borda); gap: 1px; }
+.dia { background: var(--papel); padding: 14px 12px; min-height: 120px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.dia > b { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--tinta3); font-weight: 500; }
+.tag { font-size: 12.5px; line-height: 1.35; padding: 7px 9px; border-radius: 6px; background: var(--papel2); color: var(--tinta); border-left: 3px solid var(--azul); }
+.tag.st { border-left-color: var(--tinta3); background: transparent; color: var(--tinta2); padding-left: 8px; }
+@media (max-width: 860px) { .semana { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* voz */
+.voz { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.voz-col { border: 1px solid var(--linha2); border-radius: 6px; padding: 22px; background: var(--bg2); }
+.voz-col h3 { margin-bottom: 14px; display: flex; gap: 10px; align-items: center; }
+.voz-col h3 i { width: 10px; height: 10px; border-radius: 50%; }
+.voz-col ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.voz-col li { font-size: 14.5px; color: var(--dim); line-height: 1.5; padding-left: 14px; border-left: 2px solid var(--linha2); }
+.voz-col li b { color: var(--fg); font-weight: 500; }
+@media (max-width: 720px) { .voz { grid-template-columns: 1fr; } }
+.legenda-mod { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 860px) { .legenda-mod { grid-template-columns: 1fr; } }
+.caixa { border: 1px solid var(--linha2); border-radius: 6px; background: var(--bg2); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.caixa-cab { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--linha); }
+.caixa-cab span { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim2); }
+.caixa pre { margin: 0; padding: 16px 18px 18px; font-family: var(--ui); font-size: 14px; line-height: 1.6; white-space: pre-wrap; color: var(--fg); overflow-wrap: anywhere; }
+.caixa pre .n { color: var(--dim2); font-family: var(--mono); font-size: 11.5px; }
+.copiar { background: transparent; border: 1px solid var(--linha2); color: var(--ceu); border-radius: 999px; padding: 5px 12px; font: 500 12px var(--ui); cursor: pointer; }
+.copiar:hover { border-color: var(--ceu); }
+
+/* redes */
+.redes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 860px) { .redes { grid-template-columns: 1fr; } }
+.rede { border: 1px solid var(--borda); border-radius: 6px; background: var(--papel); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.rede-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 18px 20px 14px; border-bottom: 1px solid var(--borda); }
+.rede-cab h3 { color: var(--tinta); }
+.rede-cab span { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: var(--azul); }
+.rede dl { margin: 0; padding: 6px 20px 16px; display: grid; grid-template-columns: 112px 1fr; gap: 0 16px; }
+.rede dt, .rede dd { padding: 10px 0; border-bottom: 1px solid var(--papel2); font-size: 13.5px; line-height: 1.5; }
+.rede dt { font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--tinta3); padding-top: 12px; }
+.rede dd { margin: 0; color: var(--tinta); min-width: 0; white-space: pre-line; }
+.rede dd code { font-family: var(--mono); font-size: 12px; color: var(--azul); }
+.rede dl > :nth-last-child(-n+2) { border-bottom: 0; }
+@media (max-width: 460px) { .rede dl { grid-template-columns: 1fr; } .rede dt { border-bottom: 0; padding-bottom: 0; } }
+.fixos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 36px; }
+.fixo { border-top: 2px solid var(--azul); padding-top: 14px; }
+.fixo b { display: block; font-size: 15px; color: var(--tinta); margin-bottom: 6px; }
+.fixo p { font-size: 13.5px; color: var(--tinta2); line-height: 1.5; }
+@media (max-width: 860px) { .fixos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 460px) { .fixos { grid-template-columns: 1fr; } }
+
+.banner { container-type: inline-size; aspect-ratio: 1584 / 396; position: relative; overflow: hidden; background: var(--bg); border-radius: 6px; box-shadow: 0 0 0 1px var(--linha2); margin-top: 36px; max-width: 100%; }
+.banner .p-grade { background-size: 2.8cqw 2.8cqw; }
+.banner .p-brilho { width: 50cqw; height: 50cqw; right: -6cqw; top: -26cqw; }
+.ban-in { position: absolute; inset: 0; padding: 4cqw 4cqw 4cqw 34cqw; display: flex; flex-direction: column; justify-content: center; }
+.ban-in .bt { font-size: 3.3cqw; font-weight: 600; letter-spacing: -0.035em; line-height: 1.06; max-width: 32ch; }
+.ban-in .bt em { font-style: normal; color: var(--ceu); }
+.ban-in .ba { margin-top: 1.6cqw; font-family: var(--mono); font-size: .95cqw; letter-spacing: .16em; color: var(--dim); text-transform: uppercase; }
+.ban-in .ba i { color: var(--azul); font-style: normal; }
+.ban-iso { position: absolute; right: 2cqw; top: 50%; transform: translateY(-50%); width: 20cqw; }
+.ban-av { position: absolute; left: 3cqw; bottom: -6cqw; width: 22cqw; height: 22cqw; border-radius: 50%; border: 1.5px dashed var(--guia); display: none; }
+.mostrar-guias .ban-av { display: block; }
+.banner-cap { margin-top: 12px; font-size: 13.5px; color: var(--tinta2); }
+
+/* mascote */
+.masc-topo { display: grid; grid-template-columns: minmax(0, 340px) 1fr; gap: 48px; align-items: center; margin-bottom: 44px; }
+.masc-heroi { background: radial-gradient(circle at 50% 40%, rgba(94, 194, 255,.28), transparent 70%); border: 1px solid var(--linha2); border-radius: 6px; padding: 24px; }
+.masc-heroi svg { display: block; width: 100%; height: auto; }
+.ficha { display: grid; grid-template-columns: 130px 1fr; gap: 0 20px; margin: 0; }
+.ficha dt, .ficha dd { padding: 12px 0; border-bottom: 1px solid var(--linha); font-size: 15px; }
+.ficha dt { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim2); padding-top: 15px; }
+.ficha dd { margin: 0; color: var(--fg); min-width: 0; }
+.ficha dd span { color: var(--dim); }
+@media (max-width: 820px) { .masc-topo { grid-template-columns: 1fr; } .masc-heroi { max-width: 340px; } }
+@media (max-width: 460px) { .ficha { grid-template-columns: 1fr; } .ficha dt { border-bottom: 0; padding-bottom: 0; } }
+.poses { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1000px) { .poses { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .poses { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.masc-card { border: 1px solid var(--linha2); border-radius: 6px; background: var(--bg2); padding: 14px 14px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.masc-card b { font-size: 14.5px; }
+.masc-card p { font-size: 12.5px; color: var(--dim); line-height: 1.45; }
+.masc-card code { font-family: var(--mono); font-size: 10.5px; color: var(--ceu); overflow-wrap: anywhere; }
+.masc-claro { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.masc-claro > div { border-radius: 6px; padding: 18px; display: grid; grid-template-columns: 90px 1fr; gap: 16px; align-items: center; }
+.masc-claro svg { width: 90px; height: auto; display: block; }
+.masc-claro p { font-size: 13.5px; line-height: 1.5; }
+@media (max-width: 720px) { .masc-claro { grid-template-columns: 1fr; } }
+
+/* carrossel pronto */
+.slides { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1000px) { .slides { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .slides { grid-template-columns: minmax(0, 1fr); } }
+.sl { border: 1px solid var(--linha2); border-radius: 6px; background: var(--bg2); padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.sl.claro-c { background: var(--papel); border-color: var(--borda); color: var(--tinta); }
+.sl-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.sl-n { font-family: var(--display); font-size: 28px; line-height: 1; color: var(--azul); }
+.sl-f { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim2); border: 1px solid var(--linha2); border-radius: 999px; padding: 3px 9px; }
+.claro-c .sl-f { color: var(--tinta3); border-color: var(--borda); }
+.sl-k { font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--ceu); }
+.claro-c .sl-k { color: var(--azul); }
+.sl-t { font-size: 19px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.15; text-wrap: balance; }
+.sl-t em { font-style: normal; color: var(--ceu); }
+.claro-c .sl-t em { color: var(--azul); }
+.sl-c { font-size: 13.5px; line-height: 1.5; color: var(--dim); }
+.claro-c .sl-c { color: var(--tinta2); }
+.sl-c ul { margin: 0; padding-left: 16px; display: grid; gap: 3px; }
+.sl-c b { color: var(--fg); font-weight: 600; }
+.claro-c .sl-c b { color: var(--tinta); }
+.sl-e { margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--linha2); font-size: 12px; color: var(--dim2); line-height: 1.45; }
+.claro-c .sl-e { border-color: var(--borda); color: var(--tinta3); }
+.sl-e b { color: var(--cta); font-weight: 500; }
+.claro-c .sl-e b { color: #3a8a12; }
+.car-acoes { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 0 0 22px; }
+details.texto-corrido { margin-top: 16px; }
+details.texto-corrido summary { cursor: pointer; color: var(--ceu); font-size: 14px; }
+
+/* checklist */
+.check { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+@media (max-width: 720px) { .check { grid-template-columns: 1fr; } }
+.check label { display: grid; grid-template-columns: 22px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--linha); font-size: 15px; color: var(--dim); cursor: pointer; }
+.check label b { color: var(--fg); font-weight: 500; }
+.check input { appearance: none; width: 20px; height: 20px; border: 1.5px solid var(--linha2); border-radius: 6px; margin: 2px 0 0; display: grid; place-items: center; cursor: pointer; }
+.check input:checked { background: var(--azul); border-color: var(--azul); }
+.check input:checked::after { content: ""; width: 9px; height: 5px; border: 2px solid #fbf6ec; border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); }
+.check input:focus-visible { outline: 2px solid var(--ceu); outline-offset: 2px; }
+.contador { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; color: var(--dim2); text-transform: uppercase; margin-top: 18px; }
+
+.rodape { border-top: 1px solid var(--linha); padding-block: 36px; font-size: 13.5px; color: var(--dim2); }
+.rodape .in { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; }
+.rodape code { font-family: var(--mono); font-size: 12px; color: var(--ceu); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .topo .iso-cubo.on { animation: sobe 3.2s ease-in-out infinite; }
+  @keyframes sobe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+}
+
+/* ===== Identidade retrô zine (12/2026): papel creme, tinta e azul claro ===== */
+:root { --gelo: #ecd8bd; }
+h1, h2, .t { font-family: var(--fax); font-weight: 400; letter-spacing: 0; word-spacing: .06em; }
+h3 { font-family: var(--mono); font-weight: 400; letter-spacing: 0; }
+.t em, h1 em { background: var(--azul); color: var(--tinta); padding: 0 .12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.claro .t em, .gelo-p .t em { color: var(--tinta); }
+.grade-pg { background-image: radial-gradient(var(--linha2) 1.2px, transparent 1.6px); background-size: 12px 12px; }
+.p-grade { background-image: radial-gradient(var(--linha2) .12cqw, transparent .16cqw) !important; background-size: 1.2cqw 1.2cqw !important; }
+.brilho-pg, .p-brilho { display: none !important; }
+.p-chip { border-radius: 2px; border: 1.5px solid var(--azul); background: transparent; transform: rotate(-1.5deg); color: var(--azul); }
+.p-cta { border-radius: 4px; border: 2px solid var(--tinta); font-family: var(--mono); font-weight: 400; color: var(--tinta); box-shadow: .9cqw .9cqw 0 var(--fg); }
+.claro .p-cta, .gelo-p .p-cta { box-shadow: .9cqw .9cqw 0 var(--tinta); }
+.p-cta i { border-radius: 2px; background: var(--tinta); color: var(--azul); }
+.verde-ponto, .traco { box-shadow: none; }
+.p-masc, .p-masc-flow { display: none !important; }
+.capa-dest svg { stroke: var(--azul); }
+
+/* ===== azul claro como cor principal; laranja só de acento ===== */
+.kicker, .k, .p-chip, .marca span { color: #ff4a1c; }
+.clara .kicker, .gelo .kicker, .claro .k, .gelo-p .k { color: #d9370c; }
+.p-chip { border-color: #ff4a1c; }
+.p-cta i { color: #ff4a1c; }
+.claro, .gelo-p, .clara, .gelo { --azul: #1f7fc4; }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mono" viewBox="0 0 223.54 279.66"><path fill-rule="evenodd" fill="currentColor" d="M0.513,279.498C0.361,279.457 0.197,279.323 0.149,279.199C0.000,278.810 1.258,275.504 2.243,273.698C2.342,273.518 2.594,272.843 2.803,272.198C3.443,270.226 3.966,268.878 4.273,268.411C4.433,268.166 4.705,267.529 4.878,266.996C5.699,264.453 6.226,263.100 7.136,261.193C7.510,260.409 7.664,260.002 8.618,257.259C8.829,256.653 9.115,255.978 9.254,255.759C9.392,255.539 9.558,255.172 9.622,254.943C9.686,254.714 9.950,254.039 10.208,253.443C10.466,252.847 10.790,252.022 10.928,251.610C11.478,249.960 12.030,248.568 12.291,248.169C12.443,247.937 12.706,247.360 12.874,246.887C13.043,246.414 13.453,245.276 13.785,244.360C14.117,243.443 14.495,242.371 14.626,241.976C14.756,241.582 15.018,241.042 15.208,240.776C15.544,240.303 15.829,239.577 16.614,237.193C16.825,236.551 17.116,235.801 17.261,235.526C17.867,234.373 18.603,232.569 19.233,230.694C19.602,229.593 20.048,228.431 20.223,228.110C20.398,227.789 20.702,227.076 20.897,226.526C21.093,225.976 21.390,225.151 21.558,224.693C21.852,223.890 21.863,221.075 21.869,146.580C21.873,76.552 21.899,69.276 22.136,69.038C22.368,68.806 23.482,68.776 31.882,68.776L41.366,68.776L41.662,69.227C41.942,69.654 41.958,71.124 41.967,96.769C41.972,111.669 41.934,134.022 41.883,146.443C41.832,158.864 41.845,169.195 41.912,169.401C41.992,169.651 42.165,169.776 42.427,169.776C42.890,169.776 43.231,169.420 43.545,168.610C43.669,168.289 44.174,167.249 44.666,166.298C45.159,165.347 45.703,164.147 45.874,163.631C46.587,161.483 46.878,160.738 47.171,160.311C47.467,159.879 47.860,158.934 48.571,156.943C48.962,155.850 49.544,154.541 50.216,153.246C50.486,152.726 50.707,152.213 50.707,152.108C50.707,151.922 51.187,150.743 52.214,148.401C53.415,145.664 53.698,144.981 53.926,144.276C54.531,142.399 54.937,141.340 55.138,141.106C55.403,140.798 56.291,138.707 56.694,137.441C57.126,136.083 57.865,134.266 58.228,133.669C58.530,133.171 58.722,132.683 59.531,130.360C59.722,129.810 60.058,128.985 60.277,128.526C60.939,127.137 61.670,125.403 61.926,124.610C62.536,122.719 62.947,121.659 63.226,121.259C63.532,120.821 64.149,119.289 64.696,117.610C65.066,116.471 65.638,115.177 66.425,113.693C66.570,113.418 66.806,112.837 66.949,112.401C67.091,111.966 67.323,111.253 67.464,110.818C67.606,110.383 67.943,109.600 68.214,109.080C68.485,108.559 68.707,108.027 68.707,107.896C68.707,107.766 68.891,107.314 69.115,106.892C69.340,106.470 69.633,105.756 69.767,105.305C69.901,104.855 70.118,104.270 70.251,104.006C70.384,103.742 70.582,103.157 70.693,102.705C70.803,102.253 71.034,101.686 71.206,101.445C71.377,101.204 71.680,100.599 71.879,100.100C73.017,97.239 73.263,96.600 73.577,95.693C73.768,95.143 74.052,94.506 74.209,94.276C74.365,94.047 74.627,93.447 74.789,92.943C74.952,92.439 75.143,91.951 75.214,91.860C75.285,91.768 75.473,91.243 75.632,90.693C75.791,90.143 76.278,88.943 76.715,88.026C77.483,86.415 77.895,85.371 78.522,83.443C78.686,82.939 78.952,82.271 79.114,81.960C79.536,81.146 80.351,79.178 80.708,78.110C81.285,76.380 82.020,74.576 82.259,74.301C82.391,74.150 82.593,73.726 82.709,73.360C82.824,72.993 83.031,72.472 83.167,72.202C83.304,71.932 83.547,71.257 83.706,70.702C83.866,70.147 84.350,68.953 84.782,68.049C85.215,67.144 85.671,66.094 85.796,65.715C86.492,63.607 87.202,61.838 88.224,59.665C88.404,59.283 88.669,58.570 88.813,58.081C88.957,57.593 89.132,57.118 89.202,57.026C89.272,56.935 89.463,56.447 89.625,55.943C89.788,55.439 90.067,54.818 90.246,54.563C90.424,54.309 90.645,53.821 90.737,53.480C90.902,52.863 91.305,51.857 92.225,49.763C92.490,49.160 92.707,48.559 92.707,48.427C92.707,48.295 92.892,47.916 93.117,47.585C93.342,47.253 93.615,46.617 93.725,46.171C93.834,45.725 94.062,45.081 94.232,44.741C94.402,44.401 94.541,44.015 94.541,43.883C94.541,43.751 94.757,43.233 95.021,42.730C95.285,42.228 95.593,41.527 95.706,41.172C95.819,40.817 96.054,40.276 96.228,39.970C96.562,39.387 96.993,38.255 97.568,36.448C97.757,35.855 98.091,35.106 98.310,34.784C98.528,34.462 98.707,34.106 98.707,33.991C98.707,33.877 98.889,33.388 99.111,32.905C99.333,32.422 99.663,31.576 99.843,31.026C100.345,29.494 100.928,28.072 101.247,27.601C101.406,27.367 101.678,26.767 101.852,26.267C102.616,24.068 103.036,22.982 103.360,22.366C103.551,22.003 103.707,21.611 103.707,21.494C103.707,21.378 103.924,20.812 104.189,20.238C104.875,18.749 105.371,17.482 105.623,16.572C105.743,16.139 105.993,15.539 106.177,15.239C106.547,14.638 106.965,13.632 107.791,11.360C108.750,8.722 108.893,8.370 109.237,7.813C109.423,7.512 109.713,6.837 109.883,6.313C110.515,4.358 110.901,3.330 111.401,2.276C111.684,1.681 111.999,1.015 112.101,0.796C112.203,0.578 112.465,0.319 112.682,0.220C113.164,0.000 113.447,0.307 113.622,1.238C113.685,1.574 113.909,2.152 114.120,2.521C114.331,2.891 114.598,3.493 114.714,3.860C114.830,4.226 115.023,4.678 115.144,4.864C115.265,5.050 115.547,5.800 115.771,6.531C116.395,8.565 116.851,9.800 117.146,10.250C117.396,10.632 117.650,11.310 118.623,14.193C119.150,15.754 119.853,17.432 120.195,17.943C120.461,18.339 121.270,20.427 121.714,21.860C121.827,22.226 122.046,22.714 122.200,22.943C122.463,23.334 122.620,23.714 123.647,26.443C123.871,27.039 124.158,27.751 124.285,28.026C124.411,28.301 124.567,28.751 124.631,29.026C124.695,29.301 124.929,29.847 125.153,30.238C125.376,30.629 125.663,31.267 125.789,31.655C126.277,33.144 127.069,35.207 127.275,35.526C127.393,35.710 127.586,36.160 127.702,36.526C127.819,36.893 128.057,37.429 128.230,37.717C128.404,38.005 128.652,38.568 128.781,38.967C129.410,40.912 130.055,42.676 130.200,42.851C130.460,43.164 131.795,46.422 132.561,48.610C132.737,49.114 133.004,49.745 133.153,50.012C133.303,50.280 133.608,50.992 133.832,51.596C134.055,52.199 134.463,53.293 134.738,54.026C135.013,54.760 135.376,55.737 135.545,56.198C135.715,56.659 136.083,57.473 136.364,58.007C136.644,58.540 136.874,59.078 136.874,59.201C136.874,59.324 137.062,59.778 137.291,60.209C137.520,60.640 137.707,61.120 137.707,61.276C137.707,61.432 137.883,61.890 138.098,62.294C138.312,62.698 138.583,63.315 138.698,63.666C138.814,64.017 139.088,64.616 139.306,64.998C139.525,65.380 139.704,65.788 139.705,65.905C139.708,66.189 140.803,69.064 141.148,69.693C141.407,70.165 141.563,70.557 142.706,73.610C143.708,76.284 143.965,76.903 144.180,77.160C144.501,77.546 145.395,80.075 145.488,80.863C145.562,81.485 145.506,81.599 144.712,82.446C144.242,82.949 142.904,84.407 141.740,85.687C140.576,86.967 139.437,88.213 139.207,88.456C138.121,89.608 136.657,91.184 135.291,92.673C134.466,93.572 133.022,95.106 132.082,96.082C130.190,98.047 129.954,98.121 129.621,96.844C129.528,96.486 129.329,95.856 129.178,95.443C129.028,95.031 128.758,94.243 128.579,93.693C128.400,93.143 127.975,92.056 127.635,91.276C127.009,89.841 126.404,88.209 125.938,86.693C125.797,86.235 125.503,85.509 125.284,85.080C124.895,84.315 124.211,82.595 123.573,80.776C123.396,80.272 122.971,79.222 122.630,78.443C122.289,77.664 121.870,76.614 121.700,76.110C120.944,73.870 120.387,72.410 120.208,72.194C119.980,71.919 119.286,70.086 117.888,66.061C117.704,65.530 117.397,64.877 117.207,64.610C116.881,64.151 116.722,63.763 115.882,61.360C115.462,60.158 115.016,59.089 114.284,57.526C113.983,56.885 113.612,56.003 113.458,55.568C113.251,54.979 113.073,54.749 112.765,54.672C112.536,54.614 112.270,54.647 112.172,54.745C111.947,54.970 111.236,56.633 110.277,59.180C109.865,60.272 109.345,61.510 109.122,61.930C108.684,62.752 107.707,65.008 107.707,65.198C107.707,65.483 106.465,68.595 106.106,69.208C105.887,69.582 105.707,69.978 105.707,70.086C105.707,70.402 104.579,73.287 104.123,74.134C103.895,74.560 103.707,75.010 103.707,75.134C103.706,75.258 103.482,75.810 103.207,76.360C102.933,76.910 102.708,77.457 102.708,77.576C102.707,77.892 101.763,80.364 101.199,81.526C100.456,83.057 99.756,84.795 99.621,85.443C99.555,85.764 99.369,86.289 99.210,86.610C99.050,86.931 98.824,87.493 98.707,87.860C98.590,88.226 98.366,88.714 98.209,88.943C98.052,89.172 97.768,89.810 97.577,90.360C97.387,90.910 96.991,91.960 96.698,92.693C96.405,93.426 95.992,94.528 95.780,95.141C95.568,95.755 95.272,96.444 95.122,96.673C94.972,96.902 94.749,97.450 94.627,97.891C94.364,98.841 93.852,100.145 93.203,101.526C92.944,102.076 92.606,102.864 92.452,103.276C92.298,103.689 91.947,104.589 91.672,105.276C91.397,105.964 91.031,106.928 90.859,107.419C90.687,107.910 90.394,108.558 90.207,108.860C90.021,109.161 89.713,109.847 89.524,110.384C89.335,110.921 89.008,111.847 88.799,112.443C88.407,113.558 87.974,114.572 87.269,116.026C87.047,116.485 86.747,117.272 86.603,117.776C86.458,118.281 86.280,118.768 86.207,118.860C86.134,118.951 85.955,119.433 85.808,119.930C85.662,120.427 85.428,121.006 85.290,121.218C85.151,121.429 84.859,122.073 84.640,122.648C84.421,123.223 84.001,124.293 83.706,125.026C83.411,125.760 83.018,126.810 82.831,127.360C82.645,127.910 82.365,128.547 82.208,128.776C82.051,129.006 81.753,129.681 81.546,130.276C80.672,132.781 80.373,133.588 79.904,134.710C79.631,135.361 79.296,136.111 79.159,136.376C79.021,136.642 78.604,137.760 78.232,138.860C77.860,139.960 77.170,141.722 76.700,142.776C76.229,143.831 75.769,144.951 75.676,145.267C75.439,146.072 74.473,148.444 74.068,149.215C73.735,149.846 73.273,151.169 72.783,152.887C72.648,153.360 72.352,154.073 72.125,154.470C71.897,154.868 71.710,155.307 71.709,155.446C71.708,155.585 71.532,155.960 71.317,156.279C71.103,156.599 70.805,157.197 70.657,157.610C69.412,161.062 69.124,161.770 68.115,163.876C67.891,164.344 67.707,164.816 67.707,164.926C67.707,165.193 66.786,167.647 66.293,168.693C65.797,169.745 65.131,171.378 64.627,172.776C63.808,175.048 63.422,176.043 63.171,176.526C63.027,176.801 62.791,177.401 62.646,177.860C62.125,179.501 61.239,181.884 60.632,183.276C60.293,184.056 59.868,185.208 59.689,185.837C59.509,186.466 59.199,187.264 59.000,187.611C58.693,188.144 58.671,188.282 58.859,188.509C58.981,188.656 59.139,188.776 59.210,188.776C59.441,188.776 74.558,173.490 80.059,167.693C81.016,166.685 83.371,164.247 85.294,162.276C87.216,160.306 89.539,157.920 90.456,156.975C91.373,156.030 93.024,154.330 94.124,153.198C97.939,149.271 102.496,144.520 103.557,143.365C104.144,142.726 105.230,141.563 105.971,140.781C106.712,139.999 107.948,138.685 108.718,137.860C109.488,137.035 111.208,135.235 112.539,133.860C113.871,132.485 116.009,130.238 117.292,128.868C119.779,126.211 121.444,124.457 125.041,120.707C126.278,119.417 127.966,117.652 128.791,116.785C129.616,115.918 130.666,114.824 131.124,114.353C132.631,112.804 134.742,110.587 138.795,106.298C140.993,103.972 143.581,101.267 144.546,100.286C145.512,99.306 147.086,97.612 148.045,96.522C149.004,95.432 150.501,93.814 151.373,92.927C152.244,92.039 153.632,90.574 154.457,89.670C155.282,88.766 156.595,87.356 157.374,86.536C161.258,82.450 163.057,80.518 164.365,79.026C164.767,78.568 165.664,77.588 166.360,76.849C171.044,71.867 172.715,70.114 173.374,69.490L174.124,68.779L187.374,68.819L200.624,68.860L200.675,69.302C200.708,69.583 200.615,69.826 200.420,69.969C200.252,70.092 198.545,71.843 196.627,73.860C194.709,75.876 192.377,78.314 191.446,79.276C190.515,80.239 189.311,81.506 188.772,82.093C188.232,82.679 187.303,83.654 186.706,84.259C186.110,84.865 184.530,86.522 183.195,87.943C179.466,91.912 174.385,97.254 173.452,98.188C172.656,98.984 168.038,103.846 165.707,106.341C165.112,106.979 163.975,108.182 163.182,109.014C162.389,109.846 160.492,111.858 158.966,113.485C157.440,115.112 155.802,116.840 155.325,117.324C154.848,117.808 153.445,119.286 152.207,120.610C150.970,121.933 149.165,123.845 148.196,124.858C147.228,125.871 146.253,126.891 146.030,127.124C145.807,127.358 144.724,128.549 143.624,129.773C142.524,130.996 140.751,132.904 139.684,134.012C138.616,135.120 137.481,136.342 137.161,136.728C136.840,137.114 136.057,137.976 135.420,138.645C134.782,139.313 133.110,141.097 131.704,142.610C130.297,144.122 127.979,146.594 126.552,148.103C125.125,149.612 123.365,151.487 122.642,152.270C121.918,153.052 120.981,154.037 120.559,154.457C120.136,154.877 118.441,156.639 116.791,158.373C115.141,160.106 112.403,162.950 110.707,164.694C109.012,166.437 106.312,169.249 104.707,170.942C103.103,172.636 101.569,174.247 101.298,174.524C101.027,174.800 100.360,175.551 99.817,176.193C99.273,176.835 98.538,177.638 98.184,177.978C97.791,178.356 97.541,178.750 97.541,178.992C97.541,179.412 98.205,180.300 100.852,183.418C101.735,184.458 102.532,185.444 102.624,185.609C102.716,185.773 103.223,186.422 103.752,187.051C105.202,188.773 106.294,190.149 107.693,192.013C108.388,192.940 109.107,193.856 109.291,194.047C109.474,194.239 109.887,194.749 110.207,195.181C110.528,195.614 111.207,196.468 111.715,197.080C112.223,197.692 112.958,198.606 113.347,199.110C113.737,199.614 114.692,200.851 115.471,201.860C116.250,202.868 117.293,204.218 117.789,204.860C118.285,205.501 118.939,206.357 119.241,206.762C119.543,207.167 119.942,207.654 120.127,207.845C120.312,208.037 120.725,208.554 121.044,208.996C121.363,209.438 122.112,210.390 122.707,211.112C123.303,211.835 124.146,212.898 124.581,213.476C125.612,214.846 126.755,216.300 127.791,217.559C128.249,218.117 128.887,218.926 129.207,219.359C129.528,219.791 129.941,220.312 130.124,220.515C130.540,220.976 132.360,223.210 132.798,223.796C132.977,224.036 134.287,225.711 135.707,227.518C137.128,229.325 138.451,231.027 138.647,231.300C138.843,231.572 139.113,231.885 139.248,231.994C139.383,232.104 139.854,232.718 140.295,233.360C140.736,234.001 141.181,234.601 141.284,234.693C141.387,234.785 141.988,235.535 142.620,236.360C143.981,238.138 144.387,238.648 146.049,240.665C146.741,241.506 147.656,242.685 148.083,243.286C148.509,243.887 149.127,244.664 149.456,245.013C149.785,245.362 150.342,246.070 150.695,246.587C151.047,247.104 151.663,247.895 152.063,248.346C152.790,249.164 154.048,250.752 155.839,253.110C156.361,253.797 157.201,254.855 157.706,255.461C158.211,256.067 158.887,256.921 159.207,257.359C159.528,257.796 159.979,258.351 160.210,258.591C160.440,258.830 161.190,259.762 161.876,260.662C163.567,262.877 164.623,264.217 165.669,265.472C166.555,266.535 167.003,267.112 169.657,270.610C170.457,271.664 171.415,272.873 171.785,273.296C172.951,274.631 174.451,276.462 174.613,276.750C174.699,276.902 175.138,277.496 175.588,278.070C176.074,278.689 176.369,279.215 176.313,279.362C176.230,279.578 174.567,279.610 163.213,279.610L150.208,279.610L149.565,279.028C149.211,278.709 148.615,277.977 148.240,277.403C147.865,276.829 147.135,275.835 146.618,275.193C146.100,274.551 145.308,273.539 144.858,272.943C143.679,271.383 141.356,268.383 140.276,267.026C138.846,265.230 137.983,264.110 137.691,263.671C137.545,263.451 136.832,262.563 136.108,261.698C135.383,260.834 134.266,259.436 133.624,258.592C132.982,257.748 131.932,256.413 131.291,255.625C130.649,254.838 129.788,253.743 129.377,253.193C128.967,252.643 128.252,251.743 127.788,251.193C127.324,250.643 126.740,249.887 126.489,249.512C126.238,249.138 125.716,248.452 125.329,247.990C124.941,247.527 123.762,246.044 122.707,244.694C121.653,243.345 120.370,241.743 119.856,241.134C119.342,240.525 118.803,239.801 118.657,239.526C118.512,239.251 117.931,238.501 117.367,237.860C116.803,237.218 116.109,236.357 115.824,235.947C115.259,235.133 115.049,234.862 114.283,233.959C114.004,233.629 113.655,233.172 113.508,232.943C113.360,232.714 112.689,231.876 112.015,231.082C111.342,230.288 110.529,229.275 110.209,228.832C109.889,228.389 109.214,227.528 108.709,226.918C106.920,224.758 105.951,223.546 105.478,222.874C105.214,222.499 104.497,221.593 103.885,220.860C103.272,220.126 102.482,219.114 102.128,218.610C101.774,218.106 101.211,217.393 100.875,217.026C100.540,216.660 99.864,215.835 99.372,215.193C98.881,214.551 98.298,213.839 98.078,213.610C97.707,213.225 95.383,210.316 94.634,209.299C94.456,209.057 93.593,207.972 92.717,206.888C91.841,205.803 90.957,204.664 90.753,204.357C90.550,204.049 90.287,203.737 90.170,203.662C90.052,203.587 89.619,203.078 89.207,202.529C88.795,201.981 87.895,200.847 87.207,200.009C86.520,199.171 85.573,198.007 85.103,197.422C82.872,194.649 82.523,194.276 82.164,194.276C81.912,194.276 81.020,195.075 79.295,196.847C77.917,198.261 74.649,201.618 72.031,204.306C69.414,206.994 66.564,209.943 65.698,210.859C64.832,211.775 63.599,213.050 62.957,213.692C62.315,214.334 59.990,216.728 57.790,219.012C53.132,223.849 49.596,227.490 46.195,230.952C39.688,237.575 38.992,238.361 38.487,239.655C38.228,240.318 37.903,241.272 37.764,241.776C37.625,242.281 37.368,242.927 37.193,243.213C37.018,243.499 36.874,243.842 36.874,243.976C36.874,244.110 36.682,244.589 36.447,245.040C36.029,245.843 35.583,247.022 34.813,249.360C34.601,250.001 34.266,250.825 34.068,251.191C33.870,251.556 33.707,251.953 33.707,252.072C33.707,252.192 33.549,252.600 33.355,252.980C33.161,253.360 32.869,254.126 32.705,254.682C32.377,255.798 31.453,258.064 31.203,258.365C31.115,258.471 30.863,259.075 30.642,259.708C30.421,260.342 30.003,261.497 29.713,262.276C29.424,263.056 29.041,264.132 28.863,264.668C28.685,265.204 28.393,265.850 28.213,266.102C28.033,266.354 27.807,266.915 27.710,267.349C27.612,267.783 27.394,268.413 27.224,268.749C27.054,269.085 26.829,269.767 26.723,270.264C26.618,270.761 26.393,271.399 26.223,271.681C26.053,271.962 25.818,272.493 25.701,272.859C25.584,273.225 25.312,273.855 25.098,274.259C24.883,274.662 24.707,275.096 24.707,275.221C24.707,275.792 23.469,278.572 22.994,279.068L22.475,279.610L11.633,279.590C5.670,279.580 0.666,279.538 0.513,279.498ZM200.496,279.494C200.334,279.452 200.062,279.142 199.892,278.805C199.538,278.103 198.707,275.738 198.707,275.432C198.707,275.319 198.491,274.769 198.225,274.210C197.533,272.749 197.045,271.507 196.706,270.344C196.543,269.786 196.289,269.096 196.142,268.811C195.995,268.526 195.874,268.183 195.874,268.048C195.874,267.914 195.621,267.328 195.312,266.745C195.003,266.163 194.696,265.426 194.630,265.107C194.563,264.787 194.369,264.285 194.200,263.989C194.030,263.694 193.841,263.169 193.779,262.823C193.718,262.476 193.452,261.693 193.188,261.082C192.923,260.471 192.707,259.869 192.707,259.746C192.707,259.622 192.545,259.223 192.347,258.857C191.998,258.214 191.517,257.007 190.854,255.110C190.678,254.606 190.357,253.781 190.141,253.276C189.338,251.402 188.994,250.500 188.706,249.511C188.543,248.952 188.300,248.277 188.166,248.011C188.032,247.744 187.832,247.157 187.722,246.705C187.611,246.253 187.384,245.690 187.216,245.455C187.048,245.219 186.797,244.642 186.658,244.173C186.519,243.703 186.292,243.101 186.154,242.835C186.016,242.568 185.792,241.940 185.654,241.438C185.367,240.386 184.877,239.118 184.207,237.693C183.760,236.741 183.289,235.421 182.811,233.776C182.691,233.363 182.393,232.651 182.150,232.194C181.906,231.736 181.707,231.256 181.707,231.127C181.707,230.998 181.511,230.478 181.272,229.972C181.033,229.466 180.699,228.596 180.531,228.039C179.980,226.212 179.464,224.863 179.082,224.254C178.876,223.924 178.707,223.550 178.706,223.423C178.705,223.297 178.518,222.794 178.291,222.306C178.064,221.818 177.769,221.030 177.635,220.556C177.296,219.348 176.397,216.926 176.141,216.526C176.024,216.343 175.612,215.256 175.227,214.110C174.841,212.964 174.420,211.833 174.291,211.597C173.971,211.011 172.514,207.160 171.798,205.007C171.672,204.629 171.417,204.020 171.229,203.652C170.840,202.889 170.391,201.774 169.704,199.860C168.695,197.053 168.422,196.342 168.145,195.812C167.819,195.188 167.128,193.262 166.786,192.026C166.552,191.182 166.010,189.874 165.267,188.360C165.042,187.901 164.750,187.151 164.619,186.693C164.222,185.301 163.375,182.895 163.214,182.701C163.004,182.448 161.503,178.502 160.877,176.557C160.705,176.024 160.440,175.398 160.288,175.165C160.136,174.933 159.857,174.320 159.669,173.802C159.480,173.284 159.081,172.185 158.782,171.360C157.755,168.524 157.430,167.692 157.126,167.110C156.959,166.789 156.725,166.189 156.605,165.776C156.295,164.702 155.470,162.427 155.226,161.976C154.844,161.267 154.009,159.202 153.697,158.193C153.188,156.550 152.476,154.699 152.181,154.252C152.028,154.022 151.786,153.465 151.643,153.013C151.383,152.200 150.610,150.030 149.836,147.941C149.615,147.345 149.303,146.656 149.142,146.410C148.812,145.907 148.379,144.412 148.376,143.767C148.373,143.203 148.724,142.753 151.308,140.011C152.509,138.736 154.038,137.093 154.704,136.360C155.371,135.626 156.564,134.351 157.354,133.526C158.144,132.701 159.715,130.958 160.845,129.651C162.188,128.099 163.013,127.276 163.227,127.276C163.468,127.276 163.679,127.555 164.028,128.332C164.289,128.913 164.557,129.644 164.624,129.957C164.691,130.270 164.920,130.901 165.134,131.360C165.751,132.682 166.381,134.277 166.715,135.360C167.158,136.797 167.847,138.596 168.214,139.274C168.515,139.832 168.669,140.243 169.642,143.091C169.874,143.768 170.162,144.481 170.283,144.674C170.404,144.868 170.597,145.320 170.711,145.679C170.825,146.039 171.053,146.564 171.218,146.846C171.530,147.380 172.181,149.032 172.703,150.610C173.024,151.581 173.453,152.673 174.211,154.443C174.466,155.039 174.879,156.089 175.128,156.776C175.378,157.464 175.807,158.490 176.081,159.057C176.561,160.049 176.928,161.015 177.782,163.526C178.246,164.893 178.862,166.364 179.453,167.513C179.684,167.964 179.874,168.436 179.874,168.563C179.874,168.689 179.995,169.026 180.142,169.311C180.289,169.596 180.543,170.286 180.706,170.844C180.869,171.403 181.283,172.497 181.625,173.276C181.968,174.056 182.642,175.837 183.124,177.235C183.606,178.634 184.080,179.873 184.176,179.989C184.374,180.227 185.207,182.357 186.537,186.026C186.736,186.576 187.008,187.196 187.141,187.403C187.392,187.793 188.162,189.808 188.705,191.494C188.876,192.027 189.086,192.552 189.172,192.661C189.257,192.770 189.466,193.235 189.635,193.693C189.805,194.151 190.070,194.751 190.224,195.026C190.378,195.301 190.594,195.826 190.705,196.193C191.047,197.332 191.890,199.508 192.139,199.898C192.420,200.337 192.938,201.677 194.055,204.860C194.505,206.143 195.011,207.381 195.179,207.610C195.347,207.839 195.620,208.401 195.786,208.860C196.943,212.057 197.223,212.822 197.618,213.856C197.863,214.495 198.139,215.111 198.232,215.223C198.417,215.446 199.251,217.712 199.617,218.989C199.743,219.427 199.992,220.033 200.171,220.336C200.350,220.639 200.590,221.181 200.704,221.540C200.818,221.899 201.021,222.368 201.156,222.582C201.392,222.958 201.612,223.529 202.479,226.021C202.702,226.660 203.013,227.373 203.170,227.605C203.444,228.007 203.653,228.541 204.587,231.211C204.815,231.862 205.115,232.574 205.254,232.794C205.392,233.013 205.558,233.381 205.622,233.610C205.686,233.839 205.950,234.514 206.208,235.110C206.645,236.118 206.848,236.677 207.480,238.610C207.615,239.022 207.938,239.810 208.199,240.360C209.077,242.215 209.419,243.023 209.717,243.943C210.177,245.367 210.994,247.436 211.188,247.669C211.408,247.935 212.345,250.167 212.562,250.943C212.801,251.799 213.677,254.067 214.139,255.026C214.597,255.979 215.294,257.838 215.611,258.951C215.729,259.367 215.917,259.878 216.027,260.085C216.507,260.980 218.230,265.297 218.566,266.443C218.660,266.764 218.911,267.328 219.123,267.697C219.336,268.065 219.785,269.115 220.120,270.030C220.456,270.945 220.884,272.068 221.071,272.526C221.259,272.985 221.516,273.660 221.643,274.026C221.770,274.393 222.022,274.993 222.203,275.360C222.727,276.423 223.541,278.606 223.541,278.950C223.541,279.123 223.396,279.342 223.218,279.437C222.899,279.608 201.142,279.662 200.496,279.494Z"/></symbol><symbol id="iso" viewBox="-4 -40 348 260"><polygon class="iso-l" points="0,125 170,210 170,217 0,132"/><polygon class="iso-r" points="340,125 170,210 170,217 340,132"/><polygon class="iso-chapa" points="170,40 340,125 170,210 0,125"/><g class="iso-cubo"><polygon class="iso-l" points="106,88 170,120 170,54 106,22"/><polygon class="iso-r" points="234,88 170,120 170,54 234,22"/><polygon class="iso-t" points="170,-10 234,22 170,54 106,22"/><ellipse class="iso-anel" cx="170" cy="22" rx="11" ry="5.5"/></g><g class="iso-cubo"><polygon class="iso-l" points="180,125 244,157 244,105 180,73"/><polygon class="iso-r" points="308,125 244,157 244,105 308,73"/><polygon class="iso-t" points="244,41 308,73 244,105 180,73"/></g><g class="iso-cubo"><polygon class="iso-l" points="32,125 96,157 96,105 32,73"/><polygon class="iso-r" points="160,125 96,157 96,105 160,73"/><polygon class="iso-t" points="96,41 160,73 96,105 32,73"/></g><g class="iso-cubo on"><polygon class="iso-l" points="106,162 170,194 170,142 106,110"/><polygon class="iso-r" points="234,162 170,194 170,142 234,110"/><polygon class="iso-t" points="170,78 234,110 170,142 106,110"/></g></symbol></svg>
+
+<!-- ===================================================== ABERTURA -->
+<header class="topo">
+  <div class="grade-pg"></div>
+  <div class="brilho-pg"></div>
+  <div class="in">
+    <div>
+      <div class="marca">
+        <svg aria-hidden="true"><use href="#mono"/></svg>
+        <div><b>Kennidi Anderson</b><span>Soluções digitais para empresas</span></div>
+      </div>
+      <p class="kicker">Manual das redes sociais · v1 · nov/2026</p>
+      <h1>A mesma cara do site, <em>em cada post e em cada perfil.</em></h1>
+      <p class="lead">Cores, tipos, formatos de post, legendas e o padrão de perfil em cada rede. Tudo tirado da home nova de kennidianderson.com.br, para quem abre o Instagram e depois o site sentir que está no mesmo lugar.</p>
+    </div>
+    <svg class="iso-g" aria-hidden="true"><use href="#iso"/></svg>
+  </div>
+  <div class="in resumo-in">
+    <dl class="resumo">
+      <div><dt>Quem fala</dt><dd>Kennidi, em primeira pessoa. Prestador de serviço que implanta sistemas dentro da empresa, não guru de tecnologia.</dd></div>
+      <div><dt>Para quem</dt><dd>Dono e gestor de empresa que perde lead, tempo e dinheiro na operação de atendimento, vendas e gestão.</dd></div>
+      <div><dt>O que as redes fazem</dt><dd>Levam para uma conversa. Toda peça termina no mesmo lugar do site: agendar uma reunião.</dd></div>
+    </dl>
+  </div>
+</header>
+
+<!-- ===================================================== CORES -->
+<section class="faixa marinho" id="cores">
+  <div class="in">
+    <div class="cab">
+      <div>
+        <p class="kicker">Cores</p>
+        <h2>Tinta, papel creme, <em>azul claro e um acento laranja.</em></h2>
+      </div>
+      <p class="lead">Os mesmos valores de <code style="font-family:var(--mono);font-size:13px;color:var(--ceu)">src/app/ia.css</code>. Identidade retrô zine: cara de revista independente impressa. Nenhuma peça usa cor fora desta lista. Quando um post pede mais energia, a resposta é tamanho, fita e contraste, não uma cor nova.</p>
+    </div>
+
+    <div class="paleta">
+      <div class="cor"><div class="cor-am" style="background:#141210;box-shadow:inset 0 -1px 0 var(--linha2)"></div><div class="cor-tx"><b>Tinta</b><code>#141210</code><p>Fundo das peças escuras; texto e contorno nas claras.</p></div></div>
+      <div class="cor"><div class="cor-am" style="background:#1e1a16"></div><div class="cor-tx"><b>Tinta 2</b><code>#1e1a16</code><p>Fundo escuro alternativo: post de solução.</p></div></div>
+      <div class="cor"><div class="cor-am" style="background:#5ec2ff"></div><div class="cor-tx"><b>Azul claro</b><code>#5ec2ff</code><p>A cor principal: botão, marca-texto do título, fita, ilustração.</p></div></div>
+      <div class="cor dupla"><div class="cor-am"><span style="background:#1f7fc4"></span><span style="background:#8fd5ff"></span></div><div class="cor-tx"><b>Azul escuro e azul de texto</b><code>#1f7fc4 · #8fd5ff</code><p>O azul sobre o claro; a palavra destacada sobre o escuro.</p></div></div>
+      <div class="cor"><div class="cor-am" style="background:#ff4a1c"></div><div class="cor-tx"><b>Laranja de acento</b><code>#ff4a1c</code><p>Só acento: carimbo e etiqueta, o "+" dos números, a faixa fina do topo, a seta do botão.</p></div></div>
+      <div class="cor"><div class="cor-am" style="background:#f2ebdd"></div><div class="cor-tx"><b>Papel creme</b><code>#f2ebdd</code><p>Fundo das peças claras e texto nas escuras.</p></div></div>
+      <div class="cor dupla"><div class="cor-am"><span style="background:#ecd8bd"></span><span style="background:#fbf6ec"></span></div><div class="cor-tx"><b>Kraft e papel claro</b><code>#ecd8bd · #fbf6ec</code><p>Fundo do post de dado; cartões sobre o creme.</p></div></div>
+      <div class="cor dupla"><div class="cor-am"><span style="background:#b9ae9b"></span><span style="background:#4a4338"></span></div><div class="cor-tx"><b>Texto de apoio</b><code>#b9ae9b · #4a4338</code><p>Corpo e legenda: o primeiro no escuro, o segundo no claro.</p></div></div>
+    </div>
+
+    <div class="proporcao" aria-label="Proporção de cor em uma peça">
+      <span style="flex:58;background:#141210;color:#b9ae9b">tinta 58%</span>
+      <span style="flex:25;background:#f2ebdd;color:#4a4338">creme 25%</span>
+      <span style="flex:14;background:#5ec2ff;color:#141210">azul 14%</span>
+      <span style="flex:3;background:#ff4a1c;color:#141210" title="acento">3</span>
+    </div>
+    <p class="legenda-prop">O azul claro é a cor principal. O laranja é só acento: carimbo, etiqueta, "+" e um detalhe por peça. Sobre o azul ou o laranja, o texto é sempre tinta.</p>
+    <p class="legenda-prop">Proporção de referência numa peça escura. As cores de status (verde <code style="font-family:var(--mono);color:var(--ok)">#3ccb7f</code>, azul claro <code style="font-family:var(--mono);color:var(--alerta)">#f08a24</code>, vermelho <code style="font-family:var(--mono);color:var(--erro)">#ff5a5a</code>) só aparecem dentro de uma tela de sistema, nunca como cor de post.</p>
+  </div>
+</section>
+
+<!-- ===================================================== TIPOS -->
+<section class="faixa clara" id="tipos">
+  <div class="in">
+    <div class="cab">
+      <div>
+        <p class="kicker">Tipografia</p>
+        <h2>Cinco famílias, cada uma com <em>um trabalho só.</em></h2>
+      </div>
+      <p class="lead">Rubik Broken Fax nos títulos, Special Elite (máquina de escrever) nos subtítulos, etiquetas e botões, Plus Jakarta Sans no texto corrido, Rubik Glitch nos números e Rubik 80s Fade na fita. As mesmas do site. Todas do Google Fonts, livres para uso comercial; no Canva e no Figma existem com o mesmo nome. No máximo duas Rubik por peça.</p>
+    </div>
+
+    <div class="tipos">
+      <div class="tipo">
+        <div class="tipo-meta"><b>Rubik Broken Fax</b>Títulos<code>entrelinha 1,08<br>destaque com marca-texto</code></div>
+        <p class="ex-titulo">Soluções digitais que <em style="background:var(--azul);color:var(--tinta);padding:0 .12em">trabalham dentro da sua empresa.</em></p>
+      </div>
+      <div class="tipo">
+        <div class="tipo-meta"><b>Special Elite</b>Subtítulo, etiqueta e botão<code>máquina de escrever<br>etiqueta em CAIXA ALTA, +14%</code></div>
+        <p class="ex-kicker" style="font-size:22px;letter-spacing:.02em;text-transform:none">Uma conversa para entender a sua operação.</p>
+      </div>
+      <div class="tipo">
+        <div class="tipo-meta"><b>Plus Jakarta Sans 400</b>Corpo e legenda<code>entrelinha 1,4<br>negrito em 700</code></div>
+        <p class="ex-corpo">Eu entro na operação, escolho o que faz sentido, construo e deixo funcionando, <b style="color:var(--tinta);font-weight:700">conectado ao que a sua empresa já usa.</b></p>
+      </div>
+      <div class="tipo">
+        <div class="tipo-meta"><b>Rubik Glitch</b>Só número grande<code>entrelinha 0,9<br>nunca em frase</code></div>
+        <p class="ex-num">53<span style="font-family:var(--mono);font-size:20px;color:var(--azul);margin-left:10px">de cada 100</span></p>
+      </div>
+      <div class="tipo">
+        <div class="tipo-meta"><b>Rubik 80s Fade</b>Fita e chamada curta<code>até 3 palavras<br>uma fita por peça</code></div>
+        <p style="font-family:var(--retro);font-size:44px;line-height:1;color:var(--tinta);background:var(--azul);padding:10px 18px;transform:rotate(-1.5deg);display:inline-block;margin:0">AGENDA ABERTA</p>
+      </div>
+    </div>
+
+    <div class="escala">
+      <table>
+        <thead><tr><th>Papel</th><th>Família</th><th>Feed 1080 px</th><th>Story 1080 × 1920</th><th>Regra</th></tr></thead>
+        <tbody>
+          <tr><td>Título de capa</td><td>Rubik Broken Fax</td><td><code>82–110 px</code></td><td><code>90–120 px</code></td><td>Até 4 linhas. Um trecho com marca-texto azul claro.</td></tr>
+          <tr><td>Título de miolo</td><td>Rubik Broken Fax</td><td><code>64–80 px</code></td><td><code>72–90 px</code></td><td>Uma ideia por slide.</td></tr>
+          <tr><td>Subtítulo</td><td>Special Elite</td><td><code>36–44 px</code></td><td><code>40–48 px</code></td><td>Frase curta, título de cartão.</td></tr>
+          <tr><td>Corpo</td><td>Jakarta 400</td><td><code>36–40 px</code></td><td><code>40–44 px</code></td><td>Nunca menos de 32 px. Até 45 palavras por slide.</td></tr>
+          <tr><td>Etiqueta e botão</td><td>Special Elite</td><td><code>24–28 px</code></td><td><code>28–30 px</code></td><td>Caixa alta só aqui. Diz o pilar ou a área.</td></tr>
+          <tr><td>Número</td><td>Rubik Glitch</td><td><code>240–400 px</code></td><td><code>320–480 px</code></td><td>Só dado real, com fonte escrita na peça.</td></tr>
+          <tr><td>Fita</td><td>Rubik 80s Fade</td><td><code>60–110 px</code></td><td><code>80–160 px</code></td><td>Até 3 palavras, faixa azul claro inclinada.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== ELEMENTOS -->
+<section class="faixa" id="elementos">
+  <div class="in">
+    <div class="cab">
+      <div>
+        <p class="kicker">Elementos gráficos</p>
+        <h2>Seis peças de montar, <em>todas tiradas da home.</em></h2>
+      </div>
+      <p class="lead">Um post é montado com estes elementos e nada mais. Robô, cérebro, foguete, mão de circuito e foto de banco ficam de fora.</p>
+    </div>
+    <div class="elementos">
+      <div class="el">
+        <div class="el-vis"><div class="grade-pg" style="-webkit-mask-image:radial-gradient(ellipse 80% 90% at 50% 0%,#141210 30%,transparent 80%);mask-image:radial-gradient(ellipse 80% 90% at 50% 0%,#141210 30%,transparent 80%)"></div><div class="brilho-pg" style="width:300px;height:300px;right:-80px;top:-150px"></div></div>
+        <div class="el-tx"><h3>Retícula e grão</h3><p>Pontos de 12 px que somem para baixo, com grão de papel por cima. Vai no fundo de toda peça escura.</p></div>
+      </div>
+      <div class="el">
+        <div class="el-vis"><svg style="width:180px;height:140px" aria-hidden="true"><use href="#iso"/></svg></div>
+        <div class="el-tx"><h3>Ilustração isométrica</h3><p>Blocos em ângulo, contorno creme, uma peça em azul claro. Representa sistema e integração sem cair no clichê.</p></div>
+      </div>
+      <div class="el">
+        <div class="el-vis"><span class="chip">Sistemas sob medida</span></div>
+        <div class="el-tx"><h3>Carimbo</h3><p>Special Elite em caixa alta num retângulo de contorno laranja, girado −1,5°. Uma por peça, acima do título.</p></div>
+      </div>
+      <div class="el">
+        <div class="el-vis"><p class="areas">Atendimento <i>◆</i> Vendas <i>◆</i> Marketing <i>◆</i> Financeiro <i>◆</i> RH <i>◆</i> Gestão</p></div>
+        <div class="el-tx"><h3>Linha de áreas</h3><p>As seis áreas separadas por losango azul claro. Rodapé de capa, banner e story de apresentação.</p></div>
+      </div>
+      <div class="el">
+        <div class="el-vis" style="gap:14px;align-content:center"><span class="botao">Agendar uma conversa <i>→</i></span><span style="display:flex;align-items:center;gap:18px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--cta);text-transform:uppercase"><i style="width:8px;height:8px;border-radius:50%;background:var(--cta);box-shadow:0 0 10px var(--cta)"></i>ao vivo<i style="width:34px;height:3px;border-radius: 2px;background:var(--cta);box-shadow:0 0 10px rgba(94, 194, 255,.6)"></i>→</span></div>
+        <div class="el-tx"><h3>Botão em bloco</h3><p>O botão do site e detalhes pequenos: ponto aceso, traço curto acima do título, seta, marcador. Bloco azul claro, borda em tinta e sombra dura deslocada.</p></div>
+      </div>
+      <div class="el">
+        <div class="el-vis"><div class="assin" style="container-type:normal;gap:12px"><svg style="width:26px;height:33px;color:var(--fg)" aria-hidden="true"><use href="#mono"/></svg><div><b style="font-size:15px">Kennidi Anderson</b><span style="font-size:10px">Soluções digitais para empresas</span></div></div></div>
+        <div class="el-tx"><h3>Assinatura</h3><p>Monograma KA, nome e função. Na capa do carrossel e no post avulso, sempre no canto inferior esquerdo.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================================================== FORMATOS -->
+<section class="faixa gelo" id="formatos">
+  <div class="in">
+    <div class="cab">
+      <div>
+        <p class="kicker">Formatos de post</p>
+        <h2>Seis modelos fixos. <em>Muda o texto, nunca o molde.</em></h2>
+      </div>
+      <p class="lead">Feed em 1080 × 1350 (4:5). Story e reels em 1080 × 1920. O Instagram mostra o feed cortado em 3:4 na grade do perfil, então nada importante encosta nas laterais.</p>
+    </div>
+
+    <div class="barra-guias">
+      <button type="button" class="alternar" id="alt-guias" aria-pressed="false"><i></i>Mostrar margens de segurança</button>
+      <div class="legenda-guias">
+        <span><i style="border:1.5px dashed var(--guia)"></i>Margem: 96 px laterais, 120 px topo e base</span>
+        <span><i style="border-left:1.5px dashed var(--ceu);border-right:1.5px dashed var(--ceu)"></i>Corte 3:4 da grade do perfil</span>
+        <span><i style="background:repeating-linear-gradient(135deg,rgba(255, 90, 90,.35) 0 3px,transparent 3px 6px)"></i>Faixa coberta pela interface (story)</span>
+      </div>
+    </div>
+
+    <h3 style="color:var(--tinta);margin-bottom:6px">1 · Carrossel educativo</h3>
+    <p style="color:var(--tinta2);font-size:15px;margin-bottom:20px;max-width:70ch">O formato principal. Capa escura com a promessa, miolo claro com uma ideia por slide, fechamento escuro com o botão. De 6 a 9 slides.</p>
+    <div class="trilho" id="carrossel">
+      <figure>
+        <div class="peca" data-feed="1">
+          <div class="p-grade"></div><div class="p-brilho"></div>
+          <svg class="p-iso" aria-hidden="true"><use href="#iso"/></svg>
+          <div class="zona seg"></div><div class="zona corte34"></div>
+          <div class="pi">
+            <div style="margin-top:auto"></div>
+            <span class="k">Pilar 1 · Entender</span>
+            <p class="t">Antes de contratar qualquer sistema, descubra <em>onde a sua empresa perde tempo.</em></p>
+            <div class="rod" style="margin-top:7cqw">
+              <div class="assin"><svg aria-hidden="true"><use href="#mono"/></svg><div><b>Kennidi Anderson</b><span>Soluções digitais para empresas</span></div></div>
+              <span class="mono-p">Arraste <span class="seta-v">→</span></span>
+            </div>
+          </div>
+        </div>
+        <figcaption><b>Capa</b>Promessa em até 4 linhas, etiqueta do pilar, assinatura.</figcaption>
+      </figure>
+      <figure>
+        <div class="peca claro">
+          <div class="zona seg"></div><div class="zona corte34"></div>
+          <span class="pager"><b>02</b> / 07</span>
+          <div class="pi">
+            <span class="k">Atendimento</span>
+            <p class="t" style="font-size:6.6cqw">O lead que escreve às 22h.</p>
+            <p class="c">Ninguém responde. De manhã ele já falou com o concorrente. <b>Esse é o primeiro lugar onde eu olho</b> numa empresa: quanto tempo o cliente espera pela primeira resposta.</p>
+            <div class="rod"><span class="mono-p">@kennidianderson</span></div>
+          </div>
+        </div>
+        <figcaption><b>Miolo</b>Uma ideia, título curto, até 45 palavras. Contador de slide no canto.</figcaption>
+      </figure>
+      <figure>
+        <div class="peca claro">
+          <div class="zona seg"></div><div class="zona corte34"></div>
+          <span class="pager"><b>05</b> / 07</span>
+          <div class="pi">
+            <span class="k">O que eu faço</span>
+            <p class="t" style="font-size:6.6cqw">Um atendimento automático <em>no WhatsApp.</em></p>
+            <p class="c">Atende na hora, qualifica, move o card no funil e passa a conversa para a equipe já com o resumo.</p>
+            <svg class="p-iso peq" aria-hidden="true"><use href="#iso"/></svg>
+            <div class="rod"><span class="mono-p">@kennidianderson</span></div>
+          </div>
+        </div>
+        <figcaption><b>Miolo com ilustração</b>Quando o slide mostra uma solução, o isométrico entra pequeno.</figcaption>
+      </figure>
+      <figure>
+        <div class="peca">
+          <div class="p-grade"></div><div class="p-brilho baixo"></div>
+          <div class="p-masc"><svg xmlns="http://www.w3.org/2000/svg" viewBox="10 -55 420 400" role="img" aria-label="Iso, mascote, acenando"><defs>
+<radialGradient id="iso-luz"><stop offset="0" stop-color="#5ec2ff" stop-opacity=".55"/><stop offset="1" stop-color="#5ec2ff" stop-opacity="0"/></radialGradient>
+<filter id="iso-brilho" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><ellipse cx="200" cy="312" rx="118" ry="24" fill="url(#iso-luz)"/><path d="M162.6,235.3 v28" stroke="#8fd5ff" stroke-width="10" stroke-linecap="round"/><ellipse cx="162.6" cy="267.3" rx="13" ry="6.5" fill="#8fd5ff"/><path d="M237.4,235.3 v28" stroke="#8fd5ff" stroke-width="10" stroke-linecap="round"/><ellipse cx="237.4" cy="267.3" rx="13" ry="6.5" fill="#8fd5ff"/><polygon points="90,205 200,260 200,150 90,95" fill="#3e362f" stroke="#8fd5ff" stroke-width="2.2" stroke-linejoin="round"/><polygon points="310,205 200,260 200,150 310,95" fill="#1d81c8" stroke="#8fd5ff" stroke-width="2.2" stroke-linejoin="round"/><polygon points="200,40 310,95 200,150 90,95" fill="#2a90d8" stroke="#8fd5ff" stroke-width="2.2" stroke-linejoin="round"/><g transform="matrix(1,0.5,0,-1,90,205)"><path d="M22,26 h34" stroke="#8fd5ff" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M22,38 h34" stroke="#8fd5ff" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M22,50 h34" stroke="#8fd5ff" stroke-width="3" stroke-linecap="round" opacity=".45"/></g><g transform="matrix(1,-0.5,0,-1,200,260)"><rect x="12" y="18" width="86" height="76" rx="12" fill="#161411" stroke="#8fd5ff" stroke-width="2" stroke-opacity=".7"/><g filter="url(#iso-brilho)"><path d="M29,58 Q38,74 47,58" fill="none" stroke="#5ec2ff" stroke-width="5" stroke-linecap="round"/><path d="M63,58 Q72,74 81,58" fill="none" stroke="#5ec2ff" stroke-width="5" stroke-linecap="round"/></g><path d="M45,40 Q55,24 65,40 Z" fill="#8fd5ff"/></g><ellipse cx="200" cy="33" rx="24" ry="12" fill="none" stroke="#8fd5ff" stroke-width="5" filter="url(#iso-brilho)"/><circle cx="200" cy="33" r="4" fill="#5ec2ff"/><path d="M100,152 Q70,174 74,206" fill="none" stroke="#8fd5ff" stroke-width="9" stroke-linecap="round"/><circle cx="74" cy="206" r="9.5" fill="#8fd5ff"/><path d="M300,152 Q356,144 344,78" fill="none" stroke="#8fd5ff" stroke-width="9" stroke-linecap="round"/><circle cx="344" cy="78" r="9.5" fill="#8fd5ff"/><path d="M364,56 q12,10 6,26 M378,48 q18,16 8,40" fill="none" stroke="#5ec2ff" stroke-width="4" stroke-linecap="round"/></svg></div>
+          <div class="zona seg"></div><div class="zona corte34"></div>
+          <span class="pager"><b>07</b> / 07</span>
+          <div class="pi">
+            <div style="margin-top:auto"></div>
+            <p class="t">Quer ver por onde começar <em>na sua empresa?</em></p>
+            <p class="c">Uma conversa para entender a sua operação. Sem compromisso e sem apresentação de produto.</p>
+            <div style="display:flex;align-items:center;gap:3cqw;margin-top:5cqw">
+              <span class="p-cta">Agendar uma conversa <i>→</i></span>
+              <span class="mono-p">Link na bio</span>
+            </div>
+          </div>
+        </div>
+        <figcaption><b>Fechamento</b>A pergunta do site, o botão azul claro e onde clicar.</figcaption>
+      </figure>
+    </div>
+
+    <h3 style="color:var(--tinta);margin:56px 0 20px">2 a 6 · Posts avulsos, story e reels</h3>
+    <div class="pecas tres">
+      <figure>
+        <div class="peca gelo-p" data-feed="2">
+          <div class="p-grade"></div>
+          <div class="zona seg"></div><div class="zona corte34"></div>
+          <div class="pi">
+            <span class="k">O gargalo das empresas hoje</span>
+            <div class="dado-linha">
+              <p class="num">53</p>
+              <div class="waffle" aria-hidden="true" id="waffle"></div>
+            </div>
+            <p class="c" style="margin-top:4cqw"><b>De cada 100 lideranças de empresas brasileiras,</b> 53 tiveram projetos de tecnologia adiados ou parados por falta de gente qualificada.</p>
+            <p class="fonte">Fonte: pesquisa Opinion Box para a Deel, publicada pelo Valor Econômico em 07/10/2026.</p>
+            <div class="rod"><div class="assin"><svg aria-hidden="true"><use href="#mono"/></svg><div><b>Kennidi Anderson</b><span>Soluções digitais para empresas</span></div></div></div>
+          </div>
+        </div>
+        <figcaption><b>2 · Dado</b>Fundo kraft, número em Rubik Glitch, gráfico simples e a fonte escrita. Número inventado ou sem fonte não vira post.</figcaption>
+      </figure>
+      <figure>
+        <div class="peca marinho-p" data-feed="3">
+          <div class="p-grade"></div><div class="p-brilho"></div>
+          <svg class="p-iso" style="width:40cqw;top:9cqw;right:4cqw" aria-hidden="true"><use href="#iso"/></svg>
+          <div class="zona seg"></div><div class="zona corte34"></div>
+          <div class="pi">
+            <span class="p-chip">Vendas</span>
+            <p class="t" style="margin-top:14cqw">Agente SDR</p>
+            <p class="dor">“O lead escreve à noite, ninguém responde e de manhã ele já falou com o concorrente.”</p>
+            <p class="rot"><span class="verde-ponto"></span>O que resolve</p>
+            <p class="c" style="margin-top:1.6cqw">atendimento automático que atende no WhatsApp, qualifica, move o Kanban e passa a conversa para a equipe.</p>
+            <div class="rod"><div class="assin"><svg aria-hidden="true"><use href="#mono"/></svg><div><b>Kennidi Anderson</b><span>Soluções digitais para empresas</span></div></div></div>
+          </div>
+        </div>
+        <figcaption><b>3 · Solução</b>Uma solução do catálogo do site por post: área, nome, a dor nas palavras do cliente e o que resolve. São 25 soluções, rendem meses de conteúdo.</figcaption>
+      </figure>
+      <figure>
+        <div class="peca" data-feed="4">
+          <div class="p-grade"></div><div class="p-brilho"></div>
+          <div class="zona seg"></div><div class="zona corte34"></div>
+          <div class="pi">
+            <span class="k">Como eu trabalho</span>
+            <span class="traco" style="margin-top:auto"></span>
+            <p class="t g" style="margin-top:4cqw">Nada de ferramenta solta <em>que ninguém usa.</em></p>
+            <p class="c">Eu entro na operação, escolho o que faz sentido, construo e deixo funcionando.</p>
+            <div class="rod" style="margin-top:8cqw"><div class="assin"><svg aria-hidden="true"><use href="#mono"/></svg><div><b>Kennidi Anderson</b><span>Soluções digitais para empresas</span></div></div></div>
+          </div>
+        </div>
+        <figcaption><b>4 · Frase</b>Opinião ou princípio de trabalho em letra grande. Uma frase, sem aspas, assinada.</figcaption>
+      </figure>
+      <figure>
+        <div class="peca" data-feed="5">
+          <div class="p-grade"></div><div class="p-brilho"></div>
+          <div class="zona seg"></div><div class="zona corte34"></div>
+          <div class="pi">
+            <span class="k">Bastidor · sistema no ar</span>
+            <p class="t" style="font-size:6.2cqw">O que o dono vê <em>de manhã.</em></p>
+            <div class="janela">
+              <div class="jan-barra"><i></i><i></i><i></i><span>Painel · ontem</span><em class="ao-vivo"><span class="verde-ponto"></span>ao vivo</em></div>
+              <div class="evento"><i class="pt ok"></i>Novo lead no WhatsApp, atendido em<b>4 s</b></div>
+              <div class="evento"><i class="pt ok"></i>Leads qualificados e enviados ao time<b>12</b></div>
+              <div class="evento"><i class="pt al"></i>Proposta parada há 3 dias<b>1 alerta</b></div>
+            </div>
+            <div class="rod"><span class="mono-p">Exemplo ilustrativo</span><span class="mono-p">@kennidianderson</span></div>
+          </div>
+        </div>
+        <figcaption><b>5 · Bastidor</b>Print real de sistema dentro da moldura de janela, dado de cliente borrado. Sem print real, marque como exemplo.</figcaption>
+      </figure>
+      <figure>
+        <div class="peca vert" data-feed="6">
+          <div class="p-grade"></div><div class="p-brilho"></div>
+          <div class="zona ui-top"></div><div class="zona ui-base"></div><div class="zona seg"></div>
+          <div class="pi">
+            <span class="k">Pergunta rápida</span>
+            <p class="t" style="font-size:8.4cqw">Quem responde o seu cliente <em>depois das 18h?</em></p>
+            <div class="enquete"><p>Alguém da equipe responde fora do horário?</p><div><span>Sim</span><span>Não</span></div></div>
+            <span class="link-sticker">Agendar uma conversa</span>
+            <div class="p-masc-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="10 -55 420 400" role="img" aria-label="Iso, mascote, pensando"><defs>
+<radialGradient id="iso-luz"><stop offset="0" stop-color="#5ec2ff" stop-opacity=".55"/><stop offset="1" stop-color="#5ec2ff" stop-opacity="0"/></radialGradient>
+<filter id="iso-brilho" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><ellipse cx="200" cy="312" rx="118" ry="24" fill="url(#iso-luz)"/><path d="M162.6,235.3 v28" stroke="#8fd5ff" stroke-width="10" stroke-linecap="round"/><ellipse cx="162.6" cy="267.3" rx="13" ry="6.5" fill="#8fd5ff"/><path d="M237.4,235.3 v28" stroke="#8fd5ff" stroke-width="10" stroke-linecap="round"/><ellipse cx="237.4" cy="267.3" rx="13" ry="6.5" fill="#8fd5ff"/><polygon points="90,205 200,260 200,150 90,95" fill="#3e362f" stroke="#8fd5ff" stroke-width="2.2" stroke-linejoin="round"/><polygon points="310,205 200,260 200,150 310,95" fill="#1d81c8" stroke="#8fd5ff" stroke-width="2.2" stroke-linejoin="round"/><polygon points="200,40 310,95 200,150 90,95" fill="#2a90d8" stroke="#8fd5ff" stroke-width="2.2" stroke-linejoin="round"/><g transform="matrix(1,0.5,0,-1,90,205)"><path d="M22,26 h34" stroke="#8fd5ff" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M22,38 h34" stroke="#8fd5ff" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M22,50 h34" stroke="#8fd5ff" stroke-width="3" stroke-linecap="round" opacity=".45"/></g><g transform="matrix(1,-0.5,0,-1,200,260)"><rect x="12" y="18" width="86" height="76" rx="12" fill="#161411" stroke="#8fd5ff" stroke-width="2" stroke-opacity=".7"/><g filter="url(#iso-brilho)"><rect x="34" y="60" width="12" height="18" rx="6" fill="#5ec2ff"/><rect x="68" y="60" width="12" height="18" rx="6" fill="#5ec2ff"/></g><path d="M48,36 h14" stroke="#8fd5ff" stroke-width="4" stroke-linecap="round"/></g><ellipse cx="200" cy="33" rx="24" ry="12" fill="none" stroke="#8fd5ff" stroke-width="5" filter="url(#iso-brilho)"/><circle cx="200" cy="33" r="4" fill="#5ec2ff"/><path d="M100,152 Q70,174 74,206" fill="none" stroke="#8fd5ff" stroke-width="9" stroke-linecap="round"/><circle cx="74" cy="206" r="9.5" fill="#8fd5ff"/><path d="M300,152 Q344,186 294,172" fill="none" stroke="#8fd5ff" stroke-width="9" stroke-linecap="round"/><circle cx="294" cy="172" r="9.5" fill="#8fd5ff"/><circle cx="260" cy="0" r="5" fill="none" stroke="#8fd5ff" stroke-width="3"/><circle cx="278" cy="-18" r="7" fill="none" stroke="#8fd5ff" stroke-width="3"/><circle cx="302" cy="-40" r="10" fill="none" stroke="#8fd5ff" stroke-width="3"/></svg></div>
+          </div>
+        </div>
+        <figcaption><b>6 · Story</b>Topo de 250 px e base de 320 px ficam livres: a interface cobre. Enquete e link são os adesivos nativos do Instagram.</figcaption>
+      </figure>
+      <figure>
+        <div class="peca vert" data-feed="7">
+          <div class="p-grade"></div><div class="p-brilho baixo"></div>
+          <div class="zona corte34"></div><div class="zona ui-base"></div>
+          <div class="pi" style="justify-content:center;padding-top:22.2cqw;padding-bottom:22.2cqw">
+            <span class="k">Reels · Na prática</span>
+            <p class="t g">O que acontece quando o lead <em>escreve às 22h.</em></p>
+            <div class="rod" style="margin-top:7cqw"><div class="assin"><svg aria-hidden="true"><use href="#mono"/></svg><div><b>Kennidi Anderson</b><span>Soluções digitais para empresas</span></div></div></div>
+          </div>
+        </div>
+        <figcaption><b>Capa de reels</b>Título dentro da faixa central de 1080 × 1440: é o que aparece na grade do perfil.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== FEED -->
+<section class="faixa" id="feed">
+  <div class="in">
+    <div class="cab">
+      <div>
+        <p class="kicker">Perfil e grade</p>
+        <h2>O perfil é a vitrine. <em>A grade alterna escuro e claro.</em></h2>
+      </div>
+      <p class="lead">A home do site alterna faixas escuras e claras. A grade do Instagram faz o mesmo: o post claro aparece a cada dois ou três escuros, e o visitante entende o perfil em um olhar.</p>
+    </div>
+    <div class="feed-wrap">
+      <div class="perfil">
+        <div class="perfil-top">
+          <div class="avatar" style="background-image:url(data:image/jpeg;base64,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)" role="img" aria-label="Foto de perfil: rosto do Kennidi"></div>
+          <div class="stats"><div><b>—</b>posts</div><div><b>—</b>seguidores</div><div><b>—</b>seguindo</div></div>
+        </div>
+        <p class="perfil-nome">Kennidi Anderson | Soluções Digitais</p>
+        <p class="perfil-bio"><span class="cat">Serviços de TI</span>
+Soluções digitais para empresas
+Soluções digitais que trabalham dentro da sua empresa
+Atendimento · Vendas · Marketing · Gestão
+Agende uma conversa ↓</p>
+        <p class="perfil-link">kennidianderson.com.br/agendar</p>
+        <div class="destaques">
+          <div class="dest"><div class="dest-c"><svg viewBox="0 0 24 24"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg></div>Soluções</div>
+          <div class="dest"><div class="dest-c"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>Resultados</div>
+          <div class="dest"><div class="dest-c"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>Bastidores</div>
+          <div class="dest"><div class="dest-c"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>Sobre</div>
+          <div class="dest"><div class="dest-c"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>Agenda</div>
+        </div>
+        <div class="feed" id="feed-grade"></div>
+      </div>
+
+      <div class="regras-feed">
+        <div class="regra"><span class="regra-n">1</span><div><h3>Foto de rosto, a mesma em todas as redes</h3><p>Rosto ocupando dois terços do círculo, fundo neutro, camiseta escura. A foto do exemplo é um recorte provisório do perfil.jpg do site: vale fazer uma foto dedicada, de frente, com luz de janela.</p></div></div>
+        <div class="regra"><span class="regra-n">2</span><div><h3>Nome com a função</h3><p>O campo nome entra na busca do Instagram. "Kennidi Anderson | Soluções Digitais" aparece para quem busca "soluções digitais".</p></div></div>
+        <div class="regra"><span class="regra-n">3</span><div><h3>Cinco destaques, sempre nesta ordem</h3><p>Soluções, Resultados, Bastidores, Sobre e Agenda. Capa com fundo tinta, ícone de traço em azul claro, sem texto dentro.</p></div></div>
+        <div class="regra"><span class="regra-n">4</span><div><h3>Três posts fixados</h3><p>Quem eu sou e o que faço (carrossel), um resultado medido de cliente e como funciona a conversa inicial.</p></div></div>
+        <div class="regra"><span class="regra-n">5</span><div><h3>Ritmo da grade</h3><p>No máximo dois posts claros seguidos e nunca dois do mesmo formato lado a lado.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== CONTEÚDO -->
+<section class="faixa clara" id="conteudo">
+  <div class="in">
+    <div class="cab">
+      <div>
+        <p class="kicker">O que postar</p>
+        <h2>Os 3 pilares do site viram <em>a linha editorial.</em></h2>
+      </div>
+      <p class="lead">Entender, Construir e Vender já organizam a home. Nas redes eles ganham um quarto pilar, a autoridade, porque quem contrata implantação quer saber quem está do outro lado.</p>
+    </div>
+    <div class="pilares">
+      <div class="pilar">
+        <div class="pilar-top"><span class="selo">Pilar 1</span><span class="pct">30%</span></div>
+        <h3 style="color:var(--tinta)">Entender</h3>
+        <p>As dores da operação, antes de qualquer ferramenta.</p>
+        <ul><li>Onde o tempo da equipe se perde</li><li>Sinais de que o atendimento perde venda</li><li>O que perguntar antes de contratar um sistema</li></ul>
+        <p class="fmt">Carrossel · frase</p>
+      </div>
+      <div class="pilar">
+        <div class="pilar-top"><span class="selo">Pilar 2</span><span class="pct">30%</span></div>
+        <h3 style="color:var(--tinta)">Construir</h3>
+        <p>As soluções e como elas são implantadas.</p>
+        <ul><li>Uma solução do catálogo por semana</li><li>Antes e depois de um processo</li><li>Integração com WhatsApp, CRM e ERP</li></ul>
+        <p class="fmt">Solução · bastidor · reels</p>
+      </div>
+      <div class="pilar">
+        <div class="pilar-top"><span class="selo">Pilar 3</span><span class="pct">20%</span></div>
+        <h3 style="color:var(--tinta)">Vender</h3>
+        <p>Tecnologia para o comercial: onde o dinheiro entra.</p>
+        <ul><li>LiveCoach, Prospecta AI, Proposta + Assinatura</li><li>Funil com próxima ação clara</li><li>Dado de mercado com fonte</li></ul>
+        <p class="fmt">Dado · carrossel · reels</p>
+      </div>
+      <div class="pilar">
+        <div class="pilar-top"><span class="selo" style="background:var(--azul)">Autoridade</span><span class="pct">20%</span></div>
+        <h3 style="color:var(--tinta)">Quem implanta</h3>
+        <p>Os 4 anos de marketing, a rotina e os resultados medidos.</p>
+        <ul><li>Case com número real e autorização</li><li>Rotina de implantação em vídeo</li><li>Depoimento de cliente</li></ul>
+        <p class="fmt">Bastidor · reels · story</p>
+      </div>
+    </div>
+
+    <div class="semana" aria-label="Semana de referência">
+      <div class="dia"><b>Seg</b><span class="tag">Carrossel · Entender</span><span class="tag st">Stories: enquete</span></div>
+      <div class="dia"><b>Ter</b><span class="tag">Reels · Construir</span></div>
+      <div class="dia"><b>Qua</b><span class="tag">Solução da semana</span><span class="tag st">Stories: bastidor</span></div>
+      <div class="dia"><b>Qui</b><span class="tag">Reels · Autoridade</span></div>
+      <div class="dia"><b>Sex</b><span class="tag">Carrossel ou dado · Vender</span><span class="tag st">Stories: link da agenda</span></div>
+      <div class="dia"><b>Sáb</b><span class="tag st">Stories livres</span></div>
+      <div class="dia"><b>Dom</b><span class="tag st">Sem post</span></div>
+    </div>
+    <p style="margin-top:12px;font-size:13.5px;color:var(--tinta3)">Semana de referência: 3 posts, 2 reels e stories em 4 dias. Se não couber na rotina, mantenha 3 posts por semana e corte reels antes de cortar o carrossel.</p>
+  </div>
+</section>
+
+<!-- ===================================================== VOZ -->
+<section class="faixa marinho" id="voz">
+  <div class="in">
+    <div class="cab">
+      <div>
+        <p class="kicker">Voz e legenda</p>
+        <h2>Escreve como o site fala: <em>direto, em primeira pessoa.</em></h2>
+      </div>
+      <p class="lead">Frase curta, a rotina da empresa no centro, nenhuma promessa que não dá para medir. Quem lê é dono de empresa, não programador.</p>
+    </div>
+    <div class="voz">
+      <div class="voz-col">
+        <h3><i style="background:var(--ok)"></i>Assim</h3>
+        <ul>
+          <li><b>"Eu implanto, integro e mantenho."</b> Verbos de quem faz o trabalho.</li>
+          <li><b>"O lead escreve à noite e ninguém responde."</b> A dor nas palavras do cliente.</li>
+          <li><b>"Conectado ao WhatsApp e ao CRM que você já usa."</b> Nome da ferramenta real.</li>
+          <li><b>"53 de cada 100", com a fonte.</b> Número só com origem.</li>
+          <li><b>"Agende uma conversa."</b> Uma chamada por legenda, sempre a mesma.</li>
+        </ul>
+      </div>
+      <div class="voz-col">
+        <h3><i style="background:var(--erro)"></i>Assim não</h3>
+        <ul>
+          <li><b>"Revolucione seu negócio com IA."</b> Promessa vaga, cara de anúncio.</li>
+          <li><b>"Use LLMs, RAG e agentes autônomos."</b> Jargão que o dono não pediu.</li>
+          <li><b>"A IA vai substituir sua equipe."</b> Medo não vende implantação.</li>
+          <li><b>"Aumente 300% suas vendas."</b> Número sem fonte e sem cliente.</li>
+          <li><b>Emoji de robô, foguete e cérebro.</b> Na legenda, no máximo ↓ e →.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="legenda-mod">
+      <div class="caixa">
+        <div class="caixa-cab"><span>Estrutura da legenda</span></div>
+<pre><span class="n">1 · GANCHO</span>  A primeira linha repete ou completa a capa. Aparece antes do "mais".
+<span class="n">2 · CORPO</span>   2 a 4 parágrafos de 1 a 3 linhas. Uma ideia por parágrafo.
+<span class="n">3 · PROVA</span>   Um exemplo real, um número com fonte ou um bastidor.
+<span class="n">4 · CHAMADA</span> Uma só: agendar a conversa pelo link da bio.
+<span class="n">5 · TAGS</span>    3 a 5 hashtags no fim, de um dos grupos abaixo.</pre>
+      </div>
+      <div class="caixa">
+        <div class="caixa-cab"><span>Exemplo · carrossel do pilar Entender</span><button type="button" class="copiar" data-copiar="leg1">Copiar</button></div>
+<pre id="leg1">Antes de contratar qualquer sistema, descubra onde a sua empresa perde tempo.
+
+Toda implantação que eu faço começa do mesmo jeito: olhando a operação real. Quem atende, por onde o cliente chega, quanto tempo ele espera pela primeira resposta.
+
+Na maioria das empresas o primeiro gargalo aparece no atendimento, fora do horário comercial. O lead escreve às 22h e de manhã já falou com o concorrente.
+
+Só depois disso eu decido o que implantar.
+
+Quer ver por onde começar na sua empresa? Agende uma conversa pelo link da bio.
+
+#solucoesdigitais #sistemasparaempresas #automacao #atendimento</pre>
+      </div>
+    </div>
+
+    <div class="escala">
+      <table class="escuro-t">
+        <thead><tr><th>Grupo de hashtags</th><th>Quando usar</th><th>Tags</th></tr></thead>
+        <tbody>
+          <tr><td>Base</td><td>Todo post</td><td><code>#solucoesdigitais #sistemasparaempresas #automacao</code></td></tr>
+          <tr><td>Vendas</td><td>Pilar Vender, soluções de vendas</td><td><code>#vendas #crm #sdr #prospeccao</code></td></tr>
+          <tr><td>Atendimento</td><td>WhatsApp, helpdesk, omnichannel</td><td><code>#atendimento #whatsappbusiness #chatbot</code></td></tr>
+          <tr><td>Gestão</td><td>Financeiro, RH, projetos</td><td><code>#gestaoempresarial #financeiro #rh</code></td></tr>
+          <tr><td>Local</td><td>Uma vez por semana</td><td><code>#palmas #tocantins #empresariostocantins</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== CARROSSEL PRONTO -->
+<section class="faixa" id="carrossel-servicos">
+  <div class="in">
+    <div class="cab">
+      <div>
+        <p class="kicker">Carrossel pronto · Autoridade</p>
+        <h2>O que eu faço, <em>em 8 slides.</em></h2>
+      </div>
+      <p class="lead">Carrossel de apresentação dos serviços, bom para ser o primeiro post fixado. Usa os 4 passos e as 6 áreas da home, e o único número vem com a fonte. Monte nos modelos de capa, miolo e fechamento acima.</p>
+    </div>
+
+    <div class="car-acoes">
+      <button type="button" class="copiar" data-copiar="car-txt">Copiar o carrossel inteiro</button>
+      <button type="button" class="copiar" data-copiar="car-leg">Copiar a legenda</button>
+    </div>
+
+    <div class="slides">
+      <div class="sl">
+        <div class="sl-top"><span class="sl-n">01</span><span class="sl-f">Capa · escuro</span></div>
+        <p class="sl-k">Soluções digitais para empresas</p>
+        <p class="sl-t">Soluções digitais que trabalham <em>dentro da sua empresa.</em></p>
+        <p class="sl-c">Veja como funciona, do primeiro papo ao sistema rodando.</p>
+        <p class="sl-e">Isométrico no alto à direita · assinatura · "Arraste" com seta <b>verde</b></p>
+      </div>
+      <div class="sl claro-c">
+        <div class="sl-top"><span class="sl-n">02</span><span class="sl-f">Miolo · claro</span></div>
+        <p class="sl-k">O gargalo</p>
+        <p class="sl-t">A ferramenta já existe. <em>Falta quem coloque para rodar.</em></p>
+        <p class="sl-c"><b>53 de cada 100</b> lideranças de empresas brasileiras tiveram projetos de tecnologia adiados ou parados por falta de gente qualificada.<br><br>Fonte: Opinion Box para a Deel, Valor Econômico, 07/10/2026.</p>
+        <p class="sl-e">Fonte em mono pequena no rodapé · contador 02 / 08</p>
+      </div>
+      <div class="sl claro-c">
+        <div class="sl-top"><span class="sl-n">03</span><span class="sl-f">Miolo · claro</span></div>
+        <p class="sl-k">Passo 1 · Entender</p>
+        <p class="sl-t">Primeiro eu entendo <em>a sua operação.</em></p>
+        <p class="sl-c">Converso com quem atende, vende e cuida do financeiro. Desenho o caminho do cliente, do primeiro contato à entrega, e acho onde o tempo e o dinheiro escapam.</p>
+        <p class="sl-e">Contador 03 / 08</p>
+      </div>
+      <div class="sl claro-c">
+        <div class="sl-top"><span class="sl-n">04</span><span class="sl-f">Miolo · claro</span></div>
+        <p class="sl-k">Passo 2 · Escolher</p>
+        <p class="sl-t">Escolho as soluções <em>que fazem sentido.</em></p>
+        <p class="sl-c">Nada de ferramenta empurrada. Você sai com uma recomendação clara: qual sistema começa, o que ele resolve e o que vem depois.</p>
+        <p class="sl-e">Contador 04 / 08</p>
+      </div>
+      <div class="sl claro-c">
+        <div class="sl-top"><span class="sl-n">05</span><span class="sl-f">Miolo · claro</span></div>
+        <p class="sl-k">Passo 3 · Construir</p>
+        <p class="sl-t">Desenvolvo e integro <em>os sistemas.</em></p>
+        <p class="sl-c">Tudo conectado ao que a sua empresa já usa: <b>WhatsApp, CRM, planilhas e ERP.</b> Ninguém precisa trocar tudo de uma vez.</p>
+        <p class="sl-e">Isométrico pequeno embaixo à direita · contador 05 / 08</p>
+      </div>
+      <div class="sl claro-c">
+        <div class="sl-top"><span class="sl-n">06</span><span class="sl-f">Miolo · claro</span></div>
+        <p class="sl-k">Passo 4 · Manter</p>
+        <p class="sl-t">E eu não sumo <em>depois da entrega.</em></p>
+        <p class="sl-c">Mantenho, ajusto e respondo quando você precisa. Você cuida do seu negócio, e o sistema continua trabalhando.</p>
+        <p class="sl-e">Contador 06 / 08</p>
+      </div>
+      <div class="sl">
+        <div class="sl-top"><span class="sl-n">07</span><span class="sl-f">Miolo · marinho</span></div>
+        <p class="sl-k">Por onde começar</p>
+        <p class="sl-t">Seis áreas, <em>uma implantação sob medida.</em></p>
+        <div class="sl-c"><ul>
+          <li><b>Atendimento:</b> resposta na hora, até fora do horário.</li>
+          <li><b>Vendas:</b> lead qualificado e funil em dia.</li>
+          <li><b>Marketing:</b> conteúdo e campanha com menos trabalho manual.</li>
+          <li><b>Financeiro:</b> cobrança que não depende de lembrete.</li>
+          <li><b>RH:</b> triagem de currículo e rotina de equipe.</li>
+          <li><b>Gestão:</b> os números do dia num painel só.</li>
+        </ul></div>
+        <p class="sl-e">Ponto <b>verde</b> antes de cada área · contador 07 / 08</p>
+      </div>
+      <div class="sl">
+        <div class="sl-top"><span class="sl-n">08</span><span class="sl-f">Fechamento · escuro</span></div>
+        <p class="sl-k">Próximo passo</p>
+        <p class="sl-t">Quer ver por onde começar <em>na sua empresa?</em></p>
+        <p class="sl-c">Uma conversa para entender a sua operação. Sem compromisso e sem apresentação de produto.</p>
+        <p class="sl-e">Botão em bloco <b>azul claro</b> "Agendar uma conversa" · "Link na bio" · fita "Agenda aberta" no alto</p>
+      </div>
+    </div>
+
+    <div class="legenda-mod">
+      <div class="caixa">
+        <div class="caixa-cab"><span>Legenda</span></div>
+<pre id="car-leg">Eu entrego soluções digitais que trabalham dentro da sua empresa. Mas o que isso quer dizer na prática?
+
+Não vendo curso nem ferramenta pronta. Eu implanto. Primeiro entendo como a sua operação funciona, depois escolho o que faz sentido, desenvolvo, integro ao que você já usa e continuo do lado depois da entrega.
+
+Atendimento, vendas, marketing, financeiro, RH e gestão: em cada área eu aponto onde a tecnologia economiza tempo e onde ela traz dinheiro.
+
+Mais da metade das empresas brasileiras já adiou projeto de tecnologia por falta de gente para colocar para rodar. É exatamente esse o meu trabalho.
+
+Quer ver por onde começar na sua empresa? Agende uma conversa pelo link da bio.
+
+#solucoesdigitais #sistemasparaempresas #automacao #gestaoempresarial</pre>
+      </div>
+      <div class="caixa">
+        <div class="caixa-cab"><span>Como usar</span></div>
+<pre><span class="n">FIXAR</span>     Primeiro dos três posts fixados do perfil.
+<span class="n">MONTAR</span>    Slide 1 e 8 no modelo escuro; 2 a 6 no miolo claro;
+          7 no fundo marinho, como o post de solução.
+<span class="n">DESTAQUE</span>  A parte depois do traço em cada título vai em céu
+          (escuro) ou azul (claro).
+<span class="n">LINKEDIN</span>  Exporte os 8 slides em PDF e publique como documento,
+          com a mesma legenda.</pre>
+      </div>
+    </div>
+
+    <details class="texto-corrido">
+      <summary>Ver o carrossel em texto corrido</summary>
+      <div class="caixa" style="margin-top:12px">
+<pre id="car-txt">CARROSSEL · O QUE EU FAÇO (8 slides, 1080 × 1350)
+
+01 · CAPA (escuro)
+Etiqueta: SOLUÇÕES DIGITAIS PARA EMPRESAS
+Título: Soluções digitais que trabalham — dentro da sua empresa.
+Apoio: Veja como funciona, do primeiro papo ao sistema rodando.
+
+02 · MIOLO (claro)
+Etiqueta: O GARGALO
+Título: A ferramenta já existe. — Falta quem coloque para rodar.
+Texto: 53 de cada 100 lideranças de empresas brasileiras tiveram projetos de tecnologia adiados ou parados por falta de gente qualificada.
+Fonte: Opinion Box para a Deel, Valor Econômico, 07/10/2026.
+
+03 · MIOLO (claro)
+Etiqueta: PASSO 1 · ENTENDER
+Título: Primeiro eu entendo — a sua operação.
+Texto: Converso com quem atende, vende e cuida do financeiro. Desenho o caminho do cliente, do primeiro contato à entrega, e acho onde o tempo e o dinheiro escapam.
+
+04 · MIOLO (claro)
+Etiqueta: PASSO 2 · ESCOLHER
+Título: Escolho as soluções — que fazem sentido.
+Texto: Nada de ferramenta empurrada. Você sai com uma recomendação clara: qual sistema começa, o que ele resolve e o que vem depois.
+
+05 · MIOLO (claro)
+Etiqueta: PASSO 3 · CONSTRUIR
+Título: Desenvolvo e integro — os sistemas.
+Texto: Tudo conectado ao que a sua empresa já usa: WhatsApp, CRM, planilhas e ERP. Ninguém precisa trocar tudo de uma vez.
+
+06 · MIOLO (claro)
+Etiqueta: PASSO 4 · MANTER
+Título: E eu não sumo — depois da entrega.
+Texto: Mantenho, ajusto e respondo quando você precisa. Você cuida do seu negócio, e o sistema continua trabalhando.
+
+07 · MIOLO (marinho)
+Etiqueta: POR ONDE COMEÇAR
+Título: Seis áreas, — uma implantação sob medida.
+Atendimento: resposta na hora, até fora do horário.
+Vendas: lead qualificado e funil em dia.
+Marketing: conteúdo e campanha com menos trabalho manual.
+Financeiro: cobrança que não depende de lembrete.
+RH: triagem de currículo e rotina de equipe.
+Gestão: os números do dia num painel só.
+
+08 · FECHAMENTO (escuro)
+Etiqueta: PRÓXIMO PASSO
+Título: Quer ver por onde começar — na sua empresa?
+Apoio: Uma conversa para entender a sua operação. Sem compromisso e sem apresentação de produto.
+Botão: AGENDAR UMA CONVERSA · LINK NA BIO
+Fita: AGENDA ABERTA
+
+(— marca onde começa o destaque do título)</pre>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ===================================================== REDES -->
+<section class="faixa gelo" id="redes">
+  <div class="in">
+    <div class="cab">
+      <div>
+        <p class="kicker">Padronização das redes</p>
+        <h2>O mesmo nome, a mesma foto, <em>o mesmo link em todo lugar.</em></h2>
+      </div>
+      <p class="lead">Quem acha o Kennidi no LinkedIn e depois procura no Instagram precisa reconhecer de primeira. Quatro coisas não mudam entre redes; o resto se adapta ao formato de cada uma.</p>
+    </div>
+
+    <div class="fixos">
+      <div class="fixo"><b>@kennidianderson</b><p>O mesmo usuário em todas. Se estiver ocupado em alguma, use kennidianderson.ia, nunca um apelido diferente.</p></div>
+      <div class="fixo"><b>Foto de rosto</b><p>Um único arquivo, 1080 × 1080, enviado para todas as redes no mesmo dia.</p></div>
+      <div class="fixo"><b>Soluções digitais para empresas</b><p>A função escrita exatamente assim, na mesma ordem, em toda bio e título.</p></div>
+      <div class="fixo"><b>kennidianderson.com.br</b><p>O link principal. A chamada sempre leva ao botão de agendar conversa.</p></div>
+    </div>
+
+    <div class="redes">
+      <div class="rede">
+        <div class="rede-cab"><h3>Instagram</h3><span>principal</span></div>
+        <dl>
+          <dt>Nome</dt><dd>Kennidi Anderson | Soluções Digitais</dd>
+          <dt>Categoria</dt><dd>Serviços de TI (conta profissional)</dd>
+          <dt>Bio</dt><dd>Soluções digitais para empresas
+Soluções digitais que trabalham dentro da sua empresa
+Atendimento · Vendas · Marketing · Gestão
+Agende uma conversa ↓</dd>
+          <dt>Link</dt><dd><code>kennidianderson.com.br/agendar?origem=instagram</code>
+Leva direto ao pedido de reunião (uma pergunta por vez). O "?origem=instagram" mostra no painel de onde a pessoa veio.</dd>
+          <dt>Botão</dt><dd>Contato pelo WhatsApp (63) 98127-5952</dd>
+          <dt>Formatos</dt><dd>Feed 1080 × 1350 · Story e reels 1080 × 1920</dd>
+        </dl>
+      </div>
+      <div class="rede">
+        <div class="rede-cab"><h3>LinkedIn</h3><span>autoridade e B2B</span></div>
+        <dl>
+          <dt>Título</dt><dd>Soluções digitais para empresas | Implanto e integro sistemas em atendimento, vendas, marketing, financeiro, RH e gestão</dd>
+          <dt>Sobre</dt><dd>Abre com a frase da home e segue com os 4 passos (entendo, escolho, desenvolvo e integro, mantenho). Fecha com o link de agendar.</dd>
+          <dt>Capa</dt><dd>1584 × 396, modelo abaixo. O lado esquerdo fica livre para a foto.</dd>
+          <dt>Destaque</dt><dd>Link do site e o mesmo carrossel fixado no Instagram, em PDF</dd>
+          <dt>Formatos</dt><dd>Documento (carrossel em PDF) 1080 × 1350 · imagem 1200 × 1500</dd>
+        </dl>
+      </div>
+      <div class="rede">
+        <div class="rede-cab"><h3>WhatsApp Business</h3><span>onde a conversa acontece</span></div>
+        <dl>
+          <dt>Nome</dt><dd>Kennidi Anderson</dd>
+          <dt>Categoria</dt><dd>Serviços de TI</dd>
+          <dt>Descrição</dt><dd>Soluções digitais para empresas. Implanto sistemas em atendimento, vendas, marketing, financeiro, RH e gestão. kennidianderson.com.br</dd>
+          <dt>Saudação</dt><dd>Olá! Aqui é o Kennidi. Me conta um pouco da sua empresa e onde o tempo da equipe mais se perde hoje, que eu já te respondo.</dd>
+          <dt>Ausência</dt><dd>Recebi sua mensagem. Respondo no próximo horário comercial, de segunda a sexta, das 9h às 18h.</dd>
+          <dt>Catálogo</dt><dd>Uma capa por área (6), no formato da peça de solução, em 1080 × 1080</dd>
+        </dl>
+      </div>
+      <div class="rede">
+        <div class="rede-cab"><h3>YouTube e TikTok</h3><span>reaproveitamento</span></div>
+        <dl>
+          <dt>Nome</dt><dd>Kennidi Anderson · @kennidianderson</dd>
+          <dt>Descrição</dt><dd>A bio do Instagram, sem a seta, com o link do site.</dd>
+          <dt>Banner</dt><dd>YouTube 2560 × 1440, área segura central de 1546 × 423, mesmo desenho da capa do LinkedIn</dd>
+          <dt>Conteúdo</dt><dd>Os mesmos reels (Shorts e TikTok). Vídeo longo só quando houver um case completo para mostrar.</dd>
+          <dt>Miniatura</dt><dd>1280 × 720, título em Plus Jakarta Sans 800, rosto à direita</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="banner" aria-label="Modelo de capa do LinkedIn">
+      <div class="p-grade"></div><div class="p-brilho"></div>
+      <div class="ban-av"></div>
+      <div class="ban-in">
+        <p class="bt">Soluções digitais que <em>trabalham dentro da sua empresa.</em></p>
+        <p class="ba">Atendimento <i>◆</i> Vendas <i>◆</i> Marketing <i>◆</i> Financeiro <i>◆</i> RH <i>◆</i> Gestão</p>
+      </div>
+      <svg class="ban-iso" aria-hidden="true"><use href="#iso"/></svg>
+    </div>
+    <p class="banner-cap">Capa do LinkedIn em 1584 × 396. Com as margens ligadas, o círculo tracejado mostra onde a foto de perfil cobre a capa.</p>
+  </div>
+</section>
+
+<!-- ===================================================== CHECKLIST -->
+<section class="faixa" id="checklist">
+  <div class="in">
+    <div class="cab">
+      <div>
+        <p class="kicker">Antes de publicar</p>
+        <h2>Dez perguntas, <em>trinta segundos.</em></h2>
+      </div>
+      <p class="lead">Marque enquanto revisa a peça. A lista fica guardada só neste navegador e zera com o botão abaixo.</p>
+    </div>
+    <div class="check" id="check">
+      <label><input type="checkbox" id="c1"><span><b>Usei um dos seis modelos</b>, sem inventar layout novo.</span></label>
+      <label><input type="checkbox" id="c2"><span><b>Só cores da paleta</b>: tinta, creme, kraft e azul claro.</span></label>
+      <label><input type="checkbox" id="c3"><span><b>Título em Broken Fax, etiqueta em Special Elite, corpo em Jakarta</b>, no máximo duas Rubik.</span></label>
+      <label><input type="checkbox" id="c4"><span><b>Nada encosta nas margens</b> de 96 px laterais e 120 px no topo e na base.</span></label>
+      <label><input type="checkbox" id="c5"><span><b>A capa se entende cortada em 3:4</b> na grade do perfil.</span></label>
+      <label><input type="checkbox" id="c6"><span><b>Corpo com pelo menos 32 px</b> e no máximo 45 palavras por slide.</span></label>
+      <label><input type="checkbox" id="c7"><span><b>Todo número tem fonte</b> ou vem de cliente com autorização.</span></label>
+      <label><input type="checkbox" id="c8"><span><b>Dado de cliente borrado</b> em print de sistema.</span></label>
+      <label><input type="checkbox" id="c9"><span><b>A legenda tem uma chamada só</b>: agendar a conversa.</span></label>
+      <label><input type="checkbox" id="c10"><span><b>Li a peça no celular</b> antes de postar.</span></label>
+    </div>
+    <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+      <p class="contador" id="contador">0 de 10</p>
+      <button type="button" class="alternar" id="zerar" style="margin-top:18px">Zerar a lista</button>
+    </div>
+  </div>
+</section>
+
+<footer class="rodape">
+  <div class="in">
+    <span>Manual das redes · Kennidi Anderson · base: home nova de kennidianderson.com.br</span>
+    <span>Modelos editáveis no projeto em <code>.claude/skills/identidade-visual/modelos/</code></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // gráfico de 10 × 10 do post de dado
+  var w = document.getElementById("waffle");
+  if (w) for (var i = 0; i < 100; i++) { var c = document.createElement("i"); if (i < 53) c.className = "on"; w.appendChild(c); }
+
+  // grade do perfil: clona as peças marcadas com data-feed na ordem do ritmo
+  var ordem = ["1", "2", "4", "7", "3", "5", "4", "2", "1"];
+  var grade = document.getElementById("feed-grade");
+  ordem.forEach(function (n) {
+    var orig = document.querySelector('[data-feed="' + n + '"]');
+    var cel = document.createElement("div");
+    cel.className = "cel";
+    if (orig) { var cl = orig.cloneNode(true); cl.removeAttribute("data-feed"); cl.setAttribute("aria-hidden", "true"); cel.appendChild(cl); }
+    grade.appendChild(cel);
+  });
+
+  // margens de segurança
+  var alt = document.getElementById("alt-guias");
+  alt.addEventListener("click", function () {
+    var on = document.body.classList.toggle("mostrar-guias");
+    alt.setAttribute("aria-pressed", on ? "true" : "false");
+    alt.lastChild.textContent = on ? "Esconder margens de segurança" : "Mostrar margens de segurança";
+  });
+
+  // copiar legenda
+  document.querySelectorAll("[data-copiar]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var alvo = document.getElementById(b.getAttribute("data-copiar"));
+      var texto = alvo.textContent;
+      var ok = function () { b.textContent = "Copiado"; setTimeout(function () { b.textContent = "Copiar"; }, 1600); };
+      var selecionar = function () { var r = document.createRange(); r.selectNodeContents(alvo); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selecionado"; };
+      try { navigator.clipboard.writeText(texto).then(ok, selecionar); } catch (e) { selecionar(); }
+    });
+  });
+
+  // checklist local
+  var CHAVE = "ka-checklist";
+  var caixas = Array.prototype.slice.call(document.querySelectorAll("#check input"));
+  var cont = document.getElementById("contador");
+  function contar() { cont.textContent = caixas.filter(function (c) { return c.checked; }).length + " de 10"; }
+  try { var salvo = JSON.parse(localStorage.getItem(CHAVE) || "[]"); caixas.forEach(function (c) { c.checked = salvo.indexOf(c.id) > -1; }); } catch (e) {}
+  function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(caixas.filter(function (c) { return c.checked; }).map(function (c) { return c.id; }))); } catch (e) {} contar(); }
+  caixas.forEach(function (c) { c.addEventListener("change", salvar); });
+  document.getElementById("zerar").addEventListener("click", function () { caixas.forEach(function (c) { c.checked = false; }); salvar(); });
+  contar();
+})();
+</script>
+
+</body></html>

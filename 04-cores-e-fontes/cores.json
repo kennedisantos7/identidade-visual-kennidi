@@ -1,0 +1,8 @@
+{
+  "identidade": "retro zine em azul claro",
+  "fundo": { "tinta": "#141210", "tinta_2": "#1E1A16", "creme": "#F2EBDD", "kraft": "#ECD8BD", "papel_claro": "#FBF6EC" },
+  "marca": { "azul_claro": "#5EC2FF", "azul_escuro_no_claro": "#1F7FC4", "azul_de_texto_no_escuro": "#8FD5FF" },
+  "acento": { "laranja": "#FF4A1C" },
+  "texto": { "principal_no_escuro": "#F2EBDD", "apoio_no_escuro": "#B9AE9B", "principal_no_claro": "#141210", "apoio_no_claro": "#4A4338" },
+  "status_so_em_tela_de_sistema": { "ok": "#3CCB7F", "alerta": "#F08A24", "erro": "#FF5A5A" }
+}
