@@ -1,0 +1,9 @@
+O fim do ManyChat? O Muse já reproduziu um dos fluxos mais conhecidos da ferramenta em um teste relatado.
+
+O seguidor comenta. O agente responde e inicia uma conversa no Direct. Depois que a pessoa confirma, o link é enviado. A checagem era periódica e a resposta podia levar até 15 minutos nesse teste.
+
+A comparação muda quando o seu fluxo depende de gatilhos por evento, segmentação, follow-ups ou escala. O acesso aos conectores do Muse também varia conforme a conta.
+
+Comente MUSE e eu te envio o guia da KA para migrar seu primeiro fluxo do ManyChat para o Muse, passo a passo.
+
+#MuseAI #ManyChat #Automacao #MarketingDigital #InteligenciaArtificial
