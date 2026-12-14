@@ -1,0 +1,9 @@
+GPT-6.3 Astra • Referências da lâmina 2
+
+Em 11 de dezembro de 2026, a versão 3.67.0 da biblioteca oficial da OpenAI para Python registrou a inclusão do GPT-6.3 Astra nas APIs Responses e Chat Completions.
+https://github.com/openai/openai-python/releases/tag/v3.67.0
+
+O catálogo oficial do Codex para o GPT-6.3 Astra inclui uma configuração de execução persistente com orçamento de 24 horas. A duração efetiva depende da configuração e da tarefa.
+https://github.com/openai/codex/blob/7c355c42b58ee54e3a2b4277e731993dd97facd0/codex-rs/models-manager/models.json#L125
+
+A análise de vendas nas lâminas 3, 5 e 6 é um exemplo hipotético de uso.
