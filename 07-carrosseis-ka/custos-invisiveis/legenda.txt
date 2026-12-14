@@ -1,0 +1,13 @@
+Quanto custa copiar os mesmos dados de um sistema para outro todos os dias?
+
+Se a equipe gasta 2 horas por dia nessa tarefa, são 44 horas por mês e 528 horas por ano, considerando 22 dias úteis por mês.
+
+A R$ 40 por hora, recuperar todo esse tempo equivaleria a R$ 21.120 por ano em capacidade de trabalho. É uma simulação. A economia efetiva depende do tempo que a equipe consegue liberar e dos custos de implantação, manutenção e revisão.
+
+Por onde começar? Escolha uma tarefa repetitiva e registre por uma semana quanto tempo ela leva, quantas vezes precisa ser refeita e quem depende dela para seguir trabalhando.
+
+Na KA, analisamos esses gargalos com você e desenvolvemos soluções de inteligência artificial e automação sob medida para sua empresa.
+
+Qual tarefa você gostaria de tirar da rotina da sua equipe? Acesse o link da bio e fale com a KA.
+
+#InteligênciaArtificial #AutomaçãoDeProcessos #GestãoEmpresarial #Produtividade #KA

@@ -1,6 +1,7 @@
 # Carrosséis KA
 
 Coleção de carrosséis da Kennidi Anderson. Os PNGs estão numerados na ordem de publicação.
+- [Sua empresa está perdendo dinheiro. E talvez você nem saiba.](custos-invisiveis/) — oito lâminas contínuas, legenda e [download em ZIP](custos-invisiveis/ka-custos-minimalista.zip).
 
 - [Por que a sua empresa precisa de um site?](por-que-ter-um-site/) — oito lâminas contínuas, legenda e [download em ZIP](por-que-ter-um-site/carrossel-ka-por-que-ter-um-site.zip).
 - [GPT-6.3 Astra](gpt-6-3-astra/) — oito lâminas contínuas, legenda, fontes e [download em ZIP](gpt-6-3-astra/carrossel-ka-gpt-6-3-astra.zip).
