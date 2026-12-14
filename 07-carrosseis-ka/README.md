@@ -2,6 +2,7 @@
 
 Coleção de carrosséis da Kennidi Anderson. Os PNGs estão numerados na ordem de publicação.
 
+- [Por que a sua empresa precisa de um site?](por-que-ter-um-site/) — oito lâminas contínuas, legenda e [download em ZIP](por-que-ter-um-site/carrossel-ka-por-que-ter-um-site.zip).
 - [Seu próximo funcionário pode ser uma IA](funcionario-ia/) — oito lâminas contínuas, legenda e [download em ZIP](funcionario-ia/carrossel-funcionario-ia-ka.zip).
 - [Nano Banana 3](nano-banana-3/) — oito lâminas, panorama contínuo e legenda. [Abrir os PNGs](nano-banana-3/png/).
 - [Muse × ManyChat](muse-vs-manychat/) — oito slides, panorama contínuo, legenda e fontes. [Abrir os PNGs](muse-vs-manychat/png/).
