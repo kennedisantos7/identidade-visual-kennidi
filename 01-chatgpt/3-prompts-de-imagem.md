@@ -2,7 +2,9 @@
 
 Use no gerador de imagem do ChatGPT. Se tiver uma imagem de referência no
 novo visual (creme, tinta e azul claro), anexe junto. Não use as referências
-antigas em azul nem o mascote Iso.
+antigas em azul nem o mascote Iso. O mascote atual é o **Bloco**: veja o
+bloco "Mascote Bloco" abaixo e anexe a pose de `03-mascote/bloco/` como
+referência.
 
 Troque o que está entre [colchetes]. Gere **uma imagem por slide**.
 
@@ -26,6 +28,20 @@ Cantos retos, sombras duras deslocadas (nunca esfumadas). Sem azul, sem
 verde, sem gradiente, sem brilho neon, sem foto, sem robô humanoide, sem
 cérebro, sem foguete, sem emoji. Nenhum texto além do especificado. Margens
 generosas: nada encosta nas bordas.
+```
+
+## Mascote Bloco (acrescente quando a peça levar o mascote)
+
+```
+Inclua o mascote Bloco, igual à imagem de referência anexada: um cubo mágico
+3x3 em estilo cartoon retrô (traço de ilustração dos anos 30, contorno preto
+grosso, textura de impressão), com quadrados vermelhos, laranja, amarelos,
+verdes, azuis e creme. No quadrado central da frente, um rosto azul claro
+sorridente e simples (olhos e boca pretos). Braços e pernas finos pretos,
+luvas brancas de desenho animado, tênis pretos de sola clara. O mascote mantém
+as cores dele; o resto da arte segue a paleta. Pose: [acenando | apontando para
+o card | pensando | comemorando | caminhando | fazendo positivo]. Posição:
+[canto inferior direito, grande, invadindo levemente o card].
 ```
 
 ## Capa de carrossel (1080 × 1350)

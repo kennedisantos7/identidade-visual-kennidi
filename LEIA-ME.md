@@ -12,7 +12,9 @@ Fax, etiquetas e botões em Special Elite.
 | `manual-identidade-visual.html` | O manual completo. Abra com duplo clique no navegador. |
 | `01-chatgpt/` | Arquivos para montar o GPT de criação de posts. |
 | `02-marca/` | Logo, monograma e assinatura em SVG e PNG, e a foto. |
-| `03-mascote/` | Arquivo antigo: o mascote Iso **não é mais usado**. |
+| `03-mascote/bloco/` | O mascote atual, **Bloco**: poses em PNG e folha de poses. |
+| `03-mascote/` (arquivos `iso-*` e `folha-do-mascote.png`) | Arquivo antigo: o mascote Iso **não é mais usado**. |
+| `05-modelos/carrossel-servicos/` | Modelo de carrossel com o Bloco. |
 | `05-modelos/png/` | As peças de exemplo exportadas em tamanho real. |
 | `05-modelos/pecas-editaveis.html` | As mesmas peças, editáveis no navegador. |
 | `04-cores-e-fontes/` | Paleta em CSS e JSON, e onde baixar as fontes. |
@@ -31,6 +33,8 @@ Fax, etiquetas e botões em Special Elite.
      `post-solucao`, `post-frase`, `post-bastidor`, `story-enquete`,
      `capa-reels`
    - `02-marca/png/kennidi-anderson-monograma-branco-1024.png`
+   - `03-mascote/bloco/bloco-folha-de-poses.png`
+   - `05-modelos/carrossel-servicos/panorama-continuo.png`
 5. **Recursos:** ligue **Geração de imagem**. Navegação na web é opcional,
    para buscar dados com fonte.
 6. **Sugestões de conversa:**

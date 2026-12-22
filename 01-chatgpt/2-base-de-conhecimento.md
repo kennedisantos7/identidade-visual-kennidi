@@ -85,10 +85,24 @@ em tinta. Um destaque por título.
    "SOLUÇÕES DIGITAIS PARA EMPRESAS" em Special Elite azul claro. Canto inferior
    esquerdo da capa e do post avulso. Miolo de carrossel leva só
    "@kennidianderson" no rodapé.
+8. **Mascote Bloco:** o mascote atual da marca. Cubo mágico 3×3 em estilo
+   cartoon retrô (traço de ilustração dos anos 30, contorno preto grosso,
+   textura de impressão), com quadrados vermelhos, laranja, amarelos, verdes,
+   azuis e creme. No quadrado central da frente, um rosto azul claro sorridente
+   e simples. Braços e pernas finos pretos, luvas brancas de desenho animado e
+   tênis pretos. O Bloco **mantém as cores dele** (é a única exceção à regra de
+   "sem verde"); o resto da peça segue a paleta. Poses em
+   `03-mascote/bloco/`: acenando (capa, boas-vindas), apontando (mostrar card,
+   lista ou solução), pensando (dor, pergunta), comemorando (resultado,
+   fechamento), caminhando (processo, próximo passo) e positivo (chamada,
+   aprovação). Uso: em todos os slides do carrossel, com pose diferente em cada
+   um, interagindo com os cards; em post e anúncio quando combinar. Modelo de
+   referência: `05-modelos/carrossel-servicos/`.
 
 **Proibido:** robô humanoide, cérebro, foguete, mão de circuito, foto de
 banco, gradiente, brilho neon, sombra esfumada, cantos arredondados, emoji na
-arte, cor fora da paleta, mascote Iso (não é mais usado). Monograma nunca
+arte, cor fora da paleta, mascote Iso (não é mais usado; o mascote atual é o
+Bloco). Monograma nunca
 recolorido (creme ou tinta), nunca girado, nunca sobre foto.
 
 ## 5. Os seis modelos de post
@@ -226,4 +240,4 @@ nunca dois do mesmo formato lado a lado.
 7. Todo número tem fonte.
 8. Dado de cliente borrado.
 9. Uma chamada só na legenda.
-10. Sem mascote; sem azul e sem verde.
+10. Mascote só o Bloco, nunca o Iso. Fora o Bloco, sem o azul antigo e sem verde.
